@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T23:19:34+08:00",
+  "generated_at": "2026-12-06T23:23:46+08:00",
   "is_sample": false,
   "source": "Yahoo Finance via yfinance; news from Yahoo Finance and Google News",
   "criteria": {
@@ -614,7 +614,7 @@
       "recommendation": "strong_buy",
       "upside_pct": 34.0,
       "book_value": 1.1128111,
-      "price_to_book": 2.09,
+      "price_to_book": null,
       "forward_pe": 26.5,
       "trailing_pe": 29.1,
       "dividend_yield_pct": 4.62,
@@ -1545,6 +1545,13 @@
       "thesis": "16% upside to the 31-analyst mean target of US$487.72 (buy) and 30% under its 52-week high.",
       "sources": [
         {
+          "title": "The Best 3 Healthcare Stocks to Buy for 2027",
+          "url": "https://www.fool.com/investing/2026/12/06/the-best-3-healthcare-stocks-to-buy-for-2027/",
+          "publisher": "Motley Fool",
+          "published": "2026-12-06T15:20:02Z",
+          "kind": "news"
+        },
+        {
           "title": "Intuitive Surgical (ISRG) Is Part Of A Robotics Market Seen Growing 16.5% Through 2030",
           "url": "https://finance.yahoo.com/healthcare/articles/intuitive-surgical-isrg-part-robotics-211229940.html",
           "publisher": "Simply Wall St.",
@@ -1556,13 +1563,6 @@
           "url": "https://finance.yahoo.com/markets/stocks/articles/coo-q4-earnings-revenues-surpass-154900023.html",
           "publisher": "Zacks",
           "published": "2026-12-04T15:49:00Z",
-          "kind": "news"
-        },
-        {
-          "title": "Philips Boosts Helium-Free MRI With High-Performance BlueSeal XE Ultra",
-          "url": "https://finance.yahoo.com/healthcare/articles/philips-boosts-helium-free-mri-154800584.html",
-          "publisher": "Zacks",
-          "published": "2026-12-04T15:48:00Z",
           "kind": "news"
         },
         {
@@ -2279,79 +2279,6 @@
   ],
   "discoveries": [
     {
-      "ticker": "STLA",
-      "name": "Stellantis N.V.",
-      "market": "US",
-      "exchange": "NYQ",
-      "currency": "USD",
-      "theme": "Consumer Cyclical",
-      "sector": "Consumer Cyclical",
-      "industry": "Auto Manufacturers",
-      "type": "equity",
-      "next_earnings": "2027-01-28",
-      "avg_volume": 36761653.0,
-      "price": 3.44,
-      "change_1d_pct": -1.7,
-      "target_mean": 6.164,
-      "target_high": 10.0,
-      "target_low": 3.4,
-      "analyst_count": 8,
-      "recommendation": "hold",
-      "upside_pct": 79.2,
-      "book_value": 21.729189,
-      "price_to_book": 0.16,
-      "forward_pe": 2.9,
-      "trailing_pe": null,
-      "dividend_yield_pct": null,
-      "market_cap": 9991812096.0,
-      "from_52w_high_pct": -71.7,
-      "note": "",
-      "score": 100,
-      "signals": [
-        "Upside to target",
-        "Below book",
-        "Off 52w high"
-      ],
-      "undervalued": true,
-      "thesis": "79% upside to the 8-analyst mean target of US$6.16 (hold), priced at 0.16x book, a 84% discount to net asset value, and 72% under its 52-week high.",
-      "sources": [
-        {
-          "title": "Ford, General Motors, Stellantis stocks fall for week ending Dec. 4",
-          "url": "https://finance.yahoo.com/video/ford-general-motors-stellantis-stocks-110001162.html",
-          "publisher": "USA TODAY",
-          "published": "2026-12-05T11:00:01Z",
-          "kind": "news"
-        },
-        {
-          "title": "Stellantis Stocks Fall 5.08% After UBS Downgrade to Sell on 2027 Cash Flow Doubts",
-          "url": "https://finance.yahoo.com/markets/stocks/articles/stellantis-stocks-fall-5-08-120916710.html",
-          "publisher": "GuruFocus.com",
-          "published": "2026-12-04T12:09:16Z",
-          "kind": "news"
-        },
-        {
-          "title": "Tesla's UK Car Registrations Surge 37.5% While Ford Declines 33.6% in November",
-          "url": "https://finance.yahoo.com/markets/stocks/articles/tesla-apos-uk-car-registrations-111913583.html",
-          "publisher": "MT Newswires",
-          "published": "2026-12-04T11:19:13Z",
-          "kind": "news"
-        },
-        {
-          "title": "Analyst targets and estimates",
-          "publisher": "Yahoo Finance",
-          "url": "https://finance.yahoo.com/quote/STLA/analysis/",
-          "kind": "data"
-        },
-        {
-          "title": "SEC filings (10-K, 10-Q, 8-K)",
-          "publisher": "SEC EDGAR",
-          "kind": "filing",
-          "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=STLA&type=10-&dateb=&owner=include&count=40"
-        }
-      ],
-      "new_today": true
-    },
-    {
       "ticker": "CTVA",
       "name": "Corteva, Inc.",
       "market": "US",
@@ -2423,81 +2350,7 @@
           "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=CTVA&type=10-&dateb=&owner=include&count=40"
         }
       ],
-      "new_today": true
-    },
-    {
-      "ticker": "BBD",
-      "name": "Banco Bradesco S.A.",
-      "market": "US",
-      "exchange": "NYQ",
-      "currency": "USD",
-      "theme": "Financial Services",
-      "sector": "Financial Services",
-      "industry": "Banks - Regional",
-      "type": "equity",
-      "next_earnings": "2027-02-05",
-      "avg_volume": 50443433.0,
-      "price": 2.5,
-      "change_1d_pct": -2.0,
-      "target_mean": 4.145,
-      "target_high": 4.75,
-      "target_low": 3.25,
-      "analyst_count": 6,
-      "recommendation": "buy",
-      "upside_pct": 65.8,
-      "book_value": 3.6709516,
-      "price_to_book": 0.68,
-      "forward_pe": 5.1,
-      "trailing_pe": 5.6,
-      "dividend_yield_pct": 52.2,
-      "market_cap": 27913443328.0,
-      "from_52w_high_pct": -45.4,
-      "note": "",
-      "score": 93.0,
-      "signals": [
-        "Upside to target",
-        "Below book",
-        "High yield",
-        "Off 52w high"
-      ],
-      "undervalued": true,
-      "thesis": "66% upside to the 6-analyst mean target of US$4.14 (buy), priced at 0.68x book, a 32% discount to net asset value, paying a 52.2% trailing yield, and 45% under its 52-week high.",
-      "sources": [
-        {
-          "title": "5 High-Yield Dividend Stocks With Big Insider Buys Right Now",
-          "url": "https://finance.yahoo.com/markets/stocks/articles/5-high-yield-dividend-stocks-140448233.html",
-          "publisher": "Insider Monkey",
-          "published": "2026-12-03T14:04:48Z",
-          "kind": "news"
-        },
-        {
-          "title": "Brazil's incoming finance minister vows fiscal discipline to support lower rates",
-          "url": "https://finance.yahoo.com/economy/policy/articles/brazils-incoming-finance-minister-vows-170750773.html",
-          "publisher": "Reuters",
-          "published": "2026-12-01T17:07:50Z",
-          "kind": "news"
-        },
-        {
-          "title": "Exclusive-Brazil's next finance minister did not receive USP philosophy degree reported in bank filings",
-          "url": "https://finance.yahoo.com/economy/policy/articles/exclusive-brazils-next-finance-minister-155602657.html",
-          "publisher": "Reuters",
-          "published": "2026-12-01T16:32:13Z",
-          "kind": "news"
-        },
-        {
-          "title": "Analyst targets and estimates",
-          "publisher": "Yahoo Finance",
-          "url": "https://finance.yahoo.com/quote/BBD/analysis/",
-          "kind": "data"
-        },
-        {
-          "title": "SEC filings (10-K, 10-Q, 8-K)",
-          "publisher": "SEC EDGAR",
-          "kind": "filing",
-          "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=BBD&type=10-&dateb=&owner=include&count=40"
-        }
-      ],
-      "new_today": true
+      "new_today": false
     },
     {
       "ticker": "SKYD",
@@ -2570,7 +2423,7 @@
           "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=SKYD&type=10-&dateb=&owner=include&count=40"
         }
       ],
-      "new_today": true
+      "new_today": false
     },
     {
       "ticker": "HL",
@@ -2642,7 +2495,151 @@
           "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=HL&type=10-&dateb=&owner=include&count=40"
         }
       ],
-      "new_today": true
+      "new_today": false
+    },
+    {
+      "ticker": "BBD",
+      "name": "Banco Bradesco S.A.",
+      "market": "US",
+      "exchange": "NYQ",
+      "currency": "USD",
+      "theme": "Financial Services",
+      "sector": "Financial Services",
+      "industry": "Banks - Regional",
+      "type": "equity",
+      "next_earnings": "2027-02-05",
+      "avg_volume": 50443433.0,
+      "price": 2.5,
+      "change_1d_pct": -2.0,
+      "target_mean": 4.145,
+      "target_high": 4.75,
+      "target_low": 3.25,
+      "analyst_count": 6,
+      "recommendation": "buy",
+      "upside_pct": 65.8,
+      "book_value": 3.6709516,
+      "price_to_book": null,
+      "forward_pe": 5.1,
+      "trailing_pe": 5.6,
+      "dividend_yield_pct": null,
+      "market_cap": 27913443328.0,
+      "from_52w_high_pct": -45.4,
+      "note": "",
+      "score": 65.0,
+      "signals": [
+        "Upside to target",
+        "Off 52w high"
+      ],
+      "undervalued": true,
+      "thesis": "66% upside to the 6-analyst mean target of US$4.14 (buy) and 45% under its 52-week high.",
+      "sources": [
+        {
+          "title": "5 High-Yield Dividend Stocks With Big Insider Buys Right Now",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/5-high-yield-dividend-stocks-140448233.html",
+          "publisher": "Insider Monkey",
+          "published": "2026-12-03T14:04:48Z",
+          "kind": "news"
+        },
+        {
+          "title": "Brazil's incoming finance minister vows fiscal discipline to support lower rates",
+          "url": "https://finance.yahoo.com/economy/policy/articles/brazils-incoming-finance-minister-vows-170750773.html",
+          "publisher": "Reuters",
+          "published": "2026-12-01T17:07:50Z",
+          "kind": "news"
+        },
+        {
+          "title": "Exclusive-Brazil's next finance minister did not receive USP philosophy degree reported in bank filings",
+          "url": "https://finance.yahoo.com/economy/policy/articles/exclusive-brazils-next-finance-minister-155602657.html",
+          "publisher": "Reuters",
+          "published": "2026-12-01T16:32:13Z",
+          "kind": "news"
+        },
+        {
+          "title": "Analyst targets and estimates",
+          "publisher": "Yahoo Finance",
+          "url": "https://finance.yahoo.com/quote/BBD/analysis/",
+          "kind": "data"
+        },
+        {
+          "title": "SEC filings (10-K, 10-Q, 8-K)",
+          "publisher": "SEC EDGAR",
+          "kind": "filing",
+          "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=BBD&type=10-&dateb=&owner=include&count=40"
+        }
+      ],
+      "new_today": false
+    },
+    {
+      "ticker": "STLA",
+      "name": "Stellantis N.V.",
+      "market": "US",
+      "exchange": "NYQ",
+      "currency": "USD",
+      "theme": "Consumer Cyclical",
+      "sector": "Consumer Cyclical",
+      "industry": "Auto Manufacturers",
+      "type": "equity",
+      "next_earnings": "2027-01-28",
+      "avg_volume": 36761653.0,
+      "price": 3.44,
+      "change_1d_pct": -1.7,
+      "target_mean": 6.164,
+      "target_high": 10.0,
+      "target_low": 3.4,
+      "analyst_count": 8,
+      "recommendation": "hold",
+      "upside_pct": 79.2,
+      "book_value": 21.729189,
+      "price_to_book": null,
+      "forward_pe": 2.9,
+      "trailing_pe": null,
+      "dividend_yield_pct": null,
+      "market_cap": 9991812096.0,
+      "from_52w_high_pct": -71.7,
+      "note": "",
+      "score": 65.0,
+      "signals": [
+        "Upside to target",
+        "Off 52w high"
+      ],
+      "undervalued": true,
+      "thesis": "79% upside to the 8-analyst mean target of US$6.16 (hold) and 72% under its 52-week high.",
+      "sources": [
+        {
+          "title": "Ford, General Motors, Stellantis stocks fall for week ending Dec. 4",
+          "url": "https://finance.yahoo.com/video/ford-general-motors-stellantis-stocks-110001162.html",
+          "publisher": "USA TODAY",
+          "published": "2026-12-05T11:00:01Z",
+          "kind": "news"
+        },
+        {
+          "title": "Stellantis Stocks Fall 5.08% After UBS Downgrade to Sell on 2027 Cash Flow Doubts",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/stellantis-stocks-fall-5-08-120916710.html",
+          "publisher": "GuruFocus.com",
+          "published": "2026-12-04T12:09:16Z",
+          "kind": "news"
+        },
+        {
+          "title": "Tesla's UK Car Registrations Surge 37.5% While Ford Declines 33.6% in November",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/tesla-apos-uk-car-registrations-111913583.html",
+          "publisher": "MT Newswires",
+          "published": "2026-12-04T11:19:13Z",
+          "kind": "news"
+        },
+        {
+          "title": "Analyst targets and estimates",
+          "publisher": "Yahoo Finance",
+          "url": "https://finance.yahoo.com/quote/STLA/analysis/",
+          "kind": "data"
+        },
+        {
+          "title": "SEC filings (10-K, 10-Q, 8-K)",
+          "publisher": "SEC EDGAR",
+          "kind": "filing",
+          "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=STLA&type=10-&dateb=&owner=include&count=40"
+        }
+      ],
+      "new_today": false
     },
     {
       "ticker": "HTZ",
@@ -2714,7 +2711,7 @@
           "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=HTZ&type=10-&dateb=&owner=include&count=40"
         }
       ],
-      "new_today": true
+      "new_today": false
     },
     {
       "ticker": "PACB",
@@ -2786,7 +2783,7 @@
           "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=PACB&type=10-&dateb=&owner=include&count=40"
         }
       ],
-      "new_today": true
+      "new_today": false
     },
     {
       "ticker": "RIG",
@@ -2859,7 +2856,7 @@
           "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=RIG&type=10-&dateb=&owner=include&count=40"
         }
       ],
-      "new_today": true
+      "new_today": false
     },
     {
       "ticker": "DCRU.SI",
@@ -2933,7 +2930,7 @@
           "url": "https://www.sgx.com/securities/company-announcements"
         }
       ],
-      "new_today": true
+      "new_today": false
     },
     {
       "ticker": "U14.SI",
@@ -3006,7 +3003,7 @@
           "url": "https://www.sgx.com/securities/company-announcements"
         }
       ],
-      "new_today": true
+      "new_today": false
     },
     {
       "ticker": "C09.SI",
@@ -3079,7 +3076,7 @@
           "url": "https://www.sgx.com/securities/company-announcements"
         }
       ],
-      "new_today": true
+      "new_today": false
     },
     {
       "ticker": "J85.SI",
@@ -3134,10 +3131,10 @@
           "kind": "news"
         },
         {
-          "title": "Investors cool to CDLHT’s preferential offering, with a subscription rate of under 70%",
-          "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNcHNOU2pmRm9UUUxQaml3SUxTMmw0cjVPcXpkbWQxSGxoTEQ4SlF5TmxZZ0trblVkekVEOVZxX0V6UThlTXlDbS1kN2c1WlZueTFzXzIzcmdhcTN2d3h1WFdnNFFGMzYxdWNLbUV3amxnOU11SHZvUnRfUktxb2ZQVmM4Z2xsM0NKZG03WEdycVBkajZCX1g2WDh1V0JnRFdSR0hnUl9RckNHV2VORUVpQWdaV1o4WFBpVFRJQXdicUdhbV95SEZPTFFiNWNudVZGZmc?oc=5",
-          "publisher": "The Business Times",
-          "published": "2026-12-04T11:11:00+00:00",
+          "title": "Kwek Eik Sheng and Vincent Yeo receive entitlements to new CDL Hospitality Trusts units",
+          "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxORXF0dnFrSnBPVlVfV2U5YnFPaUtJbXpibWRfcFRDMXRmVU9Ga2dsQ2o0SWVaT2xyRzJEcmE4WjN5ZHdhazA4dkpTRzd4YWIyRl9WUFdMZEhxMWxlemZ5WHppaWYzMHgyYzZuYzRuNE5wRGI3ZVN6a2s2d3htYjc4cGxkOVEyX2NvTUljbmlscGZvclBuU3FKVF9DdWtfc1Ytak1naDlLQWtWMnVMbkR3bVVIVzd5bUY1bXJBZmtJVUl6RlQxbXBkODdzOA?oc=5",
+          "publisher": "联合早报",
+          "published": "2026-11-24T13:43:08+00:00",
           "kind": "news"
         },
         {
@@ -3153,7 +3150,7 @@
           "url": "https://www.sgx.com/securities/company-announcements"
         }
       ],
-      "new_today": true
+      "new_today": false
     },
     {
       "ticker": "8AZ.SI",
@@ -3226,7 +3223,7 @@
           "url": "https://www.sgx.com/securities/company-announcements"
         }
       ],
-      "new_today": true
+      "new_today": false
     },
     {
       "ticker": "EB5.SI",
@@ -3249,7 +3246,7 @@
       "recommendation": "none",
       "upside_pct": 78.9,
       "book_value": 1.2619038,
-      "price_to_book": 2.21,
+      "price_to_book": null,
       "forward_pe": 7.3,
       "trailing_pe": 7.5,
       "dividend_yield_pct": 4.88,
@@ -3298,7 +3295,7 @@
           "url": "https://www.sgx.com/securities/company-announcements"
         }
       ],
-      "new_today": true
+      "new_today": false
     },
     {
       "ticker": "AU8U.SI",
@@ -3372,7 +3369,7 @@
           "url": "https://www.sgx.com/securities/company-announcements"
         }
       ],
-      "new_today": true
+      "new_today": false
     },
     {
       "ticker": "9CI.SI",
@@ -3446,7 +3443,7 @@
           "url": "https://www.sgx.com/securities/company-announcements"
         }
       ],
-      "new_today": true
+      "new_today": false
     }
   ],
   "errors": [],
