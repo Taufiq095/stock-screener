@@ -1,10 +1,12 @@
 {
-  "generated_at": "2026-12-06T23:16:06+08:00",
+  "generated_at": "2026-12-06T23:19:34+08:00",
   "is_sample": false,
   "source": "Yahoo Finance via yfinance; news from Yahoo Finance and Google News",
   "criteria": {
     "min_upside_pct": 15.0,
-    "max_price_to_book": 0.95
+    "max_price_to_book": 0.95,
+    "discover_max_price_us": 20.0,
+    "discover_max_price_sg": 10.0
   },
   "fx": {
     "USDSGD": 1.2951
@@ -27,6 +29,8 @@
       "sector": "Real Estate",
       "industry": "REIT - Office",
       "type": "reit",
+      "next_earnings": "2027-01-28",
+      "avg_volume": 14163399.0,
       "price": 1.1,
       "change_1d_pct": -0.9,
       "target_mean": 1.386,
@@ -86,7 +90,8 @@
           "kind": "filing",
           "url": "https://www.sgx.com/securities/company-announcements"
         }
-      ]
+      ],
+      "new_today": false
     },
     {
       "ticker": "558.SI",
@@ -98,6 +103,8 @@
       "sector": "Technology",
       "industry": "Semiconductor Equipment & Materials",
       "type": "equity",
+      "next_earnings": null,
+      "avg_volume": 8169628.0,
       "price": 1.74,
       "change_1d_pct": -2.8,
       "target_mean": 2.906,
@@ -155,7 +162,8 @@
           "kind": "filing",
           "url": "https://www.sgx.com/securities/company-announcements"
         }
-      ]
+      ],
+      "new_today": false
     },
     {
       "ticker": "NVDA",
@@ -167,6 +175,8 @@
       "sector": "Technology",
       "industry": "Semiconductors",
       "type": "equity",
+      "next_earnings": "2027-02-25",
+      "avg_volume": 196419653.0,
       "price": 138.81,
       "change_1d_pct": -7.8,
       "target_mean": 239.108,
@@ -209,7 +219,7 @@
           "title": "Dow Jones Futures Due With Nvidia Accounting In Focus. 23-Hour Trading Begins Tonight.",
           "url": "https://www.investors.com/market-trend/stock-market-today/dow-jones-futures-sp-500-breaks-openai-nvidia-fed-rate-hike-23-hour-trading/?src=A00220&yptr=yahoo",
           "publisher": "Investor's Business Daily",
-          "published": "2026-12-06T13:48:52Z",
+          "published": "2026-12-06T15:10:24Z",
           "kind": "news"
         },
         {
@@ -224,76 +234,8 @@
           "kind": "filing",
           "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=NVDA&type=10-&dateb=&owner=include&count=40"
         }
-      ]
-    },
-    {
-      "ticker": "AWX.SI",
-      "name": "AEM Holdings Ltd.",
-      "market": "SG",
-      "exchange": "SES",
-      "currency": "SGD",
-      "theme": "AI Infrastructure",
-      "sector": "Technology",
-      "industry": "Semiconductor Equipment & Materials",
-      "type": "equity",
-      "price": 5.91,
-      "change_1d_pct": -1.2,
-      "target_mean": 13.014,
-      "target_high": 16.0,
-      "target_low": 9.08,
-      "analyst_count": 7,
-      "recommendation": "strong_buy",
-      "upside_pct": 120.2,
-      "book_value": 1.793,
-      "price_to_book": 3.3,
-      "forward_pe": 15.3,
-      "trailing_pe": 42.2,
-      "dividend_yield_pct": null,
-      "market_cap": 1885772928.0,
-      "from_52w_high_pct": -48.8,
-      "note": "AEM: test equipment for AI and HPC chips.",
-      "score": 65.0,
-      "signals": [
-        "Upside to target",
-        "Off 52w high"
       ],
-      "undervalued": true,
-      "thesis": "120% upside to the 7-analyst mean target of S$13.01 (strong buy) and 49% under its 52-week high.",
-      "sources": [
-        {
-          "title": "AEM Holdings (SGX:AWX) Could Be 125% Below Fair Value As Lawsuit Tests Sentiment",
-          "url": "https://finance.yahoo.com/markets/stocks/articles/aem-holdings-sgx-awx-could-052020879.html",
-          "publisher": "Simply Wall St.",
-          "published": "2026-12-04T05:20:20Z",
-          "kind": "news"
-        },
-        {
-          "title": "AEM Holdings (SGX:AWX) Stock Could Trade Below Fair Value After A 285% Run",
-          "url": "https://finance.yahoo.com/markets/stocks/articles/aem-holdings-sgx-awx-stock-191110867.html",
-          "publisher": "Simply Wall St.",
-          "published": "2026-11-18T19:11:10Z",
-          "kind": "news"
-        },
-        {
-          "title": "AEM Holdings (SGX:AWX) Stock Looks Fully Priced As Its 338% Run Continues",
-          "url": "https://finance.yahoo.com/markets/stocks/articles/aem-holdings-sgx-awx-stock-181322180.html",
-          "publisher": "Simply Wall St.",
-          "published": "2026-11-02T18:13:22Z",
-          "kind": "news"
-        },
-        {
-          "title": "Analyst targets and estimates",
-          "publisher": "Yahoo Finance",
-          "url": "https://finance.yahoo.com/quote/AWX.SI/analysis/",
-          "kind": "data"
-        },
-        {
-          "title": "SGX company announcements",
-          "publisher": "SGX",
-          "kind": "filing",
-          "url": "https://www.sgx.com/securities/company-announcements"
-        }
-      ]
+      "new_today": false
     },
     {
       "ticker": "A17U.SI",
@@ -305,6 +247,8 @@
       "sector": "Real Estate",
       "industry": "REIT - Industrial",
       "type": "reit",
+      "next_earnings": "2027-02-02",
+      "avg_volume": 45140901.0,
       "price": 2.09,
       "change_1d_pct": -0.9,
       "target_mean": 2.896,
@@ -357,7 +301,8 @@
           "kind": "filing",
           "url": "https://www.sgx.com/securities/company-announcements"
         }
-      ]
+      ],
+      "new_today": false
     },
     {
       "ticker": "M44U.SI",
@@ -369,6 +314,8 @@
       "sector": "Real Estate",
       "industry": "REIT - Industrial",
       "type": "reit",
+      "next_earnings": "2027-01-25",
+      "avg_volume": 14893676.0,
       "price": 1.01,
       "change_1d_pct": -1.0,
       "target_mean": 1.279,
@@ -428,7 +375,8 @@
           "kind": "filing",
           "url": "https://www.sgx.com/securities/company-announcements"
         }
-      ]
+      ],
+      "new_today": false
     },
     {
       "ticker": "AMD",
@@ -440,6 +388,8 @@
       "sector": "Technology",
       "industry": "Semiconductors",
       "type": "equity",
+      "next_earnings": "2027-02-03",
+      "avg_volume": 30111934.0,
       "price": 451.14,
       "change_1d_pct": -8.0,
       "target_mean": 646.824,
@@ -497,7 +447,8 @@
           "kind": "filing",
           "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=AMD&type=10-&dateb=&owner=include&count=40"
         }
-      ]
+      ],
+      "new_today": false
     },
     {
       "ticker": "GOOGL",
@@ -509,6 +460,8 @@
       "sector": "Communication Services",
       "industry": "Internet Content & Information",
       "type": "equity",
+      "next_earnings": "2027-02-04",
+      "avg_volume": 33581885.0,
       "price": 285.39,
       "change_1d_pct": -2.2,
       "target_mean": 394.387,
@@ -566,7 +519,8 @@
           "kind": "filing",
           "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=GOOGL&type=10-&dateb=&owner=include&count=40"
         }
-      ]
+      ],
+      "new_today": false
     },
     {
       "ticker": "MSFT",
@@ -578,6 +532,8 @@
       "sector": "Technology",
       "industry": "Software - Infrastructure",
       "type": "equity",
+      "next_earnings": "2027-01-28",
+      "avg_volume": 24510195.0,
       "price": 450.0,
       "change_1d_pct": -3.7,
       "target_mean": 636.176,
@@ -634,7 +590,8 @@
           "kind": "filing",
           "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=MSFT&type=10-&dateb=&owner=include&count=40"
         }
-      ]
+      ],
+      "new_today": false
     },
     {
       "ticker": "Q0F.SI",
@@ -646,6 +603,8 @@
       "sector": "Healthcare",
       "industry": "Medical Care Facilities",
       "type": "equity",
+      "next_earnings": "2027-02-25",
+      "avg_volume": 8146.0,
       "price": 2.33,
       "change_1d_pct": -2.1,
       "target_mean": 3.122,
@@ -702,7 +661,8 @@
           "kind": "filing",
           "url": "https://www.sgx.com/securities/company-announcements"
         }
-      ]
+      ],
+      "new_today": false
     },
     {
       "ticker": "J69U.SI",
@@ -714,6 +674,8 @@
       "sector": "Real Estate",
       "industry": "REIT - Retail",
       "type": "reit",
+      "next_earnings": null,
+      "avg_volume": 8245282.0,
       "price": 2.07,
       "change_1d_pct": -0.5,
       "target_mean": 2.473,
@@ -765,7 +727,8 @@
           "kind": "filing",
           "url": "https://www.sgx.com/securities/company-announcements"
         }
-      ]
+      ],
+      "new_today": false
     },
     {
       "ticker": "META",
@@ -777,6 +740,8 @@
       "sector": "Communication Services",
       "industry": "Internet Content & Information",
       "type": "equity",
+      "next_earnings": "2027-01-28",
+      "avg_volume": 20812728.0,
       "price": 625.7,
       "change_1d_pct": -0.3,
       "target_mean": 844.261,
@@ -833,7 +798,81 @@
           "kind": "filing",
           "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=META&type=10-&dateb=&owner=include&count=40"
         }
-      ]
+      ],
+      "new_today": false
+    },
+    {
+      "ticker": "AWX.SI",
+      "name": "AEM Holdings Ltd.",
+      "market": "SG",
+      "exchange": "SES",
+      "currency": "SGD",
+      "theme": "AI Infrastructure",
+      "sector": "Technology",
+      "industry": "Semiconductor Equipment & Materials",
+      "type": "equity",
+      "next_earnings": null,
+      "avg_volume": 5599078.0,
+      "price": 5.91,
+      "change_1d_pct": -1.2,
+      "target_mean": 13.014,
+      "target_high": 16.0,
+      "target_low": 9.08,
+      "analyst_count": 7,
+      "recommendation": "strong_buy",
+      "upside_pct": 120.2,
+      "book_value": 1.793,
+      "price_to_book": 3.3,
+      "forward_pe": 15.3,
+      "trailing_pe": 42.2,
+      "dividend_yield_pct": null,
+      "market_cap": 1885772928.0,
+      "from_52w_high_pct": -48.8,
+      "note": "AEM: test equipment for AI and HPC chips.",
+      "score": 35.0,
+      "signals": [
+        "Check target",
+        "Upside to target",
+        "Off 52w high"
+      ],
+      "undervalued": true,
+      "thesis": "120% upside to the 7-analyst mean target of S$13.01 (strong buy) and 49% under its 52-week high.",
+      "sources": [
+        {
+          "title": "AEM Holdings (SGX:AWX) Could Be 125% Below Fair Value As Lawsuit Tests Sentiment",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/aem-holdings-sgx-awx-could-052020879.html",
+          "publisher": "Simply Wall St.",
+          "published": "2026-12-04T05:20:20Z",
+          "kind": "news"
+        },
+        {
+          "title": "AEM Holdings (SGX:AWX) Stock Could Trade Below Fair Value After A 285% Run",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/aem-holdings-sgx-awx-stock-191110867.html",
+          "publisher": "Simply Wall St.",
+          "published": "2026-11-18T19:11:10Z",
+          "kind": "news"
+        },
+        {
+          "title": "AEM Holdings (SGX:AWX) Stock Looks Fully Priced As Its 338% Run Continues",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/aem-holdings-sgx-awx-stock-181322180.html",
+          "publisher": "Simply Wall St.",
+          "published": "2026-11-02T18:13:22Z",
+          "kind": "news"
+        },
+        {
+          "title": "Analyst targets and estimates",
+          "publisher": "Yahoo Finance",
+          "url": "https://finance.yahoo.com/quote/AWX.SI/analysis/",
+          "kind": "data"
+        },
+        {
+          "title": "SGX company announcements",
+          "publisher": "SGX",
+          "kind": "filing",
+          "url": "https://www.sgx.com/securities/company-announcements"
+        }
+      ],
+      "new_today": false
     },
     {
       "ticker": "UNH",
@@ -845,6 +884,8 @@
       "sector": "Healthcare",
       "industry": "Healthcare Plans",
       "type": "equity",
+      "next_earnings": "2027-01-12",
+      "avg_volume": 6330539.0,
       "price": 362.16,
       "change_1d_pct": -0.2,
       "target_mean": 473.693,
@@ -901,7 +942,8 @@
           "kind": "filing",
           "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=UNH&type=10-&dateb=&owner=include&count=40"
         }
-      ]
+      ],
+      "new_today": false
     },
     {
       "ticker": "AJBU.SI",
@@ -913,6 +955,8 @@
       "sector": "Real Estate",
       "industry": "REIT - Office",
       "type": "reit",
+      "next_earnings": "2027-02-01",
+      "avg_volume": 12458315.0,
       "price": 2.02,
       "change_1d_pct": -1.0,
       "target_mean": 2.539,
@@ -970,7 +1014,8 @@
           "kind": "filing",
           "url": "https://www.sgx.com/securities/company-announcements"
         }
-      ]
+      ],
+      "new_today": false
     },
     {
       "ticker": "BSL.SI",
@@ -982,6 +1027,8 @@
       "sector": "Healthcare",
       "industry": "Medical Care Facilities",
       "type": "equity",
+      "next_earnings": "2027-02-22",
+      "avg_volume": 2688042.0,
       "price": 0.82,
       "change_1d_pct": -0.6,
       "target_mean": 1.05,
@@ -1038,7 +1085,8 @@
           "kind": "filing",
           "url": "https://www.sgx.com/securities/company-announcements"
         }
-      ]
+      ],
+      "new_today": false
     },
     {
       "ticker": "Z74.SI",
@@ -1050,6 +1098,8 @@
       "sector": "Communication Services",
       "industry": "Telecom Services",
       "type": "equity",
+      "next_earnings": "2027-05-19",
+      "avg_volume": 26622043.0,
       "price": 4.11,
       "change_1d_pct": 0.2,
       "target_mean": 5.149,
@@ -1106,7 +1156,8 @@
           "kind": "filing",
           "url": "https://www.sgx.com/securities/company-announcements"
         }
-      ]
+      ],
+      "new_today": false
     },
     {
       "ticker": "S63.SI",
@@ -1118,6 +1169,8 @@
       "sector": "Industrials",
       "industry": "Aerospace & Defense",
       "type": "equity",
+      "next_earnings": "2027-02-26",
+      "avg_volume": 5327184.0,
       "price": 9.01,
       "change_1d_pct": 0.0,
       "target_mean": 11.499,
@@ -1174,7 +1227,8 @@
           "kind": "filing",
           "url": "https://www.sgx.com/securities/company-announcements"
         }
-      ]
+      ],
+      "new_today": false
     },
     {
       "ticker": "C38U.SI",
@@ -1186,6 +1240,8 @@
       "sector": "Real Estate",
       "industry": "REIT - Retail",
       "type": "reit",
+      "next_earnings": "2027-02-04",
+      "avg_volume": 35439177.0,
       "price": 2.26,
       "change_1d_pct": 0.9,
       "target_mean": 2.672,
@@ -1243,7 +1299,8 @@
           "kind": "filing",
           "url": "https://www.sgx.com/securities/company-announcements"
         }
-      ]
+      ],
+      "new_today": false
     },
     {
       "ticker": "C2PU.SI",
@@ -1255,6 +1312,8 @@
       "sector": "Real Estate",
       "industry": "REIT - Healthcare Facilities",
       "type": "reit",
+      "next_earnings": "2027-02-02",
+      "avg_volume": 802479.0,
       "price": 3.94,
       "change_1d_pct": -0.8,
       "target_mean": 4.691,
@@ -1304,7 +1363,8 @@
           "kind": "filing",
           "url": "https://www.sgx.com/securities/company-announcements"
         }
-      ]
+      ],
+      "new_today": false
     },
     {
       "ticker": "U",
@@ -1316,6 +1376,8 @@
       "sector": "Technology",
       "industry": "Software - Application",
       "type": "equity",
+      "next_earnings": "2027-02-10",
+      "avg_volume": 10992330.0,
       "price": 50.02,
       "change_1d_pct": -1.0,
       "target_mean": 62.54,
@@ -1372,7 +1434,8 @@
           "kind": "filing",
           "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=U&type=10-&dateb=&owner=include&count=40"
         }
-      ]
+      ],
+      "new_today": false
     },
     {
       "ticker": "D05.SI",
@@ -1384,6 +1447,8 @@
       "sector": "Financial Services",
       "industry": "Banks - Regional",
       "type": "equity",
+      "next_earnings": "2027-02-15",
+      "avg_volume": 5322483.0,
       "price": 66.7,
       "change_1d_pct": 0.1,
       "target_mean": 78.095,
@@ -1440,7 +1505,8 @@
           "kind": "filing",
           "url": "https://www.sgx.com/securities/company-announcements"
         }
-      ]
+      ],
+      "new_today": false
     },
     {
       "ticker": "ISRG",
@@ -1452,6 +1518,8 @@
       "sector": "Healthcare",
       "industry": "Medical Instruments & Supplies",
       "type": "equity",
+      "next_earnings": "2027-01-22",
+      "avg_volume": 2399206.0,
       "price": 421.63,
       "change_1d_pct": 0.6,
       "target_mean": 487.718,
@@ -1509,7 +1577,8 @@
           "kind": "filing",
           "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=ISRG&type=10-&dateb=&owner=include&count=40"
         }
-      ]
+      ],
+      "new_today": false
     },
     {
       "ticker": "ME8U.SI",
@@ -1521,6 +1590,8 @@
       "sector": "Real Estate",
       "industry": "REIT - Industrial",
       "type": "reit",
+      "next_earnings": "2027-01-27",
+      "avg_volume": 8861987.0,
       "price": 1.64,
       "change_1d_pct": -1.2,
       "target_mean": 1.867,
@@ -1577,7 +1648,8 @@
           "kind": "filing",
           "url": "https://www.sgx.com/securities/company-announcements"
         }
-      ]
+      ],
+      "new_today": false
     },
     {
       "ticker": "U11.SI",
@@ -1589,6 +1661,8 @@
       "sector": "Financial Services",
       "industry": "Banks - Regional",
       "type": "equity",
+      "next_earnings": "2027-02-24",
+      "avg_volume": 3728333.0,
       "price": 36.29,
       "change_1d_pct": -0.1,
       "target_mean": 40.775,
@@ -1643,7 +1717,8 @@
           "kind": "filing",
           "url": "https://www.sgx.com/securities/company-announcements"
         }
-      ]
+      ],
+      "new_today": false
     },
     {
       "ticker": "PFE",
@@ -1655,6 +1730,8 @@
       "sector": "Healthcare",
       "industry": "Drug Manufacturers - General",
       "type": "equity",
+      "next_earnings": "2027-02-02",
+      "avg_volume": 32783206.0,
       "price": 28.86,
       "change_1d_pct": 1.9,
       "target_mean": 30.26,
@@ -1711,7 +1788,8 @@
           "kind": "filing",
           "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=PFE&type=10-&dateb=&owner=include&count=40"
         }
-      ]
+      ],
+      "new_today": false
     },
     {
       "ticker": "O39.SI",
@@ -1723,6 +1801,8 @@
       "sector": "Financial Services",
       "industry": "Banks - Regional",
       "type": "equity",
+      "next_earnings": "2027-02-26",
+      "avg_volume": 7283404.0,
       "price": 27.16,
       "change_1d_pct": 0.0,
       "target_mean": 30.161,
@@ -1777,7 +1857,8 @@
           "kind": "filing",
           "url": "https://www.sgx.com/securities/company-announcements"
         }
-      ]
+      ],
+      "new_today": false
     },
     {
       "ticker": "O",
@@ -1789,6 +1870,8 @@
       "sector": "Real Estate",
       "industry": "REIT - Retail",
       "type": "reit",
+      "next_earnings": "2027-02-24",
+      "avg_volume": 7838969.0,
       "price": 60.25,
       "change_1d_pct": 1.1,
       "target_mean": 63.821,
@@ -1845,7 +1928,8 @@
           "kind": "filing",
           "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=O&type=10-&dateb=&owner=include&count=40"
         }
-      ]
+      ],
+      "new_today": false
     },
     {
       "ticker": "S",
@@ -1857,6 +1941,8 @@
       "sector": "Technology",
       "industry": "Software - Infrastructure",
       "type": "equity",
+      "next_earnings": "2027-03-12",
+      "avg_volume": 11215936.0,
       "price": 31.89,
       "change_1d_pct": 20.0,
       "target_mean": 32.117,
@@ -1911,7 +1997,8 @@
           "kind": "filing",
           "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=S&type=10-&dateb=&owner=include&count=40"
         }
-      ]
+      ],
+      "new_today": false
     },
     {
       "ticker": "CRWD",
@@ -1923,6 +2010,8 @@
       "sector": "Technology",
       "industry": "Software - Infrastructure",
       "type": "equity",
+      "next_earnings": "2027-03-02",
+      "avg_volume": 10790330.0,
       "price": 267.31,
       "change_1d_pct": -1.6,
       "target_mean": 251.27,
@@ -1977,7 +2066,8 @@
           "kind": "filing",
           "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=CRWD&type=10-&dateb=&owner=include&count=40"
         }
-      ]
+      ],
+      "new_today": false
     },
     {
       "ticker": "PANW",
@@ -1989,6 +2079,8 @@
       "sector": "Technology",
       "industry": "Software - Infrastructure",
       "type": "equity",
+      "next_earnings": "2027-02-17",
+      "avg_volume": 6956487.0,
       "price": 466.61,
       "change_1d_pct": 1.0,
       "target_mean": 416.48,
@@ -2043,7 +2135,8 @@
           "kind": "filing",
           "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=PANW&type=10-&dateb=&owner=include&count=40"
         }
-      ]
+      ],
+      "new_today": false
     },
     {
       "ticker": "ZS",
@@ -2055,6 +2148,8 @@
       "sector": "Technology",
       "industry": "Software - Infrastructure",
       "type": "equity",
+      "next_earnings": "2027-02-25",
+      "avg_volume": 3314998.0,
       "price": 296.94,
       "change_1d_pct": -1.9,
       "target_mean": 258.445,
@@ -2109,7 +2204,8 @@
           "kind": "filing",
           "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=ZS&type=10-&dateb=&owner=include&count=40"
         }
-      ]
+      ],
+      "new_today": false
     },
     {
       "ticker": "FTNT",
@@ -2121,6 +2217,8 @@
       "sector": "Technology",
       "industry": "Software - Infrastructure",
       "type": "equity",
+      "next_earnings": "2027-02-05",
+      "avg_volume": 5056587.0,
       "price": 178.25,
       "change_1d_pct": 8.3,
       "target_mean": 148.332,
@@ -2175,7 +2273,1180 @@
           "kind": "filing",
           "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=FTNT&type=10-&dateb=&owner=include&count=40"
         }
-      ]
+      ],
+      "new_today": false
+    }
+  ],
+  "discoveries": [
+    {
+      "ticker": "STLA",
+      "name": "Stellantis N.V.",
+      "market": "US",
+      "exchange": "NYQ",
+      "currency": "USD",
+      "theme": "Consumer Cyclical",
+      "sector": "Consumer Cyclical",
+      "industry": "Auto Manufacturers",
+      "type": "equity",
+      "next_earnings": "2027-01-28",
+      "avg_volume": 36761653.0,
+      "price": 3.44,
+      "change_1d_pct": -1.7,
+      "target_mean": 6.164,
+      "target_high": 10.0,
+      "target_low": 3.4,
+      "analyst_count": 8,
+      "recommendation": "hold",
+      "upside_pct": 79.2,
+      "book_value": 21.729189,
+      "price_to_book": 0.16,
+      "forward_pe": 2.9,
+      "trailing_pe": null,
+      "dividend_yield_pct": null,
+      "market_cap": 9991812096.0,
+      "from_52w_high_pct": -71.7,
+      "note": "",
+      "score": 100,
+      "signals": [
+        "Upside to target",
+        "Below book",
+        "Off 52w high"
+      ],
+      "undervalued": true,
+      "thesis": "79% upside to the 8-analyst mean target of US$6.16 (hold), priced at 0.16x book, a 84% discount to net asset value, and 72% under its 52-week high.",
+      "sources": [
+        {
+          "title": "Ford, General Motors, Stellantis stocks fall for week ending Dec. 4",
+          "url": "https://finance.yahoo.com/video/ford-general-motors-stellantis-stocks-110001162.html",
+          "publisher": "USA TODAY",
+          "published": "2026-12-05T11:00:01Z",
+          "kind": "news"
+        },
+        {
+          "title": "Stellantis Stocks Fall 5.08% After UBS Downgrade to Sell on 2027 Cash Flow Doubts",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/stellantis-stocks-fall-5-08-120916710.html",
+          "publisher": "GuruFocus.com",
+          "published": "2026-12-04T12:09:16Z",
+          "kind": "news"
+        },
+        {
+          "title": "Tesla's UK Car Registrations Surge 37.5% While Ford Declines 33.6% in November",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/tesla-apos-uk-car-registrations-111913583.html",
+          "publisher": "MT Newswires",
+          "published": "2026-12-04T11:19:13Z",
+          "kind": "news"
+        },
+        {
+          "title": "Analyst targets and estimates",
+          "publisher": "Yahoo Finance",
+          "url": "https://finance.yahoo.com/quote/STLA/analysis/",
+          "kind": "data"
+        },
+        {
+          "title": "SEC filings (10-K, 10-Q, 8-K)",
+          "publisher": "SEC EDGAR",
+          "kind": "filing",
+          "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=STLA&type=10-&dateb=&owner=include&count=40"
+        }
+      ],
+      "new_today": true
+    },
+    {
+      "ticker": "CTVA",
+      "name": "Corteva, Inc.",
+      "market": "US",
+      "exchange": "NYQ",
+      "currency": "USD",
+      "theme": "Basic Materials",
+      "sector": "Basic Materials",
+      "industry": "Agricultural Inputs",
+      "type": "equity",
+      "next_earnings": "2027-02-03",
+      "avg_volume": 30488589.0,
+      "price": 8.17,
+      "change_1d_pct": -1.4,
+      "target_mean": 12.724,
+      "target_high": 16.0,
+      "target_low": 10.0,
+      "analyst_count": 17,
+      "recommendation": "buy",
+      "upside_pct": 55.7,
+      "book_value": 15.26,
+      "price_to_book": 0.54,
+      "forward_pe": 9.4,
+      "trailing_pe": 6.3,
+      "dividend_yield_pct": 8.69,
+      "market_cap": 5452028928.0,
+      "from_52w_high_pct": -44.1,
+      "note": "",
+      "score": 95.7,
+      "signals": [
+        "Upside to target",
+        "Below book",
+        "High yield",
+        "Off 52w high"
+      ],
+      "undervalued": true,
+      "thesis": "56% upside to the 17-analyst mean target of US$12.72 (buy), priced at 0.54x book, a 46% discount to net asset value, paying a 8.7% trailing yield, and 44% under its 52-week high.",
+      "sources": [
+        {
+          "title": "Corteva (CTVA) Looks Cheap After Its Brazil Setback; But Is the Worst Over?",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/corteva-ctva-looks-cheap-brazil-122836607.html",
+          "publisher": "Insider Monkey",
+          "published": "2026-12-06T12:28:36Z",
+          "kind": "news"
+        },
+        {
+          "title": "Corteva’s (CTVA) 8.75% Yield and Insider Buying: Bargain or Trap Today?",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/corteva-ctva-8-75-yield-011508858.html",
+          "publisher": "Insider Monkey",
+          "published": "2026-12-03T01:15:08Z",
+          "kind": "news"
+        },
+        {
+          "title": "Does The Drop In Corteva Stock Change Anything?",
+          "url": "https://www.trefis.com/stock/ctva/articles/630154/does-the-drop-in-corteva-stock-change-anything/2026-12-01",
+          "publisher": "Trefis",
+          "published": "2026-12-01T17:42:04Z",
+          "kind": "news"
+        },
+        {
+          "title": "Analyst targets and estimates",
+          "publisher": "Yahoo Finance",
+          "url": "https://finance.yahoo.com/quote/CTVA/analysis/",
+          "kind": "data"
+        },
+        {
+          "title": "SEC filings (10-K, 10-Q, 8-K)",
+          "publisher": "SEC EDGAR",
+          "kind": "filing",
+          "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=CTVA&type=10-&dateb=&owner=include&count=40"
+        }
+      ],
+      "new_today": true
+    },
+    {
+      "ticker": "BBD",
+      "name": "Banco Bradesco S.A.",
+      "market": "US",
+      "exchange": "NYQ",
+      "currency": "USD",
+      "theme": "Financial Services",
+      "sector": "Financial Services",
+      "industry": "Banks - Regional",
+      "type": "equity",
+      "next_earnings": "2027-02-05",
+      "avg_volume": 50443433.0,
+      "price": 2.5,
+      "change_1d_pct": -2.0,
+      "target_mean": 4.145,
+      "target_high": 4.75,
+      "target_low": 3.25,
+      "analyst_count": 6,
+      "recommendation": "buy",
+      "upside_pct": 65.8,
+      "book_value": 3.6709516,
+      "price_to_book": 0.68,
+      "forward_pe": 5.1,
+      "trailing_pe": 5.6,
+      "dividend_yield_pct": 52.2,
+      "market_cap": 27913443328.0,
+      "from_52w_high_pct": -45.4,
+      "note": "",
+      "score": 93.0,
+      "signals": [
+        "Upside to target",
+        "Below book",
+        "High yield",
+        "Off 52w high"
+      ],
+      "undervalued": true,
+      "thesis": "66% upside to the 6-analyst mean target of US$4.14 (buy), priced at 0.68x book, a 32% discount to net asset value, paying a 52.2% trailing yield, and 45% under its 52-week high.",
+      "sources": [
+        {
+          "title": "5 High-Yield Dividend Stocks With Big Insider Buys Right Now",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/5-high-yield-dividend-stocks-140448233.html",
+          "publisher": "Insider Monkey",
+          "published": "2026-12-03T14:04:48Z",
+          "kind": "news"
+        },
+        {
+          "title": "Brazil's incoming finance minister vows fiscal discipline to support lower rates",
+          "url": "https://finance.yahoo.com/economy/policy/articles/brazils-incoming-finance-minister-vows-170750773.html",
+          "publisher": "Reuters",
+          "published": "2026-12-01T17:07:50Z",
+          "kind": "news"
+        },
+        {
+          "title": "Exclusive-Brazil's next finance minister did not receive USP philosophy degree reported in bank filings",
+          "url": "https://finance.yahoo.com/economy/policy/articles/exclusive-brazils-next-finance-minister-155602657.html",
+          "publisher": "Reuters",
+          "published": "2026-12-01T16:32:13Z",
+          "kind": "news"
+        },
+        {
+          "title": "Analyst targets and estimates",
+          "publisher": "Yahoo Finance",
+          "url": "https://finance.yahoo.com/quote/BBD/analysis/",
+          "kind": "data"
+        },
+        {
+          "title": "SEC filings (10-K, 10-Q, 8-K)",
+          "publisher": "SEC EDGAR",
+          "kind": "filing",
+          "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=BBD&type=10-&dateb=&owner=include&count=40"
+        }
+      ],
+      "new_today": true
+    },
+    {
+      "ticker": "SKYD",
+      "name": "Skydance Corporation",
+      "market": "US",
+      "exchange": "NYQ",
+      "currency": "USD",
+      "theme": "Communication Services",
+      "sector": "Communication Services",
+      "industry": "Entertainment",
+      "type": "equity",
+      "next_earnings": "2027-02-25",
+      "avg_volume": 24755744.0,
+      "price": 6.41,
+      "change_1d_pct": 0.5,
+      "target_mean": 8.919,
+      "target_high": 12.65,
+      "target_low": 4.2,
+      "analyst_count": 18,
+      "recommendation": "hold",
+      "upside_pct": 39.1,
+      "book_value": 10.645,
+      "price_to_book": 0.6,
+      "forward_pe": 121.4,
+      "trailing_pe": null,
+      "dividend_yield_pct": 3.13,
+      "market_cap": 32333465600.0,
+      "from_52w_high_pct": -58.1,
+      "note": "",
+      "score": 68.8,
+      "signals": [
+        "Upside to target",
+        "Below book",
+        "Off 52w high"
+      ],
+      "undervalued": true,
+      "thesis": "39% upside to the 18-analyst mean target of US$8.92 (hold), priced at 0.60x book, a 40% discount to net asset value, and 58% under its 52-week high.",
+      "sources": [
+        {
+          "title": "Warner Bros. Employees Face Sobering Reality in 2027(edit1)",
+          "url": "https://finance.yahoo.com/media-advertising/articles/warner-bros-employees-face-sobering-201625672.html",
+          "publisher": "GuruFocus.com",
+          "published": "2026-12-04T20:16:25Z",
+          "kind": "news"
+        },
+        {
+          "title": "Skydance Layoffs Alert: How to Play SKYD Stock Amid Reports of 8,000 Skydance Job Cuts",
+          "url": "https://www.barchart.com/story/news/9146614/skydance-layoffs-alert-how-to-play-skyd-stock-amid-reports-of-8-000-skydance-job-cuts",
+          "publisher": "Barchart",
+          "published": "2026-12-04T20:11:11Z",
+          "kind": "news"
+        },
+        {
+          "title": "Skydance Could Cut Up to 8,000 Jobs After Its $111 Billion Warner Bros. Deal. Where Is the Ax Falling?",
+          "url": "https://www.entrepreneur.com/business-news/skydance-could-cut-up-to-8000-jobs-after-its-111-billion-warner-bros-deal",
+          "publisher": "Entrepreneur",
+          "published": "2026-12-04T14:45:00Z",
+          "kind": "news"
+        },
+        {
+          "title": "Analyst targets and estimates",
+          "publisher": "Yahoo Finance",
+          "url": "https://finance.yahoo.com/quote/SKYD/analysis/",
+          "kind": "data"
+        },
+        {
+          "title": "SEC filings (10-K, 10-Q, 8-K)",
+          "publisher": "SEC EDGAR",
+          "kind": "filing",
+          "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=SKYD&type=10-&dateb=&owner=include&count=40"
+        }
+      ],
+      "new_today": true
+    },
+    {
+      "ticker": "HL",
+      "name": "Hecla Mining Company",
+      "market": "US",
+      "exchange": "NYQ",
+      "currency": "USD",
+      "theme": "Basic Materials",
+      "sector": "Basic Materials",
+      "industry": "Silver",
+      "type": "equity",
+      "next_earnings": "2027-02-17",
+      "avg_volume": 33719101.0,
+      "price": 13.0,
+      "change_1d_pct": 0.9,
+      "target_mean": 21.375,
+      "target_high": 32.0,
+      "target_low": 15.0,
+      "analyst_count": 10,
+      "recommendation": "buy",
+      "upside_pct": 64.4,
+      "book_value": 4.199,
+      "price_to_book": 3.1,
+      "forward_pe": 14.4,
+      "trailing_pe": 15.5,
+      "dividend_yield_pct": 0.12,
+      "market_cap": 8733105152.0,
+      "from_52w_high_pct": -62.0,
+      "note": "",
+      "score": 65.2,
+      "signals": [
+        "Upside to target",
+        "Off 52w high"
+      ],
+      "undervalued": true,
+      "thesis": "64% upside to the 10-analyst mean target of US$21.38 (buy) and 62% under its 52-week high.",
+      "sources": [
+        {
+          "title": "Too Early To Buy Hecla Mining Stock?",
+          "url": "https://www.trefis.com/stock/hl/articles/631430/too-early-to-buy-hecla-mining-stock/2026-12-04",
+          "publisher": "Trefis",
+          "published": "2026-12-04T13:28:02Z",
+          "kind": "news"
+        },
+        {
+          "title": "Why Is Hecla Mining (HL) Down 15.9% Since Last Earnings Report?",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/why-hecla-mining-hl-down-153013153.html",
+          "publisher": "Zacks",
+          "published": "2026-12-03T15:30:13Z",
+          "kind": "news"
+        },
+        {
+          "title": "When Gold Slips, How Far Does Hecla Stock Fall?",
+          "url": "https://www.trefis.com/stock/hl/articles/630005/when-gold-slips-how-far-does-hecla-stock-fall/2026-12-01",
+          "publisher": "Trefis",
+          "published": "2026-12-01T13:38:33Z",
+          "kind": "news"
+        },
+        {
+          "title": "Analyst targets and estimates",
+          "publisher": "Yahoo Finance",
+          "url": "https://finance.yahoo.com/quote/HL/analysis/",
+          "kind": "data"
+        },
+        {
+          "title": "SEC filings (10-K, 10-Q, 8-K)",
+          "publisher": "SEC EDGAR",
+          "kind": "filing",
+          "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=HL&type=10-&dateb=&owner=include&count=40"
+        }
+      ],
+      "new_today": true
+    },
+    {
+      "ticker": "HTZ",
+      "name": "Hertz Global Holdings, Inc.",
+      "market": "US",
+      "exchange": "NMS",
+      "currency": "USD",
+      "theme": "Industrials",
+      "sector": "Industrials",
+      "industry": "Rental & Leasing Services",
+      "type": "equity",
+      "next_earnings": "2027-02-25",
+      "avg_volume": 18531076.0,
+      "price": 1.03,
+      "change_1d_pct": 0.0,
+      "target_mean": 1.808,
+      "target_high": 2.8,
+      "target_low": 1.0,
+      "analyst_count": 6,
+      "recommendation": "hold",
+      "upside_pct": 75.6,
+      "book_value": -1.371,
+      "price_to_book": null,
+      "forward_pe": -3.5,
+      "trailing_pe": null,
+      "dividend_yield_pct": null,
+      "market_cap": 368189760.0,
+      "from_52w_high_pct": -87.4,
+      "note": "",
+      "score": 65.0,
+      "signals": [
+        "Upside to target",
+        "Off 52w high"
+      ],
+      "undervalued": true,
+      "thesis": "76% upside to the 6-analyst mean target of US$1.81 (hold) and 87% under its 52-week high.",
+      "sources": [
+        {
+          "title": "Hertz (HTZ) Stock Fair Value Falls After Analysts Turn More Cautious",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/hertz-htz-stock-fair-value-031249421.html",
+          "publisher": "Simply Wall St.",
+          "published": "2026-12-06T03:12:49Z",
+          "kind": "news"
+        },
+        {
+          "title": "Capital One Travel Tuesday deals: Free 4th hotel night, 30% off stays, Hertz discounts",
+          "url": "https://finance.yahoo.com/personal-finance/credit-cards/article/capital-one-travel-tuesday-deals-free-4th-hotel-night-30-off-stays-hertz-discounts-165734348.html",
+          "publisher": "Yahoo Personal Finance",
+          "published": "2026-12-01T16:57:34Z",
+          "kind": "news"
+        },
+        {
+          "title": "Here's Why Investors Should Give Hertz Global Stock a Miss Now",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/heres-why-investors-hertz-global-165600624.html",
+          "publisher": "Zacks",
+          "published": "2026-11-30T16:56:00Z",
+          "kind": "news"
+        },
+        {
+          "title": "Analyst targets and estimates",
+          "publisher": "Yahoo Finance",
+          "url": "https://finance.yahoo.com/quote/HTZ/analysis/",
+          "kind": "data"
+        },
+        {
+          "title": "SEC filings (10-K, 10-Q, 8-K)",
+          "publisher": "SEC EDGAR",
+          "kind": "filing",
+          "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=HTZ&type=10-&dateb=&owner=include&count=40"
+        }
+      ],
+      "new_today": true
+    },
+    {
+      "ticker": "PACB",
+      "name": "Pacific Biosciences of California, Inc.",
+      "market": "US",
+      "exchange": "NMS",
+      "currency": "USD",
+      "theme": "Healthcare",
+      "sector": "Healthcare",
+      "industry": "Medical Devices",
+      "type": "equity",
+      "next_earnings": "2027-02-12",
+      "avg_volume": 13494507.0,
+      "price": 1.72,
+      "change_1d_pct": -2.3,
+      "target_mean": 2.743,
+      "target_high": 3.0,
+      "target_low": 2.0,
+      "analyst_count": 7,
+      "recommendation": "none",
+      "upside_pct": 59.5,
+      "book_value": -0.197,
+      "price_to_book": null,
+      "forward_pe": -4.3,
+      "trailing_pe": null,
+      "dividend_yield_pct": null,
+      "market_cap": 538233984.0,
+      "from_52w_high_pct": -50.0,
+      "note": "",
+      "score": 64.5,
+      "signals": [
+        "Upside to target",
+        "Off 52w high"
+      ],
+      "undervalued": true,
+      "thesis": "60% upside to the 7-analyst mean target of US$2.74 and 50% under its 52-week high.",
+      "sources": [
+        {
+          "title": "Why Pacific Biosciences Bears Were Right Before The Drop",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/why-pacific-biosciences-bears-were-150948782.html",
+          "publisher": "Simply Wall St.",
+          "published": "2026-11-27T15:09:48Z",
+          "kind": "news"
+        },
+        {
+          "title": "Here's Why Pacific Biosciences (PACB) Is a Great 'Buy the Bottom' Stock Now",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/heres-why-pacific-biosciences-pacb-135501776.html",
+          "publisher": "Zacks",
+          "published": "2026-11-16T13:55:01Z",
+          "kind": "news"
+        },
+        {
+          "title": "PacBio (PACB) Stock Sees Split Analyst Revisions As Fair Value Edges Higher",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/pacbio-pacb-stock-sees-split-051427835.html",
+          "publisher": "Simply Wall St.",
+          "published": "2026-11-16T05:14:27Z",
+          "kind": "news"
+        },
+        {
+          "title": "Analyst targets and estimates",
+          "publisher": "Yahoo Finance",
+          "url": "https://finance.yahoo.com/quote/PACB/analysis/",
+          "kind": "data"
+        },
+        {
+          "title": "SEC filings (10-K, 10-Q, 8-K)",
+          "publisher": "SEC EDGAR",
+          "kind": "filing",
+          "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=PACB&type=10-&dateb=&owner=include&count=40"
+        }
+      ],
+      "new_today": true
+    },
+    {
+      "ticker": "RIG",
+      "name": "Transocean Ltd.",
+      "market": "US",
+      "exchange": "NYQ",
+      "currency": "USD",
+      "theme": "Energy",
+      "sector": "Energy",
+      "industry": "Oil & Gas Drilling",
+      "type": "equity",
+      "next_earnings": "2027-02-19",
+      "avg_volume": 49450660.0,
+      "price": 4.84,
+      "change_1d_pct": -1.0,
+      "target_mean": 6.562,
+      "target_high": 10.0,
+      "target_low": 4.5,
+      "analyst_count": 12,
+      "recommendation": "buy",
+      "upside_pct": 35.6,
+      "book_value": 7.568,
+      "price_to_book": 0.64,
+      "forward_pe": 17.5,
+      "trailing_pe": 11.3,
+      "dividend_yield_pct": null,
+      "market_cap": 10526622720.0,
+      "from_52w_high_pct": -36.8,
+      "note": "",
+      "score": 58.6,
+      "signals": [
+        "Upside to target",
+        "Below book",
+        "Off 52w high"
+      ],
+      "undervalued": true,
+      "thesis": "36% upside to the 12-analyst mean target of US$6.56 (buy), priced at 0.64x book, a 36% discount to net asset value, and 37% under its 52-week high.",
+      "sources": [
+        {
+          "title": "IWM Charges 0.19% for Small Caps. BNY Sells a 600-Stock Small-Cap ETF for 0.04%, and It Holds Under $100 Million",
+          "url": "https://247wallst.com/investing/etf/2026/12/05/iwm-charges-0-19-for-small-caps-bny-sells-a-600-stock-small-cap-etf-for-0-04-and-it-holds-under-100-million/",
+          "publisher": "24/7 Wall St.",
+          "published": "2026-12-05T17:33:52Z",
+          "kind": "news"
+        },
+        {
+          "title": "Why Is Transocean Stock's Cash Yield So High?",
+          "url": "https://www.trefis.com/stock/rig/articles/631357/why-is-transocean-stock-s-cash-yield-so-high/2026-12-04",
+          "publisher": "Trefis",
+          "published": "2026-12-04T20:41:43Z",
+          "kind": "news"
+        },
+        {
+          "title": "Is Transocean (RIG) Undervalued After Its Valaris Acquisition?",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/transocean-rig-undervalued-valaris-acquisition-121754239.html",
+          "publisher": "Simply Wall St.",
+          "published": "2026-12-04T12:17:54Z",
+          "kind": "news"
+        },
+        {
+          "title": "Analyst targets and estimates",
+          "publisher": "Yahoo Finance",
+          "url": "https://finance.yahoo.com/quote/RIG/analysis/",
+          "kind": "data"
+        },
+        {
+          "title": "SEC filings (10-K, 10-Q, 8-K)",
+          "publisher": "SEC EDGAR",
+          "kind": "filing",
+          "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=RIG&type=10-&dateb=&owner=include&count=40"
+        }
+      ],
+      "new_today": true
+    },
+    {
+      "ticker": "DCRU.SI",
+      "name": "Digital Core REIT",
+      "market": "SG",
+      "exchange": "SES",
+      "currency": "USD",
+      "theme": "Real Estate",
+      "sector": "Real Estate",
+      "industry": "REIT - Specialty",
+      "type": "reit",
+      "next_earnings": null,
+      "avg_volume": 2541318.0,
+      "price": 0.42,
+      "change_1d_pct": 0.0,
+      "target_mean": 0.684,
+      "target_high": 0.93,
+      "target_low": 0.53,
+      "analyst_count": 5,
+      "recommendation": "none",
+      "upside_pct": 62.9,
+      "book_value": 0.793,
+      "price_to_book": 0.53,
+      "forward_pe": 8.9,
+      "trailing_pe": 14.0,
+      "dividend_yield_pct": 8.57,
+      "market_cap": 534615392.0,
+      "from_52w_high_pct": -27.0,
+      "note": "",
+      "score": 100,
+      "signals": [
+        "Upside to target",
+        "Below book",
+        "High yield",
+        "Off 52w high"
+      ],
+      "undervalued": true,
+      "thesis": "63% upside to the 5-analyst mean target of US$0.68, priced at 0.53x book, a 47% discount to net asset value, paying a 8.6% trailing yield, and 27% under its 52-week high.",
+      "sources": [
+        {
+          "title": "3 Data Center REIT Stocks In Focus After Anthropic’s AI Funding Push",
+          "url": "https://finance.yahoo.com/real-estate/articles/3-data-center-reit-stocks-151033111.html",
+          "publisher": "Simply Wall St.",
+          "published": "2026-11-10T15:10:33Z",
+          "kind": "news"
+        },
+        {
+          "title": "Digital Core REIT (SGX:DCRU) Q3 Results Deepen Earnings Strain",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/digital-core-reit-sgx-dcru-021109365.html",
+          "publisher": "Simply Wall St.",
+          "published": "2026-10-29T02:11:09Z",
+          "kind": "news"
+        },
+        {
+          "title": "3 Data Center REIT Stocks Riding The AI Infrastructure Buildout",
+          "url": "https://finance.yahoo.com/real-estate/articles/3-data-center-reit-stocks-151250513.html",
+          "publisher": "Simply Wall St.",
+          "published": "2026-10-26T15:12:50Z",
+          "kind": "news"
+        },
+        {
+          "title": "Analyst targets and estimates",
+          "publisher": "Yahoo Finance",
+          "url": "https://finance.yahoo.com/quote/DCRU.SI/analysis/",
+          "kind": "data"
+        },
+        {
+          "title": "SGX company announcements",
+          "publisher": "SGX",
+          "kind": "filing",
+          "url": "https://www.sgx.com/securities/company-announcements"
+        }
+      ],
+      "new_today": true
+    },
+    {
+      "ticker": "U14.SI",
+      "name": "UOL Group Limited",
+      "market": "SG",
+      "exchange": "SES",
+      "currency": "SGD",
+      "theme": "Real Estate",
+      "sector": "Real Estate",
+      "industry": "Real Estate - Development",
+      "type": "equity",
+      "next_earnings": "2027-02-25",
+      "avg_volume": 1697242.0,
+      "price": 7.32,
+      "change_1d_pct": -2.0,
+      "target_mean": 11.911,
+      "target_high": 13.15,
+      "target_low": 7.0,
+      "analyst_count": 10,
+      "recommendation": "none",
+      "upside_pct": 62.7,
+      "book_value": 14.2,
+      "price_to_book": 0.52,
+      "forward_pe": 12.3,
+      "trailing_pe": 11.8,
+      "dividend_yield_pct": 2.41,
+      "market_cap": 6203048960.0,
+      "from_52w_high_pct": -36.2,
+      "note": "",
+      "score": 92.6,
+      "signals": [
+        "Upside to target",
+        "Below book",
+        "Off 52w high"
+      ],
+      "undervalued": true,
+      "thesis": "63% upside to the 10-analyst mean target of S$11.91, priced at 0.52x book, a 48% discount to net asset value, and 36% under its 52-week high.",
+      "sources": [
+        {
+          "title": "UOL Group (SGX:U14) Stock Looks Fully Priced On Current Cash Flow",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/uol-group-sgx-u14-stock-221449003.html",
+          "publisher": "Simply Wall St.",
+          "published": "2026-11-27T22:14:49Z",
+          "kind": "news"
+        },
+        {
+          "title": "UOL Group (SGX:U14) Stock Looks Fully Priced On Cash Flow",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/uol-group-sgx-u14-stock-041712216.html",
+          "publisher": "Simply Wall St.",
+          "published": "2026-10-20T04:17:12Z",
+          "kind": "news"
+        },
+        {
+          "title": "Should You Buy UOL Group Limited (SGX:U14) For Its Upcoming Dividend?",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/buy-uol-group-limited-sgx-221254392.html",
+          "publisher": "Simply Wall St.",
+          "published": "2026-04-30T22:12:54Z",
+          "kind": "news"
+        },
+        {
+          "title": "Analyst targets and estimates",
+          "publisher": "Yahoo Finance",
+          "url": "https://finance.yahoo.com/quote/U14.SI/analysis/",
+          "kind": "data"
+        },
+        {
+          "title": "SGX company announcements",
+          "publisher": "SGX",
+          "kind": "filing",
+          "url": "https://www.sgx.com/securities/company-announcements"
+        }
+      ],
+      "new_today": true
+    },
+    {
+      "ticker": "C09.SI",
+      "name": "City Developments Limited",
+      "market": "SG",
+      "exchange": "SES",
+      "currency": "SGD",
+      "theme": "Real Estate",
+      "sector": "Real Estate",
+      "industry": "Real Estate - Development",
+      "type": "equity",
+      "next_earnings": "2027-02-26",
+      "avg_volume": 2264214.0,
+      "price": 6.31,
+      "change_1d_pct": -0.8,
+      "target_mean": 10.353,
+      "target_high": 12.11,
+      "target_low": 6.1,
+      "analyst_count": 13,
+      "recommendation": "buy",
+      "upside_pct": 64.1,
+      "book_value": 10.467,
+      "price_to_book": 0.6,
+      "forward_pe": 12.3,
+      "trailing_pe": 6.9,
+      "dividend_yield_pct": 4.87,
+      "market_cap": 5637364736.0,
+      "from_52w_high_pct": -37.5,
+      "note": "",
+      "score": 92.3,
+      "signals": [
+        "Upside to target",
+        "Below book",
+        "Off 52w high"
+      ],
+      "undervalued": true,
+      "thesis": "64% upside to the 13-analyst mean target of S$10.35 (buy), priced at 0.60x book, a 40% discount to net asset value, paying a 4.9% trailing yield, and 38% under its 52-week high.",
+      "sources": [
+        {
+          "title": "City Developments Shares Slid Even Though Profit Rose",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/city-developments-shares-slid-even-051508706.html",
+          "publisher": "Simply Wall St.",
+          "published": "2026-11-26T05:15:08Z",
+          "kind": "news"
+        },
+        {
+          "title": "City Developments (SGX:C09) Stock May Be 44% Undervalued On Future Cash Flow",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/city-developments-sgx-c09-stock-111144815.html",
+          "publisher": "Simply Wall St.",
+          "published": "2026-10-25T11:11:44Z",
+          "kind": "news"
+        },
+        {
+          "title": "London’s property crisis is only just beginning",
+          "url": "https://uk.finance.yahoo.com/news/london-property-crisis-only-just-050000532.html",
+          "publisher": "The Telegraph",
+          "published": "2026-09-29T05:00:00Z",
+          "kind": "news"
+        },
+        {
+          "title": "Analyst targets and estimates",
+          "publisher": "Yahoo Finance",
+          "url": "https://finance.yahoo.com/quote/C09.SI/analysis/",
+          "kind": "data"
+        },
+        {
+          "title": "SGX company announcements",
+          "publisher": "SGX",
+          "kind": "filing",
+          "url": "https://www.sgx.com/securities/company-announcements"
+        }
+      ],
+      "new_today": true
+    },
+    {
+      "ticker": "J85.SI",
+      "name": "CDL Hospitality Trusts",
+      "market": "SG",
+      "exchange": "SES",
+      "currency": "SGD",
+      "theme": "Real Estate",
+      "sector": "Real Estate",
+      "industry": "REIT - Hotel & Motel",
+      "type": "reit",
+      "next_earnings": null,
+      "avg_volume": 1686039.0,
+      "price": 0.645,
+      "change_1d_pct": -2.3,
+      "target_mean": 0.77,
+      "target_high": 0.98,
+      "target_low": 0.55,
+      "analyst_count": 11,
+      "recommendation": "hold",
+      "upside_pct": 19.5,
+      "book_value": 1.373,
+      "price_to_book": 0.47,
+      "forward_pe": 16.1,
+      "trailing_pe": null,
+      "dividend_yield_pct": 7.58,
+      "market_cap": 834361408.0,
+      "from_52w_high_pct": -27.1,
+      "note": "",
+      "score": 78.3,
+      "signals": [
+        "Upside to target",
+        "Below book",
+        "High yield",
+        "Off 52w high"
+      ],
+      "undervalued": true,
+      "thesis": "20% upside to the 11-analyst mean target of S$0.77 (hold), priced at 0.47x book, a 53% discount to net asset value, paying a 7.6% trailing yield, and 27% under its 52-week high.",
+      "sources": [
+        {
+          "title": "CDL Hospitality Trusts (J85.SI) stock price, news, quote and history",
+          "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9zd2NoN1BJcnlvSW5WOVl4enNwM3FQVVU3SFBaVFo0TTEzbFA0LUU2RVpfbG5VWkhkaU14YldNSUpuM01UcWR4Qm5DbjFfWVNzOW83Ug?oc=5",
+          "publisher": "Yahoo Finance Singapore",
+          "published": "2026-12-03T21:58:17+00:00",
+          "kind": "news"
+        },
+        {
+          "title": "CDL Hospitality Trusts’ preferential offer not fully subscribed",
+          "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOMGl1cWFJYTc2aTYtaDhuOFZoRnBkaEozYkZxLTV3Rk80LW85RS1pbERKZzk4QnhxYXlqa3MtNEVtVm8tX2lxcnJUV0F6QVV2REw5enZmejRkY2FmOFhwY2d6aXZ2eVB5R19fM3hkdXlQZ0NSRldEdFV1VEFsZ2w3c0dvNWFwUXA2VVBXaEV6T3RhejhGMmhyLU1jYlBoc3J6RUtuNWgtOTRyZw?oc=5",
+          "publisher": "The Edge Singapore",
+          "published": "2026-12-03T13:59:02+00:00",
+          "kind": "news"
+        },
+        {
+          "title": "Investors cool to CDLHT’s preferential offering, with a subscription rate of under 70%",
+          "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNcHNOU2pmRm9UUUxQaml3SUxTMmw0cjVPcXpkbWQxSGxoTEQ4SlF5TmxZZ0trblVkekVEOVZxX0V6UThlTXlDbS1kN2c1WlZueTFzXzIzcmdhcTN2d3h1WFdnNFFGMzYxdWNLbUV3amxnOU11SHZvUnRfUktxb2ZQVmM4Z2xsM0NKZG03WEdycVBkajZCX1g2WDh1V0JnRFdSR0hnUl9RckNHV2VORUVpQWdaV1o4WFBpVFRJQXdicUdhbV95SEZPTFFiNWNudVZGZmc?oc=5",
+          "publisher": "The Business Times",
+          "published": "2026-12-04T11:11:00+00:00",
+          "kind": "news"
+        },
+        {
+          "title": "Analyst targets and estimates",
+          "publisher": "Yahoo Finance",
+          "url": "https://finance.yahoo.com/quote/J85.SI/analysis/",
+          "kind": "data"
+        },
+        {
+          "title": "SGX company announcements",
+          "publisher": "SGX",
+          "kind": "filing",
+          "url": "https://www.sgx.com/securities/company-announcements"
+        }
+      ],
+      "new_today": true
+    },
+    {
+      "ticker": "8AZ.SI",
+      "name": "Aztech Global Ltd.",
+      "market": "SG",
+      "exchange": "SES",
+      "currency": "SGD",
+      "theme": "Technology",
+      "sector": "Technology",
+      "industry": "Electronic Components",
+      "type": "equity",
+      "next_earnings": null,
+      "avg_volume": 1562579.0,
+      "price": 0.33,
+      "change_1d_pct": -1.5,
+      "target_mean": 0.54,
+      "target_high": 0.66,
+      "target_low": 0.44,
+      "analyst_count": 4,
+      "recommendation": "none",
+      "upside_pct": 63.6,
+      "book_value": 0.284,
+      "price_to_book": 1.16,
+      "forward_pe": 8.0,
+      "trailing_pe": 8.3,
+      "dividend_yield_pct": 10.45,
+      "market_cap": 254691872.0,
+      "from_52w_high_pct": -69.7,
+      "note": "",
+      "score": 77.0,
+      "signals": [
+        "Upside to target",
+        "High yield",
+        "Off 52w high"
+      ],
+      "undervalued": true,
+      "thesis": "64% upside to the 4-analyst mean target of S$0.54, paying a 10.4% trailing yield, and 70% under its 52-week high.",
+      "sources": [
+        {
+          "title": "Aztech Global (SGX:8AZ) Stock Confronts Q3 Earnings Dividend Strain",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/aztech-global-sgx-8az-stock-010849539.html",
+          "publisher": "Simply Wall St.",
+          "published": "2026-10-29T01:08:49Z",
+          "kind": "news"
+        },
+        {
+          "title": "Aztech Global's (SGX:8AZ) Anemic Earnings Might Be Worse Than You Think",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/aztech-globals-sgx-8az-anemic-223847752.html",
+          "publisher": "Simply Wall St.",
+          "published": "2026-04-09T22:38:47Z",
+          "kind": "news"
+        },
+        {
+          "title": "Aztech Global Ltd. (SGX:8AZ) insiders have significant skin in the game with 71% ownership",
+          "url": "https://finance.yahoo.com/news/aztech-global-ltd-sgx-8az-225656446.html",
+          "publisher": "Simply Wall St.",
+          "published": "2026-01-05T22:56:56Z",
+          "kind": "news"
+        },
+        {
+          "title": "Analyst targets and estimates",
+          "publisher": "Yahoo Finance",
+          "url": "https://finance.yahoo.com/quote/8AZ.SI/analysis/",
+          "kind": "data"
+        },
+        {
+          "title": "SGX company announcements",
+          "publisher": "SGX",
+          "kind": "filing",
+          "url": "https://www.sgx.com/securities/company-announcements"
+        }
+      ],
+      "new_today": true
+    },
+    {
+      "ticker": "EB5.SI",
+      "name": "First Resources Limited",
+      "market": "SG",
+      "exchange": "SES",
+      "currency": "SGD",
+      "theme": "Consumer Defensive",
+      "sector": "Consumer Defensive",
+      "industry": "Packaged Foods",
+      "type": "equity",
+      "next_earnings": null,
+      "avg_volume": 2907399.0,
+      "price": 2.79,
+      "change_1d_pct": -3.5,
+      "target_mean": 4.991,
+      "target_high": 6.334334,
+      "target_low": 3.6172142,
+      "analyst_count": 8,
+      "recommendation": "none",
+      "upside_pct": 78.9,
+      "book_value": 1.2619038,
+      "price_to_book": 2.21,
+      "forward_pe": 7.3,
+      "trailing_pe": 7.5,
+      "dividend_yield_pct": 4.88,
+      "market_cap": 4319312896.0,
+      "from_52w_high_pct": -46.8,
+      "note": "",
+      "score": 72.3,
+      "signals": [
+        "Upside to target",
+        "Off 52w high"
+      ],
+      "undervalued": true,
+      "thesis": "79% upside to the 8-analyst mean target of S$4.99, paying a 4.9% trailing yield, and 47% under its 52-week high.",
+      "sources": [
+        {
+          "title": "First Resources (SGX:EB5) Stock Appears Reasonably Priced On Its 155% Five Year Run",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/first-resources-sgx-eb5-stock-191659747.html",
+          "publisher": "Simply Wall St.",
+          "published": "2026-11-11T19:16:59Z",
+          "kind": "news"
+        },
+        {
+          "title": "Can First Resources (SGX:EB5) Be Overvalued After A 224% Run?",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/first-resources-sgx-eb5-overvalued-101214422.html",
+          "publisher": "Simply Wall St.",
+          "published": "2026-10-20T10:12:14Z",
+          "kind": "news"
+        },
+        {
+          "title": "Should You Be Adding First Resources (SGX:EB5) To Your Watchlist Today?",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/adding-first-resources-sgx-eb5-054311670.html",
+          "publisher": "Simply Wall St.",
+          "published": "2026-05-25T05:43:11Z",
+          "kind": "news"
+        },
+        {
+          "title": "Analyst targets and estimates",
+          "publisher": "Yahoo Finance",
+          "url": "https://finance.yahoo.com/quote/EB5.SI/analysis/",
+          "kind": "data"
+        },
+        {
+          "title": "SGX company announcements",
+          "publisher": "SGX",
+          "kind": "filing",
+          "url": "https://www.sgx.com/securities/company-announcements"
+        }
+      ],
+      "new_today": true
+    },
+    {
+      "ticker": "AU8U.SI",
+      "name": "CapitaLand China Trust",
+      "market": "SG",
+      "exchange": "SES",
+      "currency": "SGD",
+      "theme": "Real Estate",
+      "sector": "Real Estate",
+      "industry": "REIT - Retail",
+      "type": "reit",
+      "next_earnings": null,
+      "avg_volume": 1943988.0,
+      "price": 0.58,
+      "change_1d_pct": -2.5,
+      "target_mean": 0.692,
+      "target_high": 0.85,
+      "target_low": 0.6,
+      "analyst_count": 5,
+      "recommendation": "none",
+      "upside_pct": 19.3,
+      "book_value": 1.043,
+      "price_to_book": 0.56,
+      "forward_pe": 12.0,
+      "trailing_pe": null,
+      "dividend_yield_pct": 8.07,
+      "market_cap": 1019147072.0,
+      "from_52w_high_pct": -28.4,
+      "note": "",
+      "score": 71.5,
+      "signals": [
+        "Upside to target",
+        "Below book",
+        "High yield",
+        "Off 52w high"
+      ],
+      "undervalued": true,
+      "thesis": "19% upside to the 5-analyst mean target of S$0.69, priced at 0.56x book, a 44% discount to net asset value, paying a 8.1% trailing yield, and 28% under its 52-week high.",
+      "sources": [
+        {
+          "title": "Undervalued Small Caps In Global With Insider Action For June 2026",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/undervalued-small-caps-global-insider-093941437.html",
+          "publisher": "Simply Wall St.",
+          "published": "2026-06-12T09:39:41Z",
+          "kind": "news"
+        },
+        {
+          "title": "Undervalued Small Caps With Insider Buying In Global For June 2026",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/undervalued-small-caps-insider-buying-093942932.html",
+          "publisher": "Simply Wall St.",
+          "published": "2026-06-11T09:39:42Z",
+          "kind": "news"
+        },
+        {
+          "title": "Global's Undervalued Small Caps With Insider Action In June 2026",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/globals-undervalued-small-caps-insider-093943292.html",
+          "publisher": "Simply Wall St.",
+          "published": "2026-06-10T09:39:43Z",
+          "kind": "news"
+        },
+        {
+          "title": "Analyst targets and estimates",
+          "publisher": "Yahoo Finance",
+          "url": "https://finance.yahoo.com/quote/AU8U.SI/analysis/",
+          "kind": "data"
+        },
+        {
+          "title": "SGX company announcements",
+          "publisher": "SGX",
+          "kind": "filing",
+          "url": "https://www.sgx.com/securities/company-announcements"
+        }
+      ],
+      "new_today": true
+    },
+    {
+      "ticker": "9CI.SI",
+      "name": "CapitaLand Investment Limited",
+      "market": "SG",
+      "exchange": "SES",
+      "currency": "SGD",
+      "theme": "Real Estate",
+      "sector": "Real Estate",
+      "industry": "Real Estate Services",
+      "type": "equity",
+      "next_earnings": "2027-02-10",
+      "avg_volume": 11413104.0,
+      "price": 2.21,
+      "change_1d_pct": -1.8,
+      "target_mean": 3.368,
+      "target_high": 3.8,
+      "target_low": 3.0,
+      "analyst_count": 15,
+      "recommendation": "strong_buy",
+      "upside_pct": 52.4,
+      "book_value": 2.511,
+      "price_to_book": 0.88,
+      "forward_pe": 17.2,
+      "trailing_pe": 55.3,
+      "dividend_yield_pct": 5.33,
+      "market_cap": 11036930048.0,
+      "from_52w_high_pct": -30.5,
+      "note": "",
+      "score": 71.4,
+      "signals": [
+        "Upside to target",
+        "Below book",
+        "High yield",
+        "Off 52w high"
+      ],
+      "undervalued": true,
+      "thesis": "52% upside to the 15-analyst mean target of S$3.37 (strong buy), priced at 0.88x book, a 12% discount to net asset value, paying a 5.3% trailing yield, and 30% under its 52-week high.",
+      "sources": [
+        {
+          "title": "CapitaLand Investment (SGX:9CI) Stock Looks Priced At A Premium After 16% Fall",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/capitaland-investment-sgx-9ci-stock-111312823.html",
+          "publisher": "Simply Wall St.",
+          "published": "2026-11-28T11:13:12Z",
+          "kind": "news"
+        },
+        {
+          "title": "CapitaLand Investment (SGX:9CI) Stock Could Be Above Fair Value On Earnings",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/capitaland-investment-sgx-9ci-stock-131213603.html",
+          "publisher": "Simply Wall St.",
+          "published": "2026-10-24T13:12:13Z",
+          "kind": "news"
+        },
+        {
+          "title": "Learn Why The Bull Case For CapitaLand India Trust Stock Could Change Following Chennai Data Centre Launch",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/learn-why-bull-case-capitaland-091647965.html",
+          "publisher": "Simply Wall St.",
+          "published": "2026-10-22T09:16:47Z",
+          "kind": "news"
+        },
+        {
+          "title": "Analyst targets and estimates",
+          "publisher": "Yahoo Finance",
+          "url": "https://finance.yahoo.com/quote/9CI.SI/analysis/",
+          "kind": "data"
+        },
+        {
+          "title": "SGX company announcements",
+          "publisher": "SGX",
+          "kind": "filing",
+          "url": "https://www.sgx.com/securities/company-announcements"
+        }
+      ],
+      "new_today": true
     }
   ],
   "errors": [],
