@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T23:42:25+08:00",
+  "generated_at": "2026-12-06T23:54:26+08:00",
   "is_sample": false,
   "source": "Yahoo Finance via yfinance; news from Yahoo Finance and Google News",
   "criteria": {
@@ -222,10 +222,10 @@
           "kind": "news"
         },
         {
-          "title": "Dow Jones Futures Due With Nvidia Accounting In Focus. 23-Hour Trading Begins Tonight.",
-          "url": "https://www.investors.com/market-trend/stock-market-today/dow-jones-futures-sp-500-breaks-openai-nvidia-fed-rate-hike-23-hour-trading/?src=A00220&yptr=yahoo",
-          "publisher": "Investor's Business Daily",
-          "published": "2026-12-06T15:33:39Z",
+          "title": "Goldman Sachs sends a strong signal to Nvidia stock investors",
+          "url": "https://www.thestreet.com/investing/stocks/goldman-sachs-sends-a-strong-signal-to-nvidia-stock-investors",
+          "publisher": "TheStreet",
+          "published": "2026-12-06T15:37:00Z",
           "kind": "news"
         },
         {
@@ -484,8 +484,8 @@
       "upside_pct": 38.2,
       "book_value": 53.646,
       "price_to_book": 5.32,
-      "forward_pe": 18.7,
-      "trailing_pe": 14.9,
+      "forward_pe": 18.5,
+      "trailing_pe": 14.8,
       "dividend_yield_pct": 0.29,
       "market_cap": 3508584841216.0,
       "from_52w_high_pct": -30.2,
@@ -771,8 +771,8 @@
       "upside_pct": 34.9,
       "book_value": 106.567,
       "price_to_book": 5.87,
-      "forward_pe": 17.6,
-      "trailing_pe": 20.6,
+      "forward_pe": 17.5,
+      "trailing_pe": 21.3,
       "dividend_yield_pct": 0.33,
       "market_cap": 1599440158720.0,
       "from_52w_high_pct": -19.8,
@@ -784,7 +784,7 @@
       "undervalued": true,
       "thesis": "35% upside to the 58-analyst mean target of US$844.26 (strong buy).",
       "known_for": "Facebook, Instagram and WhatsApp; Quest VR headsets and Ray-Ban smart glasses.",
-      "outlook": "Revenue +26% year on year; analysts expect earnings to grow about 17% over the next year; 58 analysts rate it strong buy.",
+      "outlook": "Revenue +26% year on year; analysts expect earnings to grow about 22% over the next year; 58 analysts rate it strong buy.",
       "sources": [
         {
           "title": "AWS CEO Sees “50 to 90%” of Workloads on Open-Weights Models. That’s Good News for Amazon and Alphabet",
@@ -1285,7 +1285,7 @@
       "upside_pct": 25.0,
       "book_value": 7.321,
       "price_to_book": 6.83,
-      "forward_pe": 18.9,
+      "forward_pe": 19.1,
       "trailing_pe": null,
       "dividend_yield_pct": null,
       "market_cap": 22200311808.0,
@@ -1713,7 +1713,7 @@
       "book_value": 29.986,
       "price_to_book": 1.21,
       "forward_pe": 10.4,
-      "trailing_pe": 6.5,
+      "trailing_pe": 6.4,
       "dividend_yield_pct": 4.38,
       "market_cap": 59744485376.0,
       "from_52w_high_pct": -19.6,
@@ -1784,7 +1784,7 @@
       "book_value": 15.614,
       "price_to_book": 1.85,
       "forward_pe": 9.8,
-      "trailing_pe": 41.8,
+      "trailing_pe": 41.2,
       "dividend_yield_pct": 7.59,
       "market_cap": 164497784832.0,
       "from_52w_high_pct": -8.2,
@@ -1927,7 +1927,7 @@
       "upside_pct": 5.9,
       "book_value": 41.528,
       "price_to_book": 1.45,
-      "forward_pe": 38.8,
+      "forward_pe": 38.0,
       "trailing_pe": 41.3,
       "dividend_yield_pct": 5.44,
       "market_cap": 57459150848.0,
@@ -1943,6 +1943,13 @@
       "outlook": "Revenue +10% year on year; 21 analysts rate it hold.",
       "sources": [
         {
+          "title": "$5,000 a Month in Dividends: What It Takes if You Start at 40, at 50, or at 60",
+          "url": "https://247wallst.com/personal-finance/2026/12/06/5000-a-month-in-dividends-what-it-takes-if-you-start-at-40-at-50-or-at-60/",
+          "publisher": "24/7 Wall St.",
+          "published": "2026-12-06T15:39:41Z",
+          "kind": "news"
+        },
+        {
           "title": "Learn Why The Bull Case For Realty Income Stock Could Change Following Europe Joint Venture",
           "url": "https://finance.yahoo.com/real-estate/articles/learn-why-bull-case-realty-150829826.html",
           "publisher": "Simply Wall St.",
@@ -1954,13 +1961,6 @@
           "url": "https://247wallst.com/personal-finance/2026/12/06/im-66-and-want-to-put-300000-into-realty-income-for-a-monthly-check-my-wife-says-1-stock-is-too-risky-whos-right/",
           "publisher": "24/7 Wall St.",
           "published": "2026-12-06T14:03:31Z",
-          "kind": "news"
-        },
-        {
-          "title": "Realty Income's Monthly Dividend: Check This Number Before Trusting the Yield",
-          "url": "https://www.fool.com/investing/2026/12/06/realty-income-s-monthly-dividend-check-this-number-before-trusting-the-yield/",
-          "publisher": "Motley Fool",
-          "published": "2026-12-06T12:50:02Z",
           "kind": "news"
         },
         {
@@ -2014,6 +2014,13 @@
       "outlook": "Revenue +22% year on year; expected to return to profit over the next year; 30 analysts rate it buy.",
       "sources": [
         {
+          "title": "This Cybersecurity Stock Just Topped Wall Street's Expectations, and It's Still Much Cheaper Than CrowdStrike and Palo Alto Networks",
+          "url": "https://www.fool.com/investing/2026/12/06/this-cybersecurity-stock-topped-wall-street-s-expectations-cheaper-crowdstrike-palo-alto-networks/",
+          "publisher": "Motley Fool",
+          "published": "2026-12-06T15:40:02Z",
+          "kind": "news"
+        },
+        {
           "title": "Here's Why SentinelOne Stock Surged on Friday",
           "url": "https://www.fool.com/investing/2026/12/04/here-is-why-sentinelone-stock-surged-on-friday/",
           "publisher": "Motley Fool",
@@ -2025,13 +2032,6 @@
           "url": "https://www.barchart.com/story/news/9149374/a-300-million-reason-to-buy-sentinelone-stock-today",
           "publisher": "Barchart",
           "published": "2026-12-04T22:54:16Z",
-          "kind": "news"
-        },
-        {
-          "title": "The Case for Cybersecurity Stock Fortinet Getting a Billings Bump in 2027",
-          "url": "https://www.barrons.com/articles/fortinet-stock-price-cybersecurity-analyst-b2f1058e?siteid=yhoof2&yptr=yahoo",
-          "publisher": "Barrons.com",
-          "published": "2026-12-04T22:04:00Z",
           "kind": "news"
         },
         {
@@ -2085,6 +2085,13 @@
       "outlook": "Revenue +28% year on year; analysts expect earnings to more than double next year; 47 analysts rate it buy.",
       "sources": [
         {
+          "title": "This Cybersecurity Stock Just Topped Wall Street's Expectations, and It's Still Much Cheaper Than CrowdStrike and Palo Alto Networks",
+          "url": "https://www.fool.com/investing/2026/12/06/this-cybersecurity-stock-topped-wall-street-s-expectations-cheaper-crowdstrike-palo-alto-networks/",
+          "publisher": "Motley Fool",
+          "published": "2026-12-06T15:40:02Z",
+          "kind": "news"
+        },
+        {
           "title": "Don’t Ignore These 2 Numbers if You Own CrowdStrike Stock",
           "url": "https://www.fool.com/investing/2026/12/06/don-t-ignore-these-2-numbers-if-you-own-crowdstrike-stock/",
           "publisher": "Motley Fool",
@@ -2096,13 +2103,6 @@
           "url": "https://finance.yahoo.com/technology/ai/articles/crowdstrike-crwd-lands-federal-ai-190849835.html",
           "publisher": "Simply Wall St.",
           "published": "2026-12-05T19:08:49Z",
-          "kind": "news"
-        },
-        {
-          "title": "Priced for Perfection: 5 High-Flying Stocks That Can’t Risk an Earnings Miss",
-          "url": "https://finance.yahoo.com/markets/stocks/articles/priced-perfection-5-high-flying-173736321.html",
-          "publisher": "Insider Monkey",
-          "published": "2026-12-05T17:37:36Z",
           "kind": "news"
         },
         {
@@ -2156,6 +2156,13 @@
       "outlook": "Revenue +39% year on year; analysts expect earnings to more than double next year; 52 analysts rate it buy.",
       "sources": [
         {
+          "title": "This Cybersecurity Stock Just Topped Wall Street's Expectations, and It's Still Much Cheaper Than CrowdStrike and Palo Alto Networks",
+          "url": "https://www.fool.com/investing/2026/12/06/this-cybersecurity-stock-topped-wall-street-s-expectations-cheaper-crowdstrike-palo-alto-networks/",
+          "publisher": "Motley Fool",
+          "published": "2026-12-06T15:40:02Z",
+          "kind": "news"
+        },
+        {
           "title": "What Could The NSA Quantum Warning Mean For Palo Alto Networks (PANW)?",
           "url": "https://finance.yahoo.com/technology/ai/articles/could-nsa-quantum-warning-mean-060924021.html",
           "publisher": "Simply Wall St.",
@@ -2167,13 +2174,6 @@
           "url": "https://finance.yahoo.com/markets/stocks/articles/priced-perfection-5-high-flying-173736321.html",
           "publisher": "Insider Monkey",
           "published": "2026-12-05T17:37:36Z",
-          "kind": "news"
-        },
-        {
-          "title": "Palo Alto Jumped 14% as Cybersecurity Stocks Rallied. Fundamentals Don’t Fully Justify the Rally.",
-          "url": "https://www.barchart.com/story/news/9157017/palo-alto-jumped-14-as-cybersecurity-stocks-rallied-fundamentals-dont-fully-justify-the-rally",
-          "publisher": "Barchart",
-          "published": "2026-12-05T17:00:02Z",
           "kind": "news"
         },
         {
@@ -2211,8 +2211,8 @@
       "analyst_count": 39,
       "recommendation": "buy",
       "upside_pct": -13.0,
-      "book_value": 17.125,
-      "price_to_book": 17.34,
+      "book_value": 17.02,
+      "price_to_book": 17.45,
       "forward_pe": 52.2,
       "trailing_pe": null,
       "dividend_yield_pct": null,
@@ -3200,7 +3200,7 @@
           "title": "CDL Hospitality Trusts (J85.SI) stock price, news, quote and history",
           "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9zd2NoN1BJcnlvSW5WOVl4enNwM3FQVVU3SFBaVFo0TTEzbFA0LUU2RVpfbG5VWkhkaU14YldNSUpuM01UcWR4Qm5DbjFfWVNzOW83Ug?oc=5",
           "publisher": "Yahoo Finance Singapore",
-          "published": "2026-12-03T21:58:17+00:00",
+          "published": "2026-12-04T13:58:22+00:00",
           "kind": "news"
         },
         {
@@ -3211,10 +3211,10 @@
           "kind": "news"
         },
         {
-          "title": "Kwek Eik Sheng and Vincent Yeo receive entitlements to new CDL Hospitality Trusts units",
-          "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxORXF0dnFrSnBPVlVfV2U5YnFPaUtJbXpibWRfcFRDMXRmVU9Ga2dsQ2o0SWVaT2xyRzJEcmE4WjN5ZHdhazA4dkpTRzd4YWIyRl9WUFdMZEhxMWxlemZ5WHppaWYzMHgyYzZuYzRuNE5wRGI3ZVN6a2s2d3htYjc4cGxkOVEyX2NvTUljbmlscGZvclBuU3FKVF9DdWtfc1Ytak1naDlLQWtWMnVMbkR3bVVIVzd5bUY1bXJBZmtJVUl6RlQxbXBkODdzOA?oc=5",
-          "publisher": "联合早报",
-          "published": "2026-11-24T13:43:08+00:00",
+          "title": "Investors cool to CDLHT’s preferential offering, with a subscription rate of under 70%",
+          "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNcHNOU2pmRm9UUUxQaml3SUxTMmw0cjVPcXpkbWQxSGxoTEQ4SlF5TmxZZ0trblVkekVEOVZxX0V6UThlTXlDbS1kN2c1WlZueTFzXzIzcmdhcTN2d3h1WFdnNFFGMzYxdWNLbUV3amxnOU11SHZvUnRfUktxb2ZQVmM4Z2xsM0NKZG03WEdycVBkajZCX1g2WDh1V0JnRFdSR0hnUl9RckNHV2VORUVpQWdaV1o4WFBpVFRJQXdicUdhbV95SEZPTFFiNWNudVZGZmc?oc=5",
+          "publisher": "The Business Times",
+          "published": "2026-12-04T11:11:00+00:00",
           "kind": "news"
         },
         {
