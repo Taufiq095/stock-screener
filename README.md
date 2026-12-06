@@ -23,7 +23,7 @@ For each ticker it pulls price, mean/low/high analyst target, number of analysts
 
 A stock is flagged **undervalued** when either:
 
-* upside to the mean analyst target is at least **15%** (`--min-upside`), or
+* upside to the mean analyst **12-month** price target is at least **25%** (`--min-upside`), or
 * price is at or below **0.95x book value** (`--max-pb`), which matters most for REITs.
 
 The **score (0 to 100)** weights upside most, then book discount (more for REITs), yield, and being 25%+ below the 52-week high. Names with fewer than three analysts are discounted 30%, because one stale target can create fake upside. The **thesis** column is generated from those numbers; your own `note` from `watchlist.json` is shown under it as the catalyst.
@@ -121,6 +121,18 @@ On a Mac, also allow cron Full Disk Access (System Settings → Privacy & Securi
 **Windows** Task Scheduler: Create Basic Task → Weekly, Mon to Fri, 7:30 AM → Start a program: `C:\path\to\stock-screener\.venv\Scripts\python.exe`, arguments `agent\screener_agent.py`, start in `C:\path\to\stock-screener`. Tick "Wake the computer to run this task".
 
 Then open `docs/index.html` at 8:00; it reads `docs/data/screener.js`, so no web server is needed.
+
+## Telegram morning summary (free)
+
+After each run the workflow sends you the top 5 watchlist picks and top 5 new finds on Telegram, with a link to the dashboard.
+
+1. In Telegram, open **@BotFather**, send `/newbot`, pick a name and a username ending in `bot`. Copy the **token** it gives you (looks like `123456:ABC-...`). Keep it private.
+2. Open your new bot and press **Start** (or send it "hi"). Bots can only message people who wrote to them first.
+3. In a browser, open `https://api.telegram.org/bot<TOKEN>/getUpdates` (paste your token). Find `"chat":{"id":123456789` — that number is your **chat ID**.
+4. In the repo: **Settings → Secrets and variables → Actions → New repository secret**. Add `TELEGRAM_BOT_TOKEN` (the token) and `TELEGRAM_CHAT_ID` (the number).
+5. **Actions → Daily stock screener → Run workflow** to get a test message.
+
+Secrets are encrypted and never visible in the public repo or the logs. Without them the step is skipped.
 
 ## Customising
 

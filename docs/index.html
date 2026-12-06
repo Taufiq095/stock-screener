@@ -109,7 +109,7 @@ textarea.ctl{padding:10px 12px;width:100%;min-height:140px;font:14px "Red Hat Mo
         <div><b>1. Gather</b>Pulls the latest price, the average analyst <em>target price</em>, book value, dividend yield and up to three news headlines from Yahoo Finance and Google News.</div></div>
       <div class="step"><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26" fill="var(--panel)" stroke="var(--rule)"/><path d="M17 29l7 7 15-16" fill="none" stroke="var(--up)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <div><b>2. Test</b>A stock is <strong>undervalued</strong> if it passes either rule:
-          <div class="rule"><strong>Upside rule:</strong> analysts' average target is at least <span id="thrA">15</span>% above today's price.<br><span class="muted">Upside = (target − price) ÷ price</span></div>
+          <div class="rule"><strong>Upside rule:</strong> analysts' average <strong>12-month</strong> price target is at least <span id="thrA">25</span>% above today's price.<br><span class="muted">Upside = (target − price) ÷ price</span></div>
           <div class="rule"><strong>Book-value rule:</strong> price is at or below <span id="pbA">0.95</span>× book value (net assets per share). Mostly REITs and banks.</div></div></div>
       <div class="step"><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26" fill="var(--panel)" stroke="var(--rule)"/><rect x="15" y="31" width="7" height="11" rx="1.5" fill="var(--bar)"/><rect x="25" y="23" width="7" height="19" rx="1.5" fill="var(--bar)"/><rect x="35" y="14" width="7" height="28" rx="1.5" fill="var(--up)"/></svg>
         <div><b>3. Rank</b>Gives each stock a <strong>score from 0 to 100</strong>. Upside counts most, then the discount to book value, the dividend yield and how far it is below its 52-week high. Stocks with fewer than three analysts lose 30%, because one stale target can fake the upside.</div></div>
@@ -148,7 +148,7 @@ textarea.ctl{padding:10px 12px;width:100%;min-height:140px;font:14px "Red Hat Mo
     <p id="count" class="muted mt-3 text-[15px]"></p>
     <div class="scroll mt-2">
       <table class="stack">
-        <thead><tr><th>Ticker and company</th><th>Theme</th><th class="num">Price</th><th class="num">Target and upside</th><th class="num">Score</th><th>Thesis and catalyst</th><th>Sources</th></tr></thead>
+        <thead><tr><th>Ticker and company</th><th>Theme</th><th class="num">Price</th><th class="num">Target and upside</th><th class="num">Score</th><th>Why cheap, outlook and catalyst</th><th>Sources</th></tr></thead>
         <tbody id="rows"></tbody>
       </table>
     </div>
@@ -236,12 +236,12 @@ function row(s,thr){
   const sig=(s.signals||[]).map(g=>`<span class="sig ${g==='Upside to target'||g==='Below book'?'hot':g==='Check target'?'warn':''}">${esc(g)}</span>`).join('');
   const src=(s.sources||[]).map(x=>`<li><a href="${esc(safeUrl(x.url))}" target="_blank" rel="noopener noreferrer">${esc(x.title)}</a> <span class="muted text-[13px]">${esc(x.publisher||'')}</span></li>`).join('');
   return `<tr class="${s.undervalued?'uv':''}">
-  <td><div class="flex items-center gap-2"><span class="chip ${s.market==='SG'?'sg':'us'}">${s.market==='SG'?'SG':'US'}</span><span class="mono font-semibold">${esc(s.ticker)}</span>${s.new_today?'<span class="newb">New today</span>':''}</div><div class="text-[14px] mt-1 max-w-[16rem]">${esc(s.name)}</div></td>
+  <td><div class="flex items-center gap-2"><span class="chip ${s.market==='SG'?'sg':'us'}">${s.market==='SG'?'SG':'US'}</span><span class="mono font-semibold">${esc(s.ticker)}</span>${s.new_today?'<span class="newb">New today</span>':''}</div><div class="text-[14px] mt-1 max-w-[16rem] font-semibold">${esc(s.name)}</div>${s.known_for?`<div class="muted text-[13.5px] mt-1 max-w-[16rem]">${esc(s.known_for)}</div>`:''}</td>
   <td><div class="font-semibold text-[15px] whitespace-nowrap"><span class="dot" style="background:${TC[s.theme]||'var(--bar)'}"></span>${esc(s.theme)}</div><div class="muted text-[13px]">${esc(s.sector)}</div></td>
   <td class="num"><div class="mono">${esc(c)}${esc(fmt(s.price,pd(s.price)))}</div>${ch}</td>
   <td class="num">${s.target_mean!=null?`<div class="mono">${esc(c)}${esc(fmt(s.target_mean,pd(s.target_mean)))}</div><div class="mono font-semibold text-lg ${up>=thr?'hotx':up<0?'down':''}">${up>0?'+':''}${up.toFixed(1)}%</div>${range}<div class="muted text-[13px]">${s.analyst_count?esc(s.analyst_count)+' analysts':''}${s.recommendation&&s.recommendation!=='none'?', '+esc(s.recommendation.replace('_',' ')):''}</div>`:'<span class="muted">No target</span>'}</td>
   <td class="num"><div class="font-bold text-lg" style="font-family:'Red Hat Display',sans-serif">${s.score!=null?Math.round(s.score):'–'}</div><div class="meter"><i style="width:${Math.max(0,Math.min(100,s.score||0))}%"></i></div></td>
-  <td class="text-[15px] max-w-[28rem]"><div>${esc(s.thesis)}</div>${s.note?`<div class="muted text-[14px] mt-1">Catalyst: ${esc(s.note)}</div>`:''}<div class="mt-1">${sig}</div>${extra?`<div class="muted text-[13px] mt-1">${esc(extra)}</div>`:''}</td>
+  <td class="text-[15px] max-w-[28rem]"><div><strong>Why cheap:</strong> ${esc(s.thesis)}</div>${s.outlook?`<div class="text-[14px] mt-1"><strong>Outlook:</strong> ${esc(s.outlook)}</div>`:''}${s.note?`<div class="muted text-[14px] mt-1">Catalyst: ${esc(s.note)}</div>`:''}<div class="mt-1">${sig}</div>${extra?`<div class="muted text-[13px] mt-1">${esc(extra)}</div>`:''}</td>
   <td class="src text-[14px]"><ul class="space-y-1">${src}</ul></td></tr>`;
 }
 

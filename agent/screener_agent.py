@@ -181,6 +181,47 @@ def build_thesis(s, min_upside, max_pb):
     return sentence[0].upper() + sentence[1:] + "."
 
 
+def known_for(entry, info):
+    """Short 'what is this company' line: your own text first, else Yahoo's description."""
+    if entry.get("known_for"):
+        return entry["known_for"]
+    text = (info.get("longBusinessSummary") or "").strip()
+    if not text:
+        return ""
+    first = text.split(". ")[0].rstrip(".") + "."
+    return first if len(first) <= 200 else first[:197].rsplit(" ", 1)[0] + "..."
+
+
+def build_outlook(s, info):
+    """Forward-looking line from growth data and analyst expectations (refreshed daily)."""
+    parts = []
+    rg, eg = num(info.get("revenueGrowth")), num(info.get("earningsGrowth"))
+    if rg is not None:
+        parts.append(f"revenue {rg * 100:+.0f}% year on year")
+    elif eg is not None:
+        parts.append(f"earnings {eg * 100:+.0f}% year on year")
+    t, f = s["trailing_pe"], s["forward_pe"]
+    if t and f and t > 0 and f > 0:
+        g = (t / f - 1) * 100
+        if g > 300:
+            parts.append("analysts expect a sharp earnings recovery next year")
+        elif g >= 3:
+            parts.append(f"analysts expect earnings to grow about {g:.0f}% over the next year")
+        elif g <= -3:
+            parts.append(f"analysts expect earnings to fall about {abs(g):.0f}% over the next year")
+        else:
+            parts.append("earnings expected to be roughly flat next year")
+    elif f and f > 0 and (num(info.get("trailingEps")) or 0) < 0:
+        parts.append("expected to return to profit over the next year")
+    rec, n = (s["recommendation"] or "").replace("_", " "), s["analyst_count"]
+    if rec and rec != "none" and n:
+        parts.append(f"{n} analysts rate it {rec}")
+    if not parts:
+        return "Not enough growth or analyst data for an outlook."
+    out = "; ".join(parts)
+    return out[0].upper() + out[1:] + "."
+
+
 def score(s, min_upside, max_pb):
     """0-100 composite. Upside dominates; book discount and yield add; thin coverage discounts."""
     pts, signals = 0.0, []
@@ -280,6 +321,8 @@ def analyse(entry, min_upside, max_pb):
     s["score"], s["signals"] = score(s, min_upside, max_pb)
     s["undervalued"] = ("Upside to target" in s["signals"]) or ("Below book" in s["signals"])
     s["thesis"] = build_thesis(s, min_upside, max_pb)
+    s["known_for"] = known_for(entry, info)
+    s["outlook"] = build_outlook(s, info)
 
     news = yf_news(tk)
     if len(news) < 2:
@@ -338,7 +381,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--watchlist", type=Path, default=DEFAULT_WATCHLIST)
     ap.add_argument("--out", type=Path, default=DEFAULT_OUT)
-    ap.add_argument("--min-upside", type=float, default=15.0, help="%% upside to mean target to flag (default 15)")
+    ap.add_argument("--min-upside", type=float, default=25.0, help="%% upside to mean target to flag (default 25)")
     ap.add_argument("--max-pb", type=float, default=0.95, help="price/book at or below this flags (default 0.95)")
     ap.add_argument("--tickers", nargs="*", help="only run these tickers from the watchlist")
     ap.add_argument("--pause", type=float, default=1.2, help="seconds between tickers, to stay polite to Yahoo")
