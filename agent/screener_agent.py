@@ -227,12 +227,17 @@ def analyse(entry, min_upside, max_pb):
     pb = num(info.get("priceToBook"))
     if pb is None and price and book and book > 0:
         pb = price / book
+    fin_cur, px_cur = info.get("financialCurrency"), info.get("currency")
+    if fin_cur and px_cur and fin_cur != px_cur:
+        pb = None  # e.g. ADRs: book value is in another currency, so Yahoo's P/B is unreliable
     if pb is not None and not (0.05 < pb < 60):  # currency mismatches give nonsense
         pb = None
 
     # trailingAnnualDividendYield is a fraction; dividendYield is already a percent in yfinance >= 0.2.54
     y = num(info.get("trailingAnnualDividendYield"))
     y = y * 100 if y is not None else num(info.get("dividendYield"))
+    if y is not None and (y > 25 or (fin_cur and px_cur and fin_cur != px_cur and y > 12)):
+        y = None  # implausible: usually a currency mix-up or a one-off special dividend
 
     tgt = num(info.get("targetMeanPrice"))
     industry = info.get("industry") or ""
