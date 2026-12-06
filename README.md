@@ -28,6 +28,18 @@ A stock is flagged **undervalued** when either:
 
 The **score (0 to 100)** weights upside most, then book discount (more for REITs), yield, and being 25%+ below the 52-week high. Names with fewer than three analysts are discounted 30%, because one stale target can create fake upside. The **thesis** column is generated from those numbers; your own `note` from `watchlist.json` is shown under it as the catalyst.
 
+## Daily new finds (cheap stocks outside your watchlist)
+
+After the watchlist, the agent uses Yahoo's free equity screener to search **every** US and SGX stock for new ideas:
+
+* price under **US$20** (US) or **S$10** (SGX); change with `--max-price-us` / `--max-price-sg`
+* market value at least US$300M / S$150M and average volume at least 500k / 200k shares a day, so you can actually trade them and they aren't shell companies
+* either a P/E between 0 and 15 or a price below book value
+
+The 40 most-traded matches per market are then run through the same checks as your watchlist. Up to 8 per market that pass the undervalued rules (and don't have a suspicious 80%+ target) appear in the **New finds** section of the dashboard, tagged "New today" the first time they show up. Turn it off with `--no-discover`.
+
+Low-priced stocks are not cheaper in value terms by default; they are usually smaller, more volatile and followed by fewer analysts. Treat new finds as research leads.
+
 ## Step 1: run it once on your computer
 
 You need Python 3.10 or newer.

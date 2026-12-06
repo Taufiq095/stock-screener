@@ -186,7 +186,10 @@ def score(s, min_upside, max_pb):
     pts, signals = 0.0, []
     up, pb, y, n = s["upside_pct"], s["price_to_book"], s["dividend_yield_pct"], s["analyst_count"] or 0
     if up is not None:
-        pts += max(0, min(up, 60)) * 1.0
+        # Upside above 80% is usually a stale or outlier target: count at most 30 points and flag it.
+        pts += max(0, min(up, 30 if up > 80 else 60)) * 1.0
+        if up > 80:
+            signals.append("Check target")
         if up >= min_upside:
             signals.append("Upside to target")
     if pb is not None and pb < 1:
@@ -232,6 +235,14 @@ def analyse(entry, min_upside, max_pb):
     y = y * 100 if y is not None else num(info.get("dividendYield"))
 
     tgt = num(info.get("targetMeanPrice"))
+    industry = info.get("industry") or ""
+    etype = "reit" if "REIT" in industry.upper() else entry.get("type", "equity")
+    ets = info.get("earningsTimestampStart") or info.get("earningsTimestamp")
+    next_earn = None
+    if isinstance(ets, (int, float)):
+        d = datetime.fromtimestamp(ets, SGT).date()
+        if d >= datetime.now(SGT).date():
+            next_earn = d.isoformat()
     s = {
         "ticker": t,
         "name": info.get("longName") or info.get("shortName") or t,
@@ -240,8 +251,10 @@ def analyse(entry, min_upside, max_pb):
         "currency": info.get("currency") or ("SGD" if entry["market"] == "SG" else "USD"),
         "theme": entry.get("theme", ""),
         "sector": info.get("sector") or "",
-        "industry": info.get("industry") or "",
-        "type": entry.get("type", "equity"),
+        "industry": industry,
+        "type": etype,
+        "next_earnings": next_earn,
+        "avg_volume": num(info.get("averageVolume")),
         "price": round(price, 3) if price else None,
         "change_1d_pct": pct(price, prev),
         "target_mean": round(tgt, 3) if tgt else None,
@@ -279,6 +292,40 @@ def fx_usdsgd():
         return None
 
 
+def discover(market, max_price, min_mcap, min_vol, exclude, limit=40):
+    """Find cheap-looking stocks outside the watchlist with Yahoo's free equity screener.
+
+    Filters: price between a floor and max_price (local currency), a minimum market cap and
+    average volume (to avoid illiquid micro-caps), and either P/E 0-15 or price/book under 1.
+    Returns watchlist-style entries for the most liquid matches.
+    """
+    from yfinance import EquityQuery as Q
+    if market == "US":
+        where = [Q("eq", ["region", "us"]), Q("is-in", ["exchange", "NMS", "NYQ", "NGM", "NCM", "ASE"]),
+                 Q("btwn", ["intradayprice", 1, max_price])]
+    else:
+        where = [Q("eq", ["region", "sg"]), Q("btwn", ["intradayprice", 0.05, max_price])]
+    where += [Q("gte", ["intradaymarketcap", min_mcap]), Q("gte", ["avgdailyvol3m", min_vol]),
+              Q("or", [Q("btwn", ["peratio.lasttwelvemonths", 0, 15]), Q("lt", ["pricebookratio.quarterly", 1])])]
+    res = with_retry(lambda: yf.screen(Q("and", where), size=100, sortField="avgdailyvol3m", sortAsc=False))
+    out = []
+    for qd in (res or {}).get("quotes", []):
+        sym = qd.get("symbol")
+        if not sym or sym.upper() in exclude or qd.get("quoteType", "EQUITY") != "EQUITY":
+            continue
+        out.append({"ticker": sym, "market": market, "theme": "New find", "type": "equity", "note": ""})
+        if len(out) >= limit:
+            break
+    return out
+
+
+def previous(path):
+    try:
+        return json.loads(path.read_text())
+    except Exception:  # noqa: BLE001
+        return {}
+
+
 # ---------------------------------------------------------------- main
 
 
@@ -290,6 +337,10 @@ def main():
     ap.add_argument("--max-pb", type=float, default=0.95, help="price/book at or below this flags (default 0.95)")
     ap.add_argument("--tickers", nargs="*", help="only run these tickers from the watchlist")
     ap.add_argument("--pause", type=float, default=1.2, help="seconds between tickers, to stay polite to Yahoo")
+    ap.add_argument("--no-discover", action="store_true", help="skip the daily search for new cheap stocks")
+    ap.add_argument("--max-price-us", type=float, default=20.0, help="new finds: max US price in US$ (default 20)")
+    ap.add_argument("--max-price-sg", type=float, default=10.0, help="new finds: max SGX price in S$ (default 10)")
+    ap.add_argument("--discover-top", type=int, default=8, help="new finds to keep per market (default 8)")
     a = ap.parse_args()
 
     watch = json.loads(a.watchlist.read_text())["stocks"]
@@ -309,13 +360,47 @@ def main():
             print(f"    FAILED: {e}", file=sys.stderr)
         time.sleep(a.pause)
 
+    prev = previous(a.out)
+    prev_uv = {r["ticker"] for r in prev.get("stocks", []) if r.get("undervalued")}
+    prev_disc = {r["ticker"] for r in prev.get("discoveries", [])}
+    for r in rows:
+        r["new_today"] = bool(prev) and r["undervalued"] and r["ticker"] not in prev_uv
+
+    finds = []
+    if not a.no_discover and not a.tickers:
+        known = {w["ticker"].upper() for w in watch}
+        for mkt, mx, mcap, vol in (("US", a.max_price_us, 300e6, 500_000), ("SG", a.max_price_sg, 150e6, 200_000)):
+            try:
+                cands = discover(mkt, mx, mcap, vol, known)
+            except Exception as e:  # noqa: BLE001
+                errors.append({"ticker": f"discover-{mkt}", "error": str(e)[:200]})
+                print(f"  discovery {mkt} FAILED: {e}", file=sys.stderr)
+                continue
+            print(f"  discovery {mkt}: {len(cands)} candidates under {mx}")
+            got = []
+            for c in cands:
+                try:
+                    r = analyse(c, a.min_upside, a.max_pb)
+                except Exception as e:  # noqa: BLE001
+                    print(f"    {c['ticker']} FAILED: {e}", file=sys.stderr)
+                    continue
+                finally:
+                    time.sleep(a.pause)
+                r["theme"] = r["sector"] or "New find"
+                r["new_today"] = r["ticker"] not in prev_disc
+                if r["undervalued"] and r["price"] and r["price"] <= mx and "Check target" not in r["signals"]:
+                    got.append(r)
+            got.sort(key=lambda r: -(r["score"] or 0))
+            finds += got[: a.discover_top]
+
     rows.sort(key=lambda r: (not r["undervalued"], -(r["score"] or 0)))
     ups = [r["upside_pct"] for r in rows if r["upside_pct"] is not None]
     payload = {
         "generated_at": started.isoformat(timespec="seconds"),
         "is_sample": False,
         "source": "Yahoo Finance via yfinance; news from Yahoo Finance and Google News",
-        "criteria": {"min_upside_pct": a.min_upside, "max_price_to_book": a.max_pb},
+        "criteria": {"min_upside_pct": a.min_upside, "max_price_to_book": a.max_pb,
+                     "discover_max_price_us": a.max_price_us, "discover_max_price_sg": a.max_price_sg},
         "fx": {"USDSGD": fx_usdsgd()},
         "summary": {
             "count": len(rows),
@@ -325,6 +410,7 @@ def main():
             "sg": sum(r["market"] == "SG" for r in rows),
         },
         "stocks": rows,
+        "discoveries": finds,
         "errors": errors,
         "disclaimer": "Personal research tool. Not financial advice.",
     }

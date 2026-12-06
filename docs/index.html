@@ -49,6 +49,8 @@ th.num,.num .muted{font-family:"Red Hat Text",system-ui,sans-serif}
 .leg span{display:inline-flex;align-items:center;gap:7px}
 .sw{display:inline-block;width:22px;height:10px;border-radius:2px}
 .sig{display:inline-block;font-size:12.5px;padding:2px 7px;border-radius:999px;border:1px solid var(--rule);color:var(--mute);margin:2px 4px 0 0;white-space:nowrap}
+.sig.warn{border-color:var(--gold,#a16207);color:light-dark(#8a5a00,#facc15)}
+.newb{font:700 11px/1 "Red Hat Text",sans-serif;background:var(--up);color:var(--bg);border-radius:999px;padding:4px 7px;white-space:nowrap}
 .sig.hot{border-color:var(--mag);color:var(--mag)}
 .sample{background:light-dark(#fff3c4,#3a3110);color:var(--ink);border:1px solid light-dark(#d9b84a,#7a6420);font-weight:600;border-radius:4px;padding:10px 14px}
 .warn{background:#fff3cd;color:#5c4400;border-radius:4px;padding:8px 12px}
@@ -113,6 +115,20 @@ textarea.ctl{padding:10px 12px;width:100%;min-height:140px;font:14px "Red Hat Mo
         <div><b>3. Rank</b>Gives each stock a <strong>score from 0 to 100</strong>. Upside counts most, then the discount to book value, the dividend yield and how far it is below its 52-week high. Stocks with fewer than three analysts lose 30%, because one stale target can fake the upside.</div></div>
     </div>
     <div class="leg mt-7"><span><span class="chip us">US</span> US-listed</span><span><span class="chip sg">SG</span> SGX-listed</span><span><span style="display:inline-block;width:3px;height:22px;background:var(--up)"></span> Green edge = undervalued</span><span><span class="range" style="width:70px;margin:0"><i style="left:0"></i><i style="left:96%"></i><em style="left:35%"></em></span> Analyst low and high target, dot = today's price</span></div>
+  </div>
+</section>
+
+<section class="band" id="finds" style="border-bottom:1px solid var(--rule)" aria-labelledby="fh" hidden>
+  <div class="wrap">
+    <h2 id="fh" class="text-[clamp(24px,3vw,32px)] font-extrabold">New finds outside your watchlist</h2>
+    <p id="fnote" class="muted mt-1 max-w-[75ch]"></p>
+    <div class="scroll mt-4">
+      <table class="stack">
+        <thead><tr><th>Ticker and company</th><th>Sector</th><th class="num">Price</th><th class="num">Target and upside</th><th class="num">Score</th><th>Thesis and catalyst</th><th>Sources</th></tr></thead>
+        <tbody id="frows"></tbody>
+      </table>
+    </div>
+    <p id="fempty" class="hidden py-6 muted">No stocks passed today's filters. That's normal on some days.</p>
   </div>
 </section>
 
@@ -216,11 +232,11 @@ function row(s,thr){
     const lo=Math.min(s.target_low,s.price),hi=Math.max(s.target_high,s.price),r=hi-lo,P=v=>((v-lo)/r*100).toFixed(1);
     range=`<div class="range" title="Analyst range ${c}${fmt(s.target_low)} to ${c}${fmt(s.target_high)}; dot is today's price"><i style="left:${P(s.target_low)}%"></i><i style="left:${P(s.target_high)}%"></i><em style="left:${P(s.price)}%"></em></div>`;
   }
-  const extra=[s.price_to_book!=null?`${s.price_to_book.toFixed(2)}x book`:null,s.dividend_yield_pct>=0.05?`${s.dividend_yield_pct.toFixed(1)}% yield`:null,s.forward_pe?`${s.forward_pe}x fwd P/E`:null].filter(Boolean).join(', ');
-  const sig=(s.signals||[]).map(g=>`<span class="sig ${g==='Upside to target'||g==='Below book'?'hot':''}">${esc(g)}</span>`).join('');
+  const extra=[s.price_to_book!=null?`${s.price_to_book.toFixed(2)}x book`:null,s.dividend_yield_pct>=0.05?`${s.dividend_yield_pct.toFixed(1)}% yield`:null,s.forward_pe?`${s.forward_pe}x fwd P/E`:null,s.next_earnings?`earnings ${new Date(s.next_earnings+'T00:00:00+08:00').toLocaleDateString('en-SG',{day:'numeric',month:'short'})}`:null].filter(Boolean).join(', ');
+  const sig=(s.signals||[]).map(g=>`<span class="sig ${g==='Upside to target'||g==='Below book'?'hot':g==='Check target'?'warn':''}">${esc(g)}</span>`).join('');
   const src=(s.sources||[]).map(x=>`<li><a href="${esc(safeUrl(x.url))}" target="_blank" rel="noopener noreferrer">${esc(x.title)}</a> <span class="muted text-[13px]">${esc(x.publisher||'')}</span></li>`).join('');
   return `<tr class="${s.undervalued?'uv':''}">
-  <td><div class="flex items-center gap-2"><span class="chip ${s.market==='SG'?'sg':'us'}">${s.market==='SG'?'SG':'US'}</span><span class="mono font-semibold">${esc(s.ticker)}</span></div><div class="text-[14px] mt-1 max-w-[16rem]">${esc(s.name)}</div></td>
+  <td><div class="flex items-center gap-2"><span class="chip ${s.market==='SG'?'sg':'us'}">${s.market==='SG'?'SG':'US'}</span><span class="mono font-semibold">${esc(s.ticker)}</span>${s.new_today?'<span class="newb">New today</span>':''}</div><div class="text-[14px] mt-1 max-w-[16rem]">${esc(s.name)}</div></td>
   <td><div class="font-semibold text-[15px] whitespace-nowrap"><span class="dot" style="background:${TC[s.theme]||'var(--bar)'}"></span>${esc(s.theme)}</div><div class="muted text-[13px]">${esc(s.sector)}</div></td>
   <td class="num"><div class="mono">${esc(c)}${esc(fmt(s.price,pd(s.price)))}</div>${ch}</td>
   <td class="num">${s.target_mean!=null?`<div class="mono">${esc(c)}${esc(fmt(s.target_mean,pd(s.target_mean)))}</div><div class="mono font-semibold text-lg ${up>=thr?'hotx':up<0?'down':''}">${up>0?'+':''}${up.toFixed(1)}%</div>${range}<div class="muted text-[13px]">${s.analyst_count?esc(s.analyst_count)+' analysts':''}${s.recommendation&&s.recommendation!=='none'?', '+esc(s.recommendation.replace('_',' ')):''}</div>`:'<span class="muted">No target</span>'}</td>
@@ -229,6 +245,14 @@ function row(s,thr){
   <td class="src text-[14px]"><ul class="space-y-1">${src}</ul></td></tr>`;
 }
 
+function renderFinds(d){
+  const F=d.discoveries, thr=d.criteria?.min_upside_pct??15, c=d.criteria||{};
+  $('finds').hidden=!Array.isArray(F);
+  if(!Array.isArray(F))return;
+  $('fnote').textContent=`Each morning the agent also searches every US and SGX stock priced under US$${c.discover_max_price_us??20} or S$${c.discover_max_price_sg??10}, with enough trading volume and size to buy and sell easily (US$300M+ / S$150M+ market value), and either a P/E under 15 or a price below book value. These ${F.length} passed the same undervalued rules as your watchlist. Cheaper and less-covered stocks are riskier: treat these as ideas to research, not tips.`;
+  $('frows').innerHTML=F.map(s=>row(s,thr)).join('');
+  $('fempty').classList.toggle('hidden',F.length>0);
+}
 function render(){
   const d=st.data; if(!d)return;
   const thr=d.criteria?.min_upside_pct??15, q=st.q.trim().toLowerCase();
@@ -243,7 +267,7 @@ function render(){
   $('fSort').value=st.sort;$('fUV').checked=st.uv;
 }
 
-function load(d){if(!valid(d))throw new Error('No "stocks" array in this JSON');st.data=d;header(d);render()}
+function load(d){if(!valid(d))throw new Error('No "stocks" array in this JSON');st.data=d;header(d);renderFinds(d);render()}
 
 for(const b of document.querySelectorAll('.seg button'))b.addEventListener('click',()=>{st.m=b.dataset.m;save();render()});
 $('fTheme').addEventListener('change',e=>{st.theme=e.target.value;save();render()});
