@@ -1,0 +1,38 @@
+{
+  "_comment": "Edit freely. market = US or SG. type = equity or reit (REITs are also judged on price-to-book). note = your own one-line catalyst, shown under the auto thesis.",
+  "stocks": [
+    {"ticker": "CRWD", "market": "US", "theme": "Cybersecurity", "type": "equity", "note": "Platform consolidation of endpoint, cloud and identity security."},
+    {"ticker": "PANW", "market": "US", "theme": "Cybersecurity", "type": "equity", "note": "Platformisation strategy; watch billings and NGS ARR."},
+    {"ticker": "ZS", "market": "US", "theme": "Cybersecurity", "type": "equity", "note": "Zero-trust adoption and AI security upsell."},
+    {"ticker": "FTNT", "market": "US", "theme": "Cybersecurity", "type": "equity", "note": "Firewall refresh cycle and SASE growth."},
+    {"ticker": "S", "market": "US", "theme": "Cybersecurity", "type": "equity", "note": "Smaller AI-native challenger; path to profitability."},
+    {"ticker": "NVDA", "market": "US", "theme": "AI Infrastructure", "type": "equity", "note": "Data-centre GPU demand; watch hyperscaler capex guidance."},
+    {"ticker": "AMD", "market": "US", "theme": "AI Infrastructure", "type": "equity", "note": "MI-series accelerator ramp."},
+    {"ticker": "MSFT", "market": "US", "theme": "Enterprise AI", "type": "equity", "note": "Copilot and Azure AI monetisation."},
+    {"ticker": "GOOGL", "market": "US", "theme": "Enterprise AI", "type": "equity", "note": "Gemini, Cloud growth and TPU capacity."},
+    {"ticker": "META", "market": "US", "theme": "VR / AR", "type": "equity", "note": "Reality Labs wearables plus AI-driven ad efficiency."},
+    {"ticker": "U", "market": "US", "theme": "VR / AR", "type": "equity", "note": "Real-time 3D engine behind many XR titles."},
+    {"ticker": "UNH", "market": "US", "theme": "Healthcare", "type": "equity", "note": "Managed-care margin reset; recovery candidate."},
+    {"ticker": "ISRG", "market": "US", "theme": "Healthcare", "type": "equity", "note": "Robotic surgery installed-base growth."},
+    {"ticker": "PFE", "market": "US", "theme": "Healthcare", "type": "equity", "note": "Deep-value pharma with high yield; pipeline rebuild."},
+    {"ticker": "O", "market": "US", "theme": "Yield Anchor", "type": "reit", "note": "Monthly-paying net-lease REIT; benefits from lower Fed rates."},
+
+    {"ticker": "D05.SI", "market": "SG", "theme": "Yield Anchor", "type": "equity", "note": "DBS: capital return and dividend growth."},
+    {"ticker": "O39.SI", "market": "SG", "theme": "Yield Anchor", "type": "equity", "note": "OCBC: excess capital and insurance arm."},
+    {"ticker": "U11.SI", "market": "SG", "theme": "Yield Anchor", "type": "equity", "note": "UOB: ASEAN franchise; watch NIM as SORA falls."},
+    {"ticker": "Z74.SI", "market": "SG", "theme": "Enterprise AI", "type": "equity", "note": "Singtel: data-centre (Nxera) and asset recycling."},
+    {"ticker": "S63.SI", "market": "SG", "theme": "Tech / Defence", "type": "equity", "note": "ST Engineering: defence and smart-city order book."},
+    {"ticker": "AWX.SI", "market": "SG", "theme": "AI Infrastructure", "type": "equity", "note": "AEM: test equipment for AI and HPC chips."},
+    {"ticker": "558.SI", "market": "SG", "theme": "AI Infrastructure", "type": "equity", "note": "UMS: semiconductor equipment parts."},
+    {"ticker": "BSL.SI", "market": "SG", "theme": "Healthcare", "type": "equity", "note": "Raffles Medical: ageing population and China hospitals."},
+    {"ticker": "Q0F.SI", "market": "SG", "theme": "Healthcare", "type": "equity", "note": "IHH Healthcare: regional hospital operator."},
+    {"ticker": "C2PU.SI", "market": "SG", "theme": "Value REIT", "type": "reit", "note": "Parkway Life REIT: defensive healthcare leases."},
+    {"ticker": "C38U.SI", "market": "SG", "theme": "Value REIT", "type": "reit", "note": "CICT: largest SG retail and office REIT."},
+    {"ticker": "A17U.SI", "market": "SG", "theme": "Value REIT", "type": "reit", "note": "CapitaLand Ascendas: industrial and data centres."},
+    {"ticker": "M44U.SI", "market": "SG", "theme": "Value REIT", "type": "reit", "note": "Mapletree Logistics: China exposure weighs on NAV."},
+    {"ticker": "ME8U.SI", "market": "SG", "theme": "Value REIT", "type": "reit", "note": "Mapletree Industrial: data centres in NA and Japan."},
+    {"ticker": "N2IU.SI", "market": "SG", "theme": "Value REIT", "type": "reit", "note": "Mapletree Pan Asia Commercial: VivoCity anchor."},
+    {"ticker": "J69U.SI", "market": "SG", "theme": "Value REIT", "type": "reit", "note": "Frasers Centrepoint: suburban malls."},
+    {"ticker": "AJBU.SI", "market": "SG", "theme": "Value REIT", "type": "reit", "note": "Keppel DC REIT: AI-driven data-centre demand."}
+  ]
+}

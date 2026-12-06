@@ -1,0 +1,347 @@
+#!/usr/bin/env python3
+"""
+Daily US + SGX undervalued-stock screener agent.
+
+What it does, once per run:
+  1. Reads a watchlist (agent/watchlist.json).
+  2. Pulls price, analyst targets, book value, yield and valuation ratios from
+     Yahoo Finance via the free `yfinance` library.
+  3. Pulls recent news headlines (yfinance first, Google News RSS as fallback).
+  4. Scores each stock, flags the undervalued ones and writes a one-line thesis.
+  5. Writes docs/data/screener.json (read by the dashboard) and a dated copy in
+     docs/data/history/.
+
+Usage:
+  pip install -r requirements.txt
+  python agent/screener_agent.py                     # normal daily run
+  python agent/screener_agent.py --min-upside 20     # stricter upside filter
+  python agent/screener_agent.py --tickers CRWD D05.SI   # quick test on a few names
+
+Not financial advice. Analyst targets are consensus opinions, not guarantees.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import sys
+import time
+import urllib.parse
+import xml.etree.ElementTree as ET
+from datetime import datetime, timedelta, timezone
+from email.utils import parsedate_to_datetime
+from pathlib import Path
+
+import requests
+
+try:
+    import yfinance as yf
+except ImportError:  # pragma: no cover
+    sys.exit("yfinance is not installed. Run: pip install -r requirements.txt")
+
+SGT = timezone(timedelta(hours=8), "SGT")
+ROOT = Path(__file__).resolve().parent.parent
+DEFAULT_WATCHLIST = ROOT / "agent" / "watchlist.json"
+DEFAULT_OUT = ROOT / "docs" / "data" / "screener.json"
+UA = {"User-Agent": "Mozilla/5.0 (compatible; personal-screener/1.0)"}
+
+# ---------------------------------------------------------------- helpers
+
+
+def num(x):
+    """Return a finite float or None."""
+    try:
+        f = float(x)
+        return f if math.isfinite(f) else None
+    except (TypeError, ValueError):
+        return None
+
+
+def pct(a, b):
+    """Percentage change from b to a."""
+    if a is None or b in (None, 0):
+        return None
+    return round((a - b) / b * 100, 1)
+
+
+def with_retry(fn, tries=3, wait=4):
+    """Yahoo rate-limits bursts; back off and retry."""
+    for i in range(tries):
+        try:
+            return fn()
+        except Exception as e:  # noqa: BLE001
+            if i == tries - 1:
+                raise
+            print(f"    retry {i + 1} after error: {e}", file=sys.stderr)
+            time.sleep(wait * (i + 1))
+
+
+# ---------------------------------------------------------------- news
+
+
+def yf_news(tk, limit=3):
+    """Parse yfinance news; handles both the old flat and new nested formats."""
+    out = []
+    try:
+        items = tk.news or []
+    except Exception:  # noqa: BLE001
+        return out
+    for it in items:
+        c = it.get("content", it)
+        title = c.get("title")
+        url = (
+            (c.get("canonicalUrl") or {}).get("url")
+            or (c.get("clickThroughUrl") or {}).get("url")
+            or c.get("link")
+        )
+        publisher = (c.get("provider") or {}).get("displayName") or c.get("publisher")
+        when = c.get("pubDate") or c.get("providerPublishTime")
+        if isinstance(when, (int, float)):
+            when = datetime.fromtimestamp(when, timezone.utc).isoformat()
+        if title and url:
+            out.append({"title": title, "url": url, "publisher": publisher or "Yahoo Finance",
+                        "published": when, "kind": "news"})
+        if len(out) >= limit:
+            break
+    return out
+
+
+def google_news(query, limit=3):
+    """Free Google News RSS search, used when Yahoo has little coverage (common for SGX)."""
+    q = urllib.parse.quote(query)
+    url = f"https://news.google.com/rss/search?q={q}+when:14d&hl=en-SG&gl=SG&ceid=SG:en"
+    out = []
+    try:
+        r = requests.get(url, headers=UA, timeout=15)
+        r.raise_for_status()
+        root = ET.fromstring(r.content)
+        for item in root.iter("item"):
+            title = item.findtext("title") or ""
+            link = item.findtext("link")
+            src = item.find("source")
+            pub = item.findtext("pubDate")
+            try:
+                pub = parsedate_to_datetime(pub).isoformat() if pub else None
+            except (TypeError, ValueError):
+                pass
+            publisher = src.text if src is not None else "Google News"
+            # Google appends " - Publisher" to titles; trim it.
+            if publisher and title.endswith(" - " + publisher):
+                title = title[: -len(publisher) - 3]
+            if title and link:
+                out.append({"title": title, "url": link, "publisher": publisher,
+                            "published": pub, "kind": "news"})
+            if len(out) >= limit:
+                break
+    except Exception as e:  # noqa: BLE001
+        print(f"    google news failed for {query!r}: {e}", file=sys.stderr)
+    return out
+
+
+def reference_links(ticker, market):
+    """Stable links that back up the numbers: consensus page and filings."""
+    links = [{"title": "Analyst targets and estimates", "publisher": "Yahoo Finance",
+              "url": f"https://finance.yahoo.com/quote/{ticker}/analysis/", "kind": "data"}]
+    if market == "US":
+        links.append({"title": "SEC filings (10-K, 10-Q, 8-K)", "publisher": "SEC EDGAR",
+                      "kind": "filing",
+                      "url": f"https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK={ticker}&type=10-&dateb=&owner=include&count=40"})
+    else:
+        links.append({"title": "SGX company announcements", "publisher": "SGX", "kind": "filing",
+                      "url": "https://www.sgx.com/securities/company-announcements"})
+    return links
+
+
+# ---------------------------------------------------------------- analysis
+
+
+def build_thesis(s, min_upside, max_pb):
+    """One plain sentence explaining why the stock screens cheap (or not)."""
+    cur = "S$" if s["currency"] == "SGD" else ("US$" if s["currency"] == "USD" else s["currency"] + " ")
+    parts = []
+    up, pb, n = s["upside_pct"], s["price_to_book"], s["analyst_count"]
+    if up is not None and up >= min_upside:
+        rec = (s["recommendation"] or "").replace("_", " ")
+        who = f"{n}-analyst" if n else "consensus"
+        parts.append(f"{up:.0f}% upside to the {who} mean target of {cur}{s['target_mean']:.2f}"
+                     + (f" ({rec})" if rec and rec != "none" else ""))
+    if pb is not None and pb <= max_pb:
+        parts.append(f"priced at {pb:.2f}x book, a {(1 - pb) * 100:.0f}% discount to net asset value")
+    if s["dividend_yield_pct"] and s["dividend_yield_pct"] >= 4:
+        parts.append(f"paying a {s['dividend_yield_pct']:.1f}% trailing yield")
+    if s["from_52w_high_pct"] is not None and s["from_52w_high_pct"] <= -25:
+        parts.append(f"{abs(s['from_52w_high_pct']):.0f}% under its 52-week high")
+    if not parts:
+        if up is not None:
+            return f"Fairly valued on consensus: {up:+.0f}% to the mean target of {cur}{s['target_mean']:.2f}; hold on the watchlist."
+        return "No analyst target or usable book value from the data source; check the links before acting."
+    if len(parts) > 1:
+        parts = [", ".join(parts[:-1]) + ("," if len(parts) > 2 else "") + " and " + parts[-1]]
+    sentence = parts[0]
+    return sentence[0].upper() + sentence[1:] + "."
+
+
+def score(s, min_upside, max_pb):
+    """0-100 composite. Upside dominates; book discount and yield add; thin coverage discounts."""
+    pts, signals = 0.0, []
+    up, pb, y, n = s["upside_pct"], s["price_to_book"], s["dividend_yield_pct"], s["analyst_count"] or 0
+    if up is not None:
+        pts += max(0, min(up, 60)) * 1.0
+        if up >= min_upside:
+            signals.append("Upside to target")
+    if pb is not None and pb < 1:
+        pts += (1 - pb) * 100 * (0.8 if s["type"] == "reit" else 0.5)
+        if pb <= max_pb:
+            signals.append("Below book")
+    if y:
+        pts += min(y, 8) * 1.5
+        if y >= 5:
+            signals.append("High yield")
+    if s["from_52w_high_pct"] is not None and s["from_52w_high_pct"] <= -25:
+        pts += 5
+        signals.append("Off 52w high")
+    if up is not None and n < 3:
+        pts *= 0.7
+        signals.append("Thin coverage")
+    return round(min(pts, 100), 1), signals
+
+
+def analyse(entry, min_upside, max_pb):
+    t = entry["ticker"]
+    tk = yf.Ticker(t)
+    info = with_retry(lambda: tk.info) or {}
+
+    price = num(info.get("currentPrice")) or num(info.get("regularMarketPrice"))
+    prev = num(info.get("previousClose")) or num(info.get("regularMarketPreviousClose"))
+    if price is None:  # fall back to the last daily close
+        hist = with_retry(lambda: tk.history(period="5d"))
+        if not hist.empty:
+            price = num(hist["Close"].iloc[-1])
+            if len(hist) > 1:
+                prev = num(hist["Close"].iloc[-2])
+
+    book = num(info.get("bookValue"))
+    pb = num(info.get("priceToBook"))
+    if pb is None and price and book and book > 0:
+        pb = price / book
+    if pb is not None and not (0.05 < pb < 60):  # currency mismatches give nonsense
+        pb = None
+
+    # trailingAnnualDividendYield is a fraction; dividendYield is already a percent in yfinance >= 0.2.54
+    y = num(info.get("trailingAnnualDividendYield"))
+    y = y * 100 if y is not None else num(info.get("dividendYield"))
+
+    tgt = num(info.get("targetMeanPrice"))
+    s = {
+        "ticker": t,
+        "name": info.get("longName") or info.get("shortName") or t,
+        "market": entry["market"],
+        "exchange": info.get("exchange"),
+        "currency": info.get("currency") or ("SGD" if entry["market"] == "SG" else "USD"),
+        "theme": entry.get("theme", ""),
+        "sector": info.get("sector") or "",
+        "industry": info.get("industry") or "",
+        "type": entry.get("type", "equity"),
+        "price": round(price, 3) if price else None,
+        "change_1d_pct": pct(price, prev),
+        "target_mean": round(tgt, 3) if tgt else None,
+        "target_high": num(info.get("targetHighPrice")),
+        "target_low": num(info.get("targetLowPrice")),
+        "analyst_count": info.get("numberOfAnalystOpinions"),
+        "recommendation": info.get("recommendationKey"),
+        "upside_pct": pct(tgt, price),
+        "book_value": book,
+        "price_to_book": round(pb, 2) if pb else None,
+        "forward_pe": round(num(info.get("forwardPE")), 1) if num(info.get("forwardPE")) else None,
+        "trailing_pe": round(num(info.get("trailingPE")), 1) if num(info.get("trailingPE")) else None,
+        "dividend_yield_pct": round(y, 2) if y else None,
+        "market_cap": num(info.get("marketCap")),
+        "from_52w_high_pct": pct(price, num(info.get("fiftyTwoWeekHigh"))),
+        "note": entry.get("note", ""),
+    }
+    s["score"], s["signals"] = score(s, min_upside, max_pb)
+    s["undervalued"] = ("Upside to target" in s["signals"]) or ("Below book" in s["signals"])
+    s["thesis"] = build_thesis(s, min_upside, max_pb)
+
+    news = yf_news(tk)
+    if len(news) < 2:
+        short = s["name"].split(",")[0].replace(" Limited", "").replace(" Ltd", "")
+        news += google_news(f'"{short}"', limit=3 - len(news))
+    s["sources"] = news[:3] + reference_links(t, entry["market"])
+    return s
+
+
+def fx_usdsgd():
+    try:
+        h = yf.Ticker("SGD=X").history(period="5d")  # USD -> SGD
+        return round(float(h["Close"].iloc[-1]), 4) if not h.empty else None
+    except Exception:  # noqa: BLE001
+        return None
+
+
+# ---------------------------------------------------------------- main
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--watchlist", type=Path, default=DEFAULT_WATCHLIST)
+    ap.add_argument("--out", type=Path, default=DEFAULT_OUT)
+    ap.add_argument("--min-upside", type=float, default=15.0, help="%% upside to mean target to flag (default 15)")
+    ap.add_argument("--max-pb", type=float, default=0.95, help="price/book at or below this flags (default 0.95)")
+    ap.add_argument("--tickers", nargs="*", help="only run these tickers from the watchlist")
+    ap.add_argument("--pause", type=float, default=1.2, help="seconds between tickers, to stay polite to Yahoo")
+    a = ap.parse_args()
+
+    watch = json.loads(a.watchlist.read_text())["stocks"]
+    if a.tickers:
+        wanted = {t.upper() for t in a.tickers}
+        watch = [w for w in watch if w["ticker"].upper() in wanted]
+
+    started = datetime.now(SGT)
+    print(f"Screener run {started:%Y-%m-%d %H:%M} SGT, {len(watch)} tickers")
+    rows, errors = [], []
+    for i, w in enumerate(watch, 1):
+        print(f"  [{i}/{len(watch)}] {w['ticker']}")
+        try:
+            rows.append(analyse(w, a.min_upside, a.max_pb))
+        except Exception as e:  # noqa: BLE001  keep going; one bad ticker shouldn't kill the run
+            errors.append({"ticker": w["ticker"], "error": str(e)[:200]})
+            print(f"    FAILED: {e}", file=sys.stderr)
+        time.sleep(a.pause)
+
+    rows.sort(key=lambda r: (not r["undervalued"], -(r["score"] or 0)))
+    ups = [r["upside_pct"] for r in rows if r["upside_pct"] is not None]
+    payload = {
+        "generated_at": started.isoformat(timespec="seconds"),
+        "is_sample": False,
+        "source": "Yahoo Finance via yfinance; news from Yahoo Finance and Google News",
+        "criteria": {"min_upside_pct": a.min_upside, "max_price_to_book": a.max_pb},
+        "fx": {"USDSGD": fx_usdsgd()},
+        "summary": {
+            "count": len(rows),
+            "undervalued": sum(r["undervalued"] for r in rows),
+            "median_upside_pct": round(sorted(ups)[len(ups) // 2], 1) if ups else None,
+            "us": sum(r["market"] == "US" for r in rows),
+            "sg": sum(r["market"] == "SG" for r in rows),
+        },
+        "stocks": rows,
+        "errors": errors,
+        "disclaimer": "Personal research tool. Not financial advice.",
+    }
+
+    if watch and not rows:
+        print("Every ticker failed; keeping yesterday's screener.json untouched.", file=sys.stderr)
+        return 1
+    a.out.parent.mkdir(parents=True, exist_ok=True)
+    a.out.write_text(json.dumps(payload, indent=2, ensure_ascii=False))
+    # Same data as a script file, so docs/index.html also works when opened straight from disk (file://).
+    a.out.with_suffix(".js").write_text("window.SCREENER_DATA = " + json.dumps(payload, ensure_ascii=False).replace("</", "<\\/") + ";\n")
+    hist = a.out.parent / "history" / f"{started:%Y-%m-%d}.json"
+    hist.parent.mkdir(parents=True, exist_ok=True)
+    hist.write_text(json.dumps(payload, ensure_ascii=False))
+    print(f"Wrote {a.out} ({len(rows)} ok, {len(errors)} failed, {payload['summary']['undervalued']} undervalued)")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
