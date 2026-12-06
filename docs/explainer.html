@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How the Screener Works</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Mono:wght@500;700&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday teaching: calm, clear, one idea per scene
+   IDEA a short animated explainer film, played in a screen with chapter marks
+   PICTURE each scene draws the mechanism large: clock, funnel, price-to-target bar, book-value stacks, score bar
+   COLOUR neutral greys, near-black ink, green for pass, red for fail, matching the dashboard
+   TYPE Red Hat Display titles, Red Hat Text captions, Red Hat Mono numbers
+   LAYOUT laptop: stage 16:9 with caption under it and chapter list beside; phone: stage, caption, controls stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#111111,#f2f2f2);--mute:light-dark(#4b4b4b,#b8b8b8);--rule:light-dark(#dcdcdc,#333333);--panel:light-dark(#f4f4f3,#1c1c1c);--up:light-dark(#0b7a43,#4fd08a);--down:light-dark(#b42318,#ff8a80);--bar:light-dark(#b5b5b5,#5a5a5a);--us:#1d4ed8;--sg:#c8102e;--gold:light-dark(#a16207,#facc15)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Red Hat Display",system-ui,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:clamp(20px,3vw,40px) max(4vw,16px)}
+.mono{font-family:"Red Hat Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.muted{color:var(--mute)}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:28px;margin-top:20px}
+.screen{background:var(--panel);border:1px solid var(--rule);border-radius:14px;overflow:hidden}
+.stage{position:relative;aspect-ratio:16/9;overflow:hidden}
+.scene{position:absolute;inset:0;padding:clamp(14px,3vw,36px);display:none;flex-direction:column}
+.scene.on{display:flex}
+.scene h2{font-size:clamp(20px,3vw,34px)}
+.tag{font:700 13px "Red Hat Mono",monospace;color:var(--mute)}
+.body{flex:1;display:flex;align-items:center;justify-content:center;gap:clamp(12px,3vw,40px);flex-wrap:wrap}
+.cap{padding:16px 20px;border-top:1px solid var(--rule);background:var(--bg);min-height:96px;font-size:17px}
+.bar{display:flex;gap:4px;padding:0 20px 14px;background:var(--bg)}
+.bar button{flex:1;height:8px;border:0;border-radius:4px;background:var(--rule);padding:0;cursor:pointer;position:relative;overflow:hidden}
+.bar button i{position:absolute;inset:0;width:0;background:var(--ink)}
+.bar button.done i{width:100%}
+.ctrls{display:flex;gap:10px;align-items:center;padding:12px 20px 18px;background:var(--bg);flex-wrap:wrap}
+.btn{min-height:44px;min-width:44px;padding:0 16px;border:1px solid var(--rule);border-radius:8px;background:var(--bg);color:var(--ink);font:600 16px "Red Hat Text",sans-serif;cursor:pointer}
+.btn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn:focus-visible,.bar button:focus-visible,.ch button:focus-visible{outline:3px solid var(--up);outline-offset:2px}
+.ch{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.ch button{width:100%;text-align:left;min-height:44px;padding:8px 12px;border:0;border-radius:8px;background:transparent;color:var(--ink);font:500 15px "Red Hat Text",sans-serif;cursor:pointer;display:flex;gap:10px;align-items:center}
+.ch button[aria-current=true]{background:var(--panel);font-weight:700}
+.ch .n{font:700 13px "Red Hat Mono",monospace;width:22px;color:var(--mute)}
+/* shared animation pieces */
+.on .in{opacity:0;animation:in .6s ease-out forwards}
+@keyframes in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.card{background:var(--bg);border:1px solid var(--rule);border-radius:10px;padding:12px 16px}
+.pass{margin-right:10px;display:inline-block;font:800 clamp(18px,2.6vw,28px) "Red Hat Display",sans-serif;color:var(--up);border:3px solid var(--up);border-radius:8px;padding:2px 12px;transform:rotate(-6deg)}
+.fail{color:var(--down);border-color:var(--down)}
+.chip{display:inline-block;font:700 12px/1 "Red Hat Mono",monospace;padding:5px 7px;border-radius:4px;color:#fff}
+.us{background:var(--us)}.sg{background:var(--sg)}
+.big{font:800 clamp(28px,5vw,56px)/1 "Red Hat Display",sans-serif}
+/* scene 1 clock */
+.clock{width:clamp(120px,22vw,220px);height:auto}
+.on .hh{transform-origin:100px 100px;animation:hh 2.4s ease-in-out forwards}
+.on .mh{transform-origin:100px 100px;animation:mh 2.4s ease-in-out forwards}
+@keyframes hh{from{transform:rotate(0)}to{transform:rotate(225deg)}}
+@keyframes mh{from{transform:rotate(0)}to{transform:rotate(1260deg)}}
+.days{display:flex;gap:6px}
+.days span{width:clamp(34px,5vw,48px);height:clamp(34px,5vw,48px);border-radius:8px;display:grid;place-items:center;font:700 14px "Red Hat Mono",monospace;background:var(--bg);border:1px solid var(--rule);color:var(--mute)}
+.days span.w{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+/* scene 2 gather */
+.pool{display:flex;flex-wrap:wrap;gap:6px;max-width:300px}
+.on .pool .chip{opacity:0;animation:in .4s ease-out forwards}
+.arrow{font:800 40px "Red Hat Display",sans-serif;color:var(--mute)}
+.fields{display:grid;gap:8px;min-width:220px}
+.fields div{display:flex;justify-content:space-between;gap:16px}
+/* scene 3 upside */
+.track{position:relative;width:min(560px,80vw);height:120px}
+.axis{position:absolute;left:0;right:0;top:60px;height:2px;background:var(--rule)}
+.gap{position:absolute;top:50px;height:22px;left:20%;width:0;background:var(--up);border-radius:3px}
+.on .gap{animation:grow 1.6s 1s ease-out forwards}
+@keyframes grow{to{width:60%}}
+.mk{position:absolute;top:0;transform:translateX(-50%);text-align:center;font-size:14px}
+.mk b{display:block;font:700 18px "Red Hat Mono",monospace}
+.tick{position:absolute;top:44px;width:3px;height:34px;background:var(--ink);transform:translateX(-50%)}
+.thr{position:absolute;top:36px;height:50px;border-left:2px dashed var(--ink);opacity:.6}
+.thr span{position:absolute;top:52px;left:-30px;width:80px;font-size:13px;text-align:center}
+/* scene 4 book */
+.stacks{display:flex;align-items:flex-end;gap:26px;height:clamp(150px,24vw,240px)}
+.stk{width:clamp(70px,10vw,110px);border-radius:6px 6px 0 0;display:flex;align-items:flex-end;justify-content:center;padding:8px;color:#fff;font:700 15px "Red Hat Mono",monospace;height:0}
+.on .stk.a{animation:h1 1.2s .4s ease-out forwards;background:var(--bar);color:var(--ink)}
+.on .stk.p{animation:h2 1.2s 1.2s ease-out forwards;background:var(--up)}
+@keyframes h1{to{height:100%}}@keyframes h2{to{height:65%}}
+.lbl{text-align:center;font-size:14px;margin-top:6px}
+/* scene 6 score */
+.sbar{display:flex;width:min(620px,82vw);height:44px;background:var(--bg);border:1px solid var(--rule);border-radius:8px;overflow:hidden}
+.sbar i{display:block;height:100%;width:0}
+.on .sbar i{animation-fill-mode:forwards;animation-timing-function:ease-out;animation-duration:.8s}
+.on .s1{animation-name:s1;animation-delay:.6s;background:var(--up)}
+.on .s2{animation-name:s2;animation-delay:1.6s;background:light-dark(#2f9e6a,#2f8f60)}
+.on .s3{animation-name:s3;animation-delay:2.6s;background:var(--gold)}
+.on .s4{animation-name:s4;animation-delay:3.6s;background:var(--bar)}
+@keyframes s1{to{width:30%}}@keyframes s2{to{width:18%}}@keyframes s3{to{width:9%}}@keyframes s4{to{width:5%}}
+.legend{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;width:min(620px,82vw);font-size:14px}
+.legend b{display:block;font:700 18px "Red Hat Mono",monospace}
+/* scene 7 thesis */
+.typed{font-size:clamp(16px,2.2vw,22px);max-width:640px;border-right:3px solid var(--ink);white-space:normal}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+.links span{border:1px solid var(--rule);border-radius:999px;padding:6px 12px;font-size:14px;background:var(--bg)}
+/* scene 8 pipeline */
+.pipe{display:flex;align-items:center;gap:clamp(8px,2vw,22px);flex-wrap:wrap;justify-content:center}
+.node{display:grid;place-items:center;gap:6px;text-align:center;font-size:14px}
+.node .card{width:clamp(80px,12vw,120px);height:clamp(64px,9vw,90px);display:grid;place-items:center;font:700 15px "Red Hat Mono",monospace}
+.tok{width:14px;height:14px;border-radius:50%;background:var(--up)}
+.on .tok{animation:pulse 1s infinite alternate}
+@keyframes pulse{to{transform:scale(1.5);opacity:.5}}
+@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}.side{order:2}}
+@media(max-width:600px){.stage{aspect-ratio:4/5}.cap{font-size:16px}.legend{grid-template-columns:repeat(2,minmax(0,1fr))}.hide-s{display:none}}
+@media(prefers-reduced-motion:reduce){.on *{animation-duration:.01s!important;animation-delay:0s!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1 style="font-size:clamp(28px,4vw,44px)">How your daily screener finds undervalued stocks</h1>
+  <p class="muted" style="margin:8px 0 0;max-width:70ch">A nine-part animated walkthrough, about 70 seconds. It plays on its own; use the arrows or chapters to jump around. Numbers in scenes 3 to 6 are simple examples.</p>
+  <div class="layout">
+    <div class="screen">
+      <div class="stage" id="stage">
+
+        <section class="scene"><span class="tag">1 / 9  WAKE UP</span><h2>Every weekday at 7:30 AM Singapore time</h2>
+          <div class="body">
+            <svg class="clock" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="92" fill="var(--bg)" stroke="var(--ink)" stroke-width="6"/><g stroke="var(--mute)" stroke-width="4">
+              <line x1="100" y1="16" x2="100" y2="30"/><line x1="184" y1="100" x2="170" y2="100"/><line x1="100" y1="184" x2="100" y2="170"/><line x1="16" y1="100" x2="30" y2="100"/></g>
+              <line class="hh" x1="100" y1="100" x2="100" y2="52" stroke="var(--ink)" stroke-width="8" stroke-linecap="round"/><line class="mh" x1="100" y1="100" x2="100" y2="30" stroke="var(--up)" stroke-width="5" stroke-linecap="round"/><circle cx="100" cy="100" r="7" fill="var(--ink)"/></svg>
+            <div class="in" style="animation-delay:1.8s"><div class="big mono">07:30 SGT</div><div class="days" style="margin-top:14px"><span class="w">M</span><span class="w">T</span><span class="w">W</span><span class="w">T</span><span class="w">F</span><span>S</span><span>S</span></div></div>
+          </div></section>
+
+        <section class="scene"><span class="tag">2 / 9  GATHER</span><h2>It checks all 32 stocks on your watchlist</h2>
+          <div class="body">
+            <div class="pool" id="pool"></div>
+            <div class="arrow in" style="animation-delay:1.6s">→</div>
+            <div class="card fields">
+              <div class="in" style="animation-delay:2s"><span>Price today</span><b class="mono">US$100</b></div>
+              <div class="in" style="animation-delay:2.5s"><span>Analysts' average target</span><b class="mono">US$130</b></div>
+              <div class="in" style="animation-delay:3s"><span>Book value per share</span><b class="mono">US$80</b></div>
+              <div class="in" style="animation-delay:3.5s"><span>Dividend yield</span><b class="mono">2.0%</b></div>
+              <div class="in" style="animation-delay:4s"><span>Latest headlines</span><b class="mono">3</b></div>
+            </div>
+          </div></section>
+
+        <section class="scene"><span class="tag">3 / 9  RULE ONE</span><h2>Upside: how far below the analysts' target is it?</h2>
+          <div class="body" style="flex-direction:column">
+            <div class="track">
+              <div class="axis"></div><div class="gap"></div>
+              <div class="tick" style="left:20%"></div><div class="tick in" style="left:80%;animation-delay:.6s"></div>
+              <div class="thr in" style="left:50%;animation-delay:2.6s"><span>15% line</span></div>
+              <div class="mk" style="left:20%"><b>US$100</b>price</div>
+              <div class="mk in" style="left:80%;animation-delay:.6s"><b>US$130</b>target</div>
+            </div>
+            <div class="in mono" style="animation-delay:3.2s;font-size:clamp(16px,2.4vw,24px)">(130 − 100) ÷ 100 = <b style="color:var(--up)">30% upside</b></div>
+            <div class="in" style="animation-delay:4.2s"><span class="pass">PASS</span> <span class="muted">30% is above the 15% line</span></div>
+          </div></section>
+
+        <section class="scene"><span class="tag">4 / 9  RULE TWO</span><h2>Book value: are you paying less than the assets are worth?</h2>
+          <div class="body">
+            <div><div class="stacks"><div class="stk a">S$1.70</div><div class="stk p">S$1.10</div></div>
+              <div style="display:flex;gap:26px"><div class="lbl" style="width:clamp(70px,10vw,110px)">Net assets per unit</div><div class="lbl" style="width:clamp(70px,10vw,110px)">Price</div></div></div>
+            <div style="display:grid;gap:12px;max-width:300px">
+              <div class="in mono" style="animation-delay:2.4s;font-size:20px">1.10 ÷ 1.70 = <b style="color:var(--up)">0.65×</b></div>
+              <div class="in" style="animation-delay:3.2s">You pay about <b>65 cents for each S$1</b> of property the REIT owns.</div>
+              <div class="in" style="animation-delay:4.2s"><span class="pass">PASS</span> <span class="muted">0.65 is below 0.95</span></div>
+            </div>
+          </div></section>
+
+        <section class="scene"><span class="tag">5 / 9  VERDICT</span><h2>Pass either rule and it's flagged undervalued</h2>
+          <div class="body">
+            <div class="card in" style="animation-delay:.3s;min-width:230px"><span class="chip us">US</span> <b class="mono">AAA</b><div style="margin:8px 0">Upside 30% <b style="color:var(--up)">✓</b><br>Price to book 1.4× <span style="color:var(--down)">✕</span></div><span class="pass">UNDERVALUED</span></div>
+            <div class="card in" style="animation-delay:1.3s;min-width:230px"><span class="chip sg">SG</span> <b class="mono">BBB</b><div style="margin:8px 0">Upside 8% <span style="color:var(--down)">✕</span><br>Price to book 1.2× <span style="color:var(--down)">✕</span></div><span class="pass fail">WATCH ONLY</span></div>
+          </div></section>
+
+        <section class="scene"><span class="tag">6 / 9  RANK</span><h2>Then it scores each stock from 0 to 100</h2>
+          <div class="body" style="flex-direction:column;gap:18px">
+            <div class="sbar"><i class="s1"></i><i class="s2"></i><i class="s3"></i><i class="s4"></i></div>
+            <div class="legend">
+              <div class="in" style="animation-delay:.6s"><b style="color:var(--up)">+30</b>Upside (counts most, up to 60)</div>
+              <div class="in" style="animation-delay:1.6s"><b>+18</b>Discount to book value</div>
+              <div class="in" style="animation-delay:2.6s"><b style="color:var(--gold)">+9</b>Dividend yield</div>
+              <div class="in" style="animation-delay:3.6s"><b>+5</b>25%+ under its 52-week high</div>
+            </div>
+            <div class="in big mono" style="animation-delay:4.6s">= 62 <span class="muted" style="font-size:.4em;font-family:'Red Hat Text'">fewer than 3 analysts? × 0.7</span></div>
+          </div></section>
+
+        <section class="scene"><span class="tag">7 / 9  EXPLAIN</span><h2>It writes a one-line reason and finds the evidence</h2>
+          <div class="body" style="flex-direction:column;align-items:flex-start;justify-content:center">
+            <div class="typed" id="typed"></div>
+            <div class="links in" style="animation-delay:4.4s"><span>News: headline 1</span><span>News: headline 2</span><span>Analyst targets · Yahoo</span><span>Filings · SEC / SGX</span></div>
+          </div></section>
+
+        <section class="scene"><span class="tag">8 / 9  PUBLISH</span><h2>Your dashboard is ready by 8:00 AM</h2>
+          <div class="body">
+            <div class="pipe">
+              <div class="node in" style="animation-delay:.2s"><div class="card">agent.py</div>Runs on GitHub</div><span class="tok"></span>
+              <div class="node in" style="animation-delay:1.2s"><div class="card">.json</div>Saves today's data</div><span class="tok"></span>
+              <div class="node in" style="animation-delay:2.2s"><div class="card">Pages</div>Updates the website</div><span class="tok"></span>
+              <div class="node in" style="animation-delay:3.2s"><div class="card" style="background:var(--ink);color:var(--bg)">08:00</div>You read it</div>
+            </div>
+          </div></section>
+
+        <section class="scene"><span class="tag">9 / 9  READ WITH CARE</span><h2>A starting list, not a buy list</h2>
+          <div class="body" style="flex-direction:column;align-items:stretch;gap:10px;max-width:760px;margin:0 auto">
+            <div class="card in" style="animation-delay:.3s"><b>Targets are opinions.</b> Analysts revise them, and they're often too optimistic.</div>
+            <div class="card in" style="animation-delay:1.3s"><b>Huge upside needs a second look.</b> 100%+ usually means a stale target or very few analysts. Click the sources.</div>
+            <div class="card in" style="animation-delay:2.3s"><b>Cheap can stay cheap.</b> A REIT below book may have falling property values or high debt.</div>
+            <div class="card in muted" style="animation-delay:3.3s">Personal research tool. Not financial advice.</div>
+          </div></section>
+      </div>
+      <div class="cap" id="cap" aria-live="polite"></div>
+      <div class="bar" id="bar"></div>
+      <div class="ctrls">
+        <button class="btn" id="prev" aria-label="Previous scene">←</button>
+        <button class="btn primary" id="play">Pause</button>
+        <button class="btn" id="next" aria-label="Next scene">→</button>
+        <button class="btn" id="replay">Replay scene</button>
+        <span class="muted hide-s" id="pos"></span>
+      </div>
+    </div>
+    <aside class="side">
+      <h2 style="font-size:20px;margin-bottom:10px">Chapters</h2>
+      <ol class="ch" id="ch"></ol>
+    </aside>
+  </div>
+</div>
+<script>
+{
+const CAPS=[
+ ['Wake up','A scheduled job on GitHub starts the agent at 7:30 AM Singapore time, Monday to Friday. US markets closed a few hours earlier, so it sees final US prices.'],
+ ['Gather','For each stock it pulls today\'s price, the average analyst target price, book value (net assets per share), dividend yield and up to three recent headlines, all from free sources.'],
+ ['Rule one: upside','Upside is how much higher the analysts\' average target is than today\'s price. If it\'s at least 15%, the stock passes rule one.'],
+ ['Rule two: book value','Price to book compares the price with the company\'s net assets per share. At or below 0.95× you\'re paying less than the assets are worth on paper. This matters most for REITs and banks.'],
+ ['Verdict','A stock needs to pass only one rule to be flagged undervalued. Everything else stays on the list so you can watch it.'],
+ ['Rank','The score adds points for upside, the discount to book, the yield and a deep drop from the 52-week high. Fewer than three analysts cuts the score by 30%, because one old target can fake the upside.'],
+ ['Explain','It turns the numbers into one plain sentence and attaches links: the news, the analyst-target page and the official filings, so you can check the claim yourself.'],
+ ['Publish','The results are saved as a data file in your GitHub repo, and the dashboard website is rebuilt from it. The whole run takes about two minutes.'],
+ ['Read with care','Use the list to decide what to research, not what to buy. Open the sources, check the size of the gap and how many analysts back it.']];
+const DUR=[6500,8000,7500,7500,6000,8000,7500,6500,7500];
+const TICKS=['CRWD','PANW','ZS','FTNT','S','NVDA','AMD','MSFT','GOOGL','META','U','UNH','ISRG','PFE','O','D05','O39','U11','Z74','S63','AWX','558','BSL','Q0F','C2PU','C38U','A17U','M44U','ME8U','N2IU','J69U','AJBU'];
+const $=id=>document.getElementById(id);
+$('pool').innerHTML=TICKS.map((t,i)=>`<span class="chip ${i<15?'us':'sg'}" style="animation-delay:${(i*0.04).toFixed(2)}s">${t}</span>`).join('');
+const S=[...document.querySelectorAll('.scene')];
+$('bar').innerHTML=S.map((_,i)=>`<button aria-label="Scene ${i+1}"><i></i></button>`).join('');
+$('ch').innerHTML=CAPS.map((c,i)=>`<li><button data-i="${i}"><span class="n">${i+1}</span>${c[0]}</button></li>`).join('');
+const segs=[...$('bar').children], chs=[...$('ch').querySelectorAll('button')];
+let cur=0,playing=true,t0=0,elapsed=0,raf=0,typer=0;
+const THESIS='26% upside to the 15-analyst mean target of S$1.39, priced at 0.64× book, paying a 7.1% yield.';
+function typeIt(){clearInterval(typer);const el=$('typed');el.textContent='';let k=0;typer=setInterval(()=>{el.textContent=THESIS.slice(0,++k);if(k>=THESIS.length)clearInterval(typer)},38)}
+function show(i){
+  cur=(i+S.length)%S.length;elapsed=0;t0=performance.now();
+  S.forEach((s,j)=>{s.classList.remove('on');if(j===cur){void s.offsetWidth;s.classList.add('on')}});
+  $('cap').innerHTML=`<b>${CAPS[cur][0]}.</b> ${CAPS[cur][1]}`;
+  segs.forEach((b,j)=>{b.classList.toggle('done',j<cur);b.firstChild.style.width=j<cur?'100%':'0'});
+  chs.forEach((b,j)=>b.setAttribute('aria-current',String(j===cur)));
+  $('pos').textContent=`Scene ${cur+1} of ${S.length}`;
+  if(cur===6)typeIt();
+}
+function tick(now){
+  if(playing){elapsed=now-t0;const f=Math.min(1,elapsed/DUR[cur]);segs[cur].firstChild.style.width=(f*100)+'%';if(f>=1){if(cur<S.length-1)show(cur+1);else{playing=false;$('play').textContent='Play again'}}}
+  raf=requestAnimationFrame(tick);
+}
+function setPlay(p){playing=p;$('play').textContent=p?'Pause':'Play';if(p)t0=performance.now()-elapsed;S[cur].style.setProperty('--ps',p?'running':'paused');S[cur].querySelectorAll('*').forEach(e=>e.style.animationPlayState=p?'running':'paused')}
+$('play').addEventListener('click',()=>{if(!playing&&cur===S.length-1&&elapsed>=DUR[cur]){show(0);setPlay(true)}else setPlay(!playing)});
+$('next').addEventListener('click',()=>{show(cur+1);setPlay(playing)});
+$('prev').addEventListener('click',()=>{show(cur-1);setPlay(playing)});
+$('replay').addEventListener('click',()=>{show(cur);setPlay(true)});
+segs.forEach((b,i)=>b.addEventListener('click',()=>{show(i);setPlay(playing)}));
+chs.forEach(b=>b.addEventListener('click',()=>{show(+b.dataset.i);setPlay(true)}));
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){show(cur+1);setPlay(playing)}else if(e.key==='ArrowLeft'){show(cur-1);setPlay(playing)}else if(e.key===' '&&e.target===document.body){e.preventDefault();$('play').click()}});
+const m=/^#scene-(\d)$/.exec(location.hash);show(m?Math.min(8,Math.max(0,+m[1]-1)):0);raf=requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>

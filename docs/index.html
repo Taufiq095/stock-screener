@@ -34,7 +34,20 @@ th.num,.num .muted{font-family:"Red Hat Text",system-ui,sans-serif}
 .ladder .thr{position:absolute;top:-6px;bottom:-6px;border-left:2px dashed var(--ink);opacity:.55}
 .ladder .tk{font:600 14px "Red Hat Mono",monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .chip{display:inline-block;font:600 12px/1 "Red Hat Mono",monospace;padding:4px 6px;border-radius:3px;white-space:nowrap}
-.chip{border:1px solid var(--rule);background:var(--bg);color:var(--ink)}
+.chip.us{background:#1d4ed8;color:#fff}.chip.sg{background:#c8102e;color:#fff}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:baseline}
+.pick{background:var(--bg);border:1px solid var(--rule);border-radius:10px;padding:16px 18px;display:grid;gap:6px}
+.pick .big{font:800 clamp(30px,3.4vw,40px)/1 "Red Hat Display",sans-serif;color:var(--up)}
+.rank{font:700 13px "Red Hat Mono",monospace;background:var(--ink);color:var(--bg);border-radius:999px;padding:3px 9px}
+.step{display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;align-items:start}
+.step svg{width:56px;height:56px}
+.step b{font:700 18px "Red Hat Display",sans-serif;display:block;margin-bottom:2px}
+.rule{background:var(--panel);border-radius:8px;padding:12px 14px;margin-top:8px;font-size:15px}
+.meter{height:8px;background:var(--rule);border-radius:4px;overflow:hidden;width:90px;margin:6px 0 0 auto}
+.meter i{display:block;height:100%;background:var(--up)}
+.leg{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px;color:var(--mute);align-items:center}
+.leg span{display:inline-flex;align-items:center;gap:7px}
+.sw{display:inline-block;width:22px;height:10px;border-radius:2px}
 .sig{display:inline-block;font-size:12.5px;padding:2px 7px;border-radius:999px;border:1px solid var(--rule);color:var(--mute);margin:2px 4px 0 0;white-space:nowrap}
 .sig.hot{border-color:var(--mag);color:var(--mag)}
 .sample{background:light-dark(#fff3c4,#3a3110);color:var(--ink);border:1px solid light-dark(#d9b84a,#7a6420);font-weight:600;border-radius:4px;padding:10px 14px}
@@ -74,13 +87,34 @@ textarea.ctl{padding:10px 12px;width:100%;min-height:140px;font:14px "Red Hat Mo
       <div id="kpis" class="grid grid-cols-2 sm:grid-cols-4 gap-x-8 gap-y-3 kpi"></div>
     </div>
     <p id="banner" class="mt-5 hidden"></p>
+    <h2 class="text-lg font-bold mt-8">Today's top three by screen score</h2>
+    <div id="picks" class="grid sm:grid-cols-3 gap-4 mt-3"></div>
     <div class="grid md:grid-cols-2 gap-x-12 gap-y-8 mt-8">
       <section><h2 class="text-lg font-bold">US: upside to mean analyst target</h2><div id="ladUS" class="ladder mt-3"></div></section>
       <section><h2 class="text-lg font-bold">SGX: upside to mean analyst target</h2><div id="ladSG" class="ladder mt-3"></div></section>
     </div>
-    <p id="ladnote" class="text-[14px] muted mt-4"></p>
+    <div class="leg mt-5"><span><i class="sw" style="background:var(--up)"></i>Passes the upside rule</span><span><i class="sw" style="background:var(--bar)"></i>Below the line</span><span><i class="sw" style="border-left:2px dashed var(--ink);width:2px;height:16px;border-radius:0"></i>Threshold</span></div>
+    <p id="ladnote" class="text-[14px] muted mt-2"></p>
   </div>
 </header>
+
+<section class="band" style="border-bottom:1px solid var(--rule)" aria-labelledby="howh">
+  <div class="wrap">
+    <h2 id="howh" class="text-[clamp(24px,3vw,32px)] font-extrabold">How to read this screen</h2>
+    <p class="muted mt-1 max-w-[70ch]">Every weekday at 7:30 AM Singapore time, a small Python agent checks each stock on your watchlist, then runs three steps. <a href="explainer.html" style="color:var(--up);font-weight:600;text-decoration:underline;text-underline-offset:3px">Watch the 70-second animated explainer</a></p>
+    <div class="grid md:grid-cols-3 gap-8 mt-6">
+      <div class="step"><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26" fill="var(--panel)" stroke="var(--rule)"/><path d="M16 36l8-9 6 5 10-13" fill="none" stroke="var(--up)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="40" cy="19" r="3.5" fill="var(--up)"/></svg>
+        <div><b>1. Gather</b>Pulls the latest price, the average analyst <em>target price</em>, book value, dividend yield and up to three news headlines from Yahoo Finance and Google News.</div></div>
+      <div class="step"><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26" fill="var(--panel)" stroke="var(--rule)"/><path d="M17 29l7 7 15-16" fill="none" stroke="var(--up)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div><b>2. Test</b>A stock is <strong>undervalued</strong> if it passes either rule:
+          <div class="rule"><strong>Upside rule:</strong> analysts' average target is at least <span id="thrA">15</span>% above today's price.<br><span class="muted">Upside = (target − price) ÷ price</span></div>
+          <div class="rule"><strong>Book-value rule:</strong> price is at or below <span id="pbA">0.95</span>× book value (net assets per share). Mostly REITs and banks.</div></div></div>
+      <div class="step"><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26" fill="var(--panel)" stroke="var(--rule)"/><rect x="15" y="31" width="7" height="11" rx="1.5" fill="var(--bar)"/><rect x="25" y="23" width="7" height="19" rx="1.5" fill="var(--bar)"/><rect x="35" y="14" width="7" height="28" rx="1.5" fill="var(--up)"/></svg>
+        <div><b>3. Rank</b>Gives each stock a <strong>score from 0 to 100</strong>. Upside counts most, then the discount to book value, the dividend yield and how far it is below its 52-week high. Stocks with fewer than three analysts lose 30%, because one stale target can fake the upside.</div></div>
+    </div>
+    <div class="leg mt-7"><span><span class="chip us">US</span> US-listed</span><span><span class="chip sg">SG</span> SGX-listed</span><span><span style="display:inline-block;width:3px;height:22px;background:var(--up)"></span> Green edge = undervalued</span><span><span class="range" style="width:70px;margin:0"><i style="left:0"></i><i style="left:96%"></i><em style="left:35%"></em></span> Analyst low and high target, dot = today's price</span></div>
+  </div>
+</section>
 
 <main class="band">
   <div class="wrap">
@@ -98,7 +132,7 @@ textarea.ctl{padding:10px 12px;width:100%;min-height:140px;font:14px "Red Hat Mo
     <p id="count" class="muted mt-3 text-[15px]"></p>
     <div class="scroll mt-2">
       <table class="stack">
-        <thead><tr><th>Ticker and company</th><th>Theme</th><th class="num">Price</th><th class="num">Target and upside</th><th>Thesis and catalyst</th><th>Sources</th></tr></thead>
+        <thead><tr><th>Ticker and company</th><th>Theme</th><th class="num">Price</th><th class="num">Target and upside</th><th class="num">Score</th><th>Thesis and catalyst</th><th>Sources</th></tr></thead>
         <tbody id="rows"></tbody>
       </table>
     </div>
@@ -134,6 +168,7 @@ const safeUrl=u=>/^https?:\/\//i.test(u||'')?u:'#';
 const cur=c=>c==='SGD'?'S$':c==='USD'?'US$':(c?c+' ':'');
 const fmt=(v,d=2)=>v==null?'–':Number(v).toLocaleString('en-SG',{minimumFractionDigits:d,maximumFractionDigits:d});
 const pd=p=>{const n=Number(p);return n>=100?2:n>=10?2:3};
+const TC={'Cybersecurity':'#2563eb','AI Infrastructure':'#0891b2','Enterprise AI':'#4f46e5','VR / AR':'#db2777','Healthcare':'#dc2626','Yield Anchor':'#ca8a04','Value REIT':'#ea580c','Tech / Defence':'#64748b'};
 const st={data:null,m:'ALL',theme:'',sort:'score',uv:false,q:''};
 try{const s=JSON.parse(localStorage.getItem('screener-filters')||'{}');Object.assign(st,{m:s.m||'ALL',theme:s.theme||'',sort:s.sort||'score',uv:!!s.uv})}catch(e){}
 const save=()=>{try{localStorage.setItem('screener-filters',JSON.stringify({m:st.m,theme:st.theme,sort:st.sort,uv:st.uv}))}catch(e){}};
@@ -162,7 +197,10 @@ function header(d){
     const max=Math.max(thr*1.5,...L.map(s=>s.upside_pct));
     $('lad'+m).innerHTML=L.length?L.map(s=>{const w=Math.max(0,s.upside_pct)/max*100;return `<div class="row" title="${esc(s.name)}"><span class="tk">${esc(s.ticker.replace('.SI',''))}</span><span class="track"><span class="bar ${s.upside_pct>=thr?'hot':''}" style="width:${w.toFixed(1)}%"></span><span class="thr" style="left:${(thr/max*100).toFixed(1)}%"></span></span><span class="num mono">${s.upside_pct>0?'+':''}${s.upside_pct.toFixed(1)}%</span></div>`}).join(''):'<p class="muted">No analyst targets for this market today.</p>';
   }
-  $('ladnote').textContent=`Top eight per market. Green bars clear the ${thr}% upside threshold, marked by the dashed line. REITs can also qualify by trading at or below ${d.criteria?.max_price_to_book??0.95}x book.`;
+  const P=[...S].sort((a,b)=>(b.score??0)-(a.score??0)).slice(0,3);
+  $('picks').innerHTML=P.map((s,i)=>`<article class="pick"><div class="flex items-center gap-2"><span class="rank">#${i+1}</span><span class="chip ${s.market==='SG'?'sg':'us'}">${s.market==='SG'?'SG':'US'}</span><span class="mono font-semibold shrink-0">${esc(s.ticker)}</span><span class="muted text-[14px] truncate">${esc(s.name)}</span></div><div class="flex items-baseline gap-3 flex-wrap"><span class="big">${s.upside_pct!=null?(s.upside_pct>0?'+':'')+s.upside_pct.toFixed(0)+'%':s.price_to_book!=null?s.price_to_book.toFixed(2)+'x':'–'}</span><span class="muted text-[14px]">${s.upside_pct!=null?'upside to target':'price to book'}, score ${Math.round(s.score||0)}</span></div><p class="text-[15px]">${esc(s.thesis)}</p></article>`).join('');
+  $('thrA').textContent=thr;$('pbA').textContent=d.criteria?.max_price_to_book??0.95;
+  $('ladnote').textContent=`Top eight per market by upside. Green bars clear the ${thr}% upside threshold, marked by the dashed line. REITs can also qualify by trading at or below ${d.criteria?.max_price_to_book??0.95}x book.`;
   $('how').textContent=`Each weekday the agent pulls prices, consensus targets, book value and yield from Yahoo Finance for ${S.length} watchlist names, plus recent headlines. A stock is flagged undervalued when upside to the mean target is at least ${thr}% or the price is at or below ${d.criteria?.max_price_to_book??0.95}x book value. The score (0 to 100) weights upside most, then book discount, yield and distance from the 52-week high.`;
   const th=[...new Set(S.map(s=>s.theme).filter(Boolean))].sort();
   if(st.theme&&!th.includes(st.theme))st.theme='';
@@ -183,9 +221,10 @@ function row(s,thr){
   const src=(s.sources||[]).map(x=>`<li><a href="${esc(safeUrl(x.url))}" target="_blank" rel="noopener noreferrer">${esc(x.title)}</a> <span class="muted text-[13px]">${esc(x.publisher||'')}</span></li>`).join('');
   return `<tr class="${s.undervalued?'uv':''}">
   <td><div class="flex items-center gap-2"><span class="chip ${s.market==='SG'?'sg':'us'}">${s.market==='SG'?'SG':'US'}</span><span class="mono font-semibold">${esc(s.ticker)}</span></div><div class="text-[14px] mt-1 max-w-[16rem]">${esc(s.name)}</div></td>
-  <td><div class="font-semibold text-[15px]">${esc(s.theme)}</div><div class="muted text-[13px]">${esc(s.sector)}</div></td>
+  <td><div class="font-semibold text-[15px] whitespace-nowrap"><span class="dot" style="background:${TC[s.theme]||'var(--bar)'}"></span>${esc(s.theme)}</div><div class="muted text-[13px]">${esc(s.sector)}</div></td>
   <td class="num"><div class="mono">${esc(c)}${esc(fmt(s.price,pd(s.price)))}</div>${ch}</td>
   <td class="num">${s.target_mean!=null?`<div class="mono">${esc(c)}${esc(fmt(s.target_mean,pd(s.target_mean)))}</div><div class="mono font-semibold text-lg ${up>=thr?'hotx':up<0?'down':''}">${up>0?'+':''}${up.toFixed(1)}%</div>${range}<div class="muted text-[13px]">${s.analyst_count?esc(s.analyst_count)+' analysts':''}${s.recommendation&&s.recommendation!=='none'?', '+esc(s.recommendation.replace('_',' ')):''}</div>`:'<span class="muted">No target</span>'}</td>
+  <td class="num"><div class="font-bold text-lg" style="font-family:'Red Hat Display',sans-serif">${s.score!=null?Math.round(s.score):'–'}</div><div class="meter"><i style="width:${Math.max(0,Math.min(100,s.score||0))}%"></i></div></td>
   <td class="text-[15px] max-w-[28rem]"><div>${esc(s.thesis)}</div>${s.note?`<div class="muted text-[14px] mt-1">Catalyst: ${esc(s.note)}</div>`:''}<div class="mt-1">${sig}</div>${extra?`<div class="muted text-[13px] mt-1">${esc(extra)}</div>`:''}</td>
   <td class="src text-[14px]"><ul class="space-y-1">${src}</ul></td></tr>`;
 }
