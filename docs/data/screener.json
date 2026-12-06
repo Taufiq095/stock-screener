@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-06T23:23:46+08:00",
+  "generated_at": "2026-12-06T23:37:55+08:00",
   "is_sample": false,
   "source": "Yahoo Finance via yfinance; news from Yahoo Finance and Google News",
   "criteria": {
-    "min_upside_pct": 15.0,
+    "min_upside_pct": 25.0,
     "max_price_to_book": 0.95,
     "discover_max_price_us": 20.0,
     "discover_max_price_sg": 10.0
@@ -13,7 +13,7 @@
   },
   "summary": {
     "count": 32,
-    "undervalued": 22,
+    "undervalued": 18,
     "median_upside_pct": 25.3,
     "us": 15,
     "sg": 17
@@ -56,6 +56,8 @@
       ],
       "undervalued": true,
       "thesis": "26% upside to the 15-analyst mean target of S$1.39, priced at 0.64x book, a 36% discount to net asset value, paying a 7.1% trailing yield, and 26% under its 52-week high.",
+      "known_for": "Mapletree Pan Asia Commercial: VivoCity, Festival Walk HK and offices in Asia.",
+      "outlook": "Revenue -6% year on year; analysts expect earnings to grow about 52% over the next year.",
       "sources": [
         {
           "title": "Mapletree Pan Asia Commercial Trust (SGX:N2IU) Stock May Still Be Cheap After A 26% Slide",
@@ -128,6 +130,8 @@
       ],
       "undervalued": true,
       "thesis": "67% upside to the 8-analyst mean target of S$2.91 (strong buy) and 45% under its 52-week high.",
+      "known_for": "UMS: precision parts for semiconductor equipment makers.",
+      "outlook": "Revenue +61% year on year; analysts expect earnings to grow about 46% over the next year; 8 analysts rate it strong buy.",
       "sources": [
         {
           "title": "3 Strong Penny Stocks To Own In December 2026",
@@ -200,6 +204,8 @@
       ],
       "undervalued": true,
       "thesis": "72% upside to the 58-analyst mean target of US$239.11 (buy) and 43% under its 52-week high.",
+      "known_for": "Makes the GPUs and networking that train and run most AI models.",
+      "outlook": "Revenue +103% year on year; analysts expect earnings to grow about 77% over the next year; 58 analysts rate it buy.",
       "sources": [
         {
           "title": "Jensen Huang's Washington disaster could become Nvidia investors' nightmare",
@@ -216,10 +222,10 @@
           "kind": "news"
         },
         {
-          "title": "Dow Jones Futures Due With Nvidia Accounting In Focus. 23-Hour Trading Begins Tonight.",
-          "url": "https://www.investors.com/market-trend/stock-market-today/dow-jones-futures-sp-500-breaks-openai-nvidia-fed-rate-hike-23-hour-trading/?src=A00220&yptr=yahoo",
-          "publisher": "Investor's Business Daily",
-          "published": "2026-12-06T15:10:24Z",
+          "title": "Nvidia's Q-10 Report Is Late. Here's What You Need to Know.",
+          "url": "https://www.fool.com/investing/2026/12/06/nvidia-s-q-10-report-is-late-here-s-what-you-need-to-know/",
+          "publisher": "Motley Fool",
+          "published": "2026-12-06T15:25:02Z",
           "kind": "news"
         },
         {
@@ -274,6 +280,8 @@
       ],
       "undervalued": true,
       "thesis": "38% upside to the 16-analyst mean target of S$2.90 (strong buy), priced at 0.92x book, a 8% discount to net asset value, paying a 7.1% trailing yield, and 28% under its 52-week high.",
+      "known_for": "CapitaLand Ascendas: business parks, logistics and data centres in SG, US, UK, Australia.",
+      "outlook": "Revenue +8% year on year; earnings expected to be roughly flat next year; 16 analysts rate it strong buy.",
       "sources": [
         {
           "title": "CapitaLand Ascendas REIT (SGX:A17U) Stock May Be 41% Undervalued On Cash Flow",
@@ -341,6 +349,8 @@
       ],
       "undervalued": true,
       "thesis": "27% upside to the 15-analyst mean target of S$1.28 (buy), priced at 0.80x book, a 20% discount to net asset value, paying a 7.2% trailing yield, and 26% under its 52-week high.",
+      "known_for": "Mapletree Logistics: warehouses across Asia, with large China exposure.",
+      "outlook": "Revenue +1% year on year; analysts expect earnings to grow about 50% over the next year; 15 analysts rate it buy.",
       "sources": [
         {
           "title": "Mapletree Logistics Trust (SGX:M44U) Stock May Look Stretched As Earnings Face Scrutiny",
@@ -413,6 +423,8 @@
       ],
       "undervalued": true,
       "thesis": "43% upside to the 49-analyst mean target of US$646.82 (strong buy) and 32% under its 52-week high.",
+      "known_for": "CPUs for PCs and servers, plus Instinct AI accelerators competing with NVIDIA.",
+      "outlook": "Revenue +45% year on year; analysts expect earnings to grow about 277% over the next year; 49 analysts rate it strong buy.",
       "sources": [
         {
           "title": "AMD and Nvidia Are 2 of the Leading AI Chip Companies. Here’s the One I’d Invest in Today",
@@ -472,8 +484,8 @@
       "upside_pct": 38.2,
       "book_value": 53.646,
       "price_to_book": 5.32,
-      "forward_pe": 18.7,
-      "trailing_pe": 14.9,
+      "forward_pe": 18.5,
+      "trailing_pe": 14.8,
       "dividend_yield_pct": 0.29,
       "market_cap": 3508584841216.0,
       "from_52w_high_pct": -30.2,
@@ -485,7 +497,16 @@
       ],
       "undervalued": true,
       "thesis": "38% upside to the 54-analyst mean target of US$394.39 (strong buy) and 30% under its 52-week high.",
+      "known_for": "Google Search, YouTube, Google Cloud and the Gemini AI models.",
+      "outlook": "Revenue +25% year on year; analysts expect earnings to fall about 20% over the next year; 54 analysts rate it strong buy.",
       "sources": [
+        {
+          "title": "AWS CEO Sees “50 to 90%” of Workloads on Open-Weights Models. That’s Good News for Amazon and Alphabet",
+          "url": "https://www.tikr.com/blog/aws-ceo-sees-50-to-90-of-workloads-on-open-weights-models-thats-good-news-for-amazon-and-alphabet?ref=yahoofinance&tlnk=yf-261206-rhcxw6h5",
+          "publisher": "TIKR",
+          "published": "2026-12-06T15:21:21Z",
+          "kind": "news"
+        },
         {
           "title": "Jim Cramer singles out one stock from Buffett's investing empire",
           "url": "https://www.thestreet.com/investing/jim-cramer-berkshire-hathaway-stock",
@@ -498,13 +519,6 @@
           "url": "https://www.tikr.com/blog/jim-chanos-says-uber-trades-at-only-2x-revenues-about-what-waymo-is-worth-thats-a-warning-for-tesla?ref=yahoofinance&tlnk=yf-261206-hc4hc6hv",
           "publisher": "TIKR",
           "published": "2026-12-06T13:51:06Z",
-          "kind": "news"
-        },
-        {
-          "title": "Jeff Bezos Sold Amazon Stock on the Day of Its 2026 High. His Stake Has Lost $26 Billion Since",
-          "url": "https://www.tikr.com/blog/jeff-bezos-sold-amazon-stock-on-the-day-of-its-2026-high-his-stake-has-lost-26-billion-since?ref=yahoofinance&tlnk=yf-261206-vwcvm4gc",
-          "publisher": "TIKR",
-          "published": "2026-12-06T13:51:00Z",
           "kind": "news"
         },
         {
@@ -556,6 +570,8 @@
       ],
       "undervalued": true,
       "thesis": "41% upside to the 54-analyst mean target of US$636.18 (strong buy).",
+      "known_for": "Windows, Office, Azure cloud and the Copilot AI assistants.",
+      "outlook": "Revenue +19% year on year; analysts expect earnings to grow about 26% over the next year; 54 analysts rate it strong buy.",
       "sources": [
         {
           "title": "OpenAI’s CFO Annualized Its Ad Revenue Off “One Day.” That’s a Problem for Microsoft’s Biggest AI Stake",
@@ -627,6 +643,8 @@
       ],
       "undervalued": true,
       "thesis": "34% upside to the 3-analyst mean target of S$3.12 (strong buy) and paying a 4.6% trailing yield.",
+      "known_for": "IHH Healthcare: Asia's large private hospital group (Mount Elizabeth, Gleneagles).",
+      "outlook": "Revenue +8% year on year; analysts expect earnings to grow about 10% over the next year; 3 analysts rate it strong buy.",
       "sources": [
         {
           "title": "IHH Healthcare Bhd (XKLS:5225) (Q3 2026) Earnings Call Highlights: Double-Digit Growth Across ...",
@@ -694,12 +712,13 @@
       "note": "Frasers Centrepoint: suburban malls.",
       "score": 37.2,
       "signals": [
-        "Upside to target",
         "Below book",
         "High yield"
       ],
       "undervalued": true,
-      "thesis": "20% upside to the 16-analyst mean target of S$2.47 (buy), priced at 0.89x book, a 11% discount to net asset value, and paying a 6.0% trailing yield.",
+      "thesis": "Priced at 0.89x book, a 11% discount to net asset value and paying a 6.0% trailing yield.",
+      "known_for": "Frasers Centrepoint: suburban Singapore malls like Causeway Point.",
+      "outlook": "Revenue +29% year on year; analysts expect earnings to fall about 32% over the next year; 16 analysts rate it buy.",
       "sources": [
         {
           "title": "What Just Happened With Frasers Centrepoint Trust (SGX:J69U) Shares?",
@@ -752,8 +771,8 @@
       "upside_pct": 34.9,
       "book_value": 106.567,
       "price_to_book": 5.87,
-      "forward_pe": 17.6,
-      "trailing_pe": 20.6,
+      "forward_pe": 17.5,
+      "trailing_pe": 21.3,
       "dividend_yield_pct": 0.33,
       "market_cap": 1599440158720.0,
       "from_52w_high_pct": -19.8,
@@ -764,7 +783,16 @@
       ],
       "undervalued": true,
       "thesis": "35% upside to the 58-analyst mean target of US$844.26 (strong buy).",
+      "known_for": "Facebook, Instagram and WhatsApp; Quest VR headsets and Ray-Ban smart glasses.",
+      "outlook": "Revenue +26% year on year; analysts expect earnings to grow about 22% over the next year; 58 analysts rate it strong buy.",
       "sources": [
+        {
+          "title": "AWS CEO Sees “50 to 90%” of Workloads on Open-Weights Models. That’s Good News for Amazon and Alphabet",
+          "url": "https://www.tikr.com/blog/aws-ceo-sees-50-to-90-of-workloads-on-open-weights-models-thats-good-news-for-amazon-and-alphabet?ref=yahoofinance&tlnk=yf-261206-rhcxw6h5",
+          "publisher": "TIKR",
+          "published": "2026-12-06T15:21:21Z",
+          "kind": "news"
+        },
         {
           "title": "Follow the Smart Money: Billionaire Investor George Soros Was Recently Buying These 4 AI Stocks",
           "url": "https://www.fool.com/investing/2026/12/06/follow-the-smart-money-billionaire-investor-george-soros-was-recently-buying-these-4-ai-stocks/",
@@ -777,13 +805,6 @@
           "url": "https://www.fool.com/investing/2026/12/06/anthropic-is-now-worth-more-than-meta-platforms-here-s-the-better-buy-for-2027/",
           "publisher": "Motley Fool",
           "published": "2026-12-06T11:50:02Z",
-          "kind": "news"
-        },
-        {
-          "title": "Anthropic Trained Frontier Claude Models on Under 1e26 FLOPs. Chamath Says That’s “Within Reach to Tens of Companies”",
-          "url": "https://www.tikr.com/blog/anthropic-trained-frontier-claude-models-on-under-1e26-flops-chamath-says-thats-within-reach-to-tens-of-companies?ref=yahoofinance&tlnk=yf-261206-r8jgqh74",
-          "publisher": "TIKR",
-          "published": "2026-12-06T08:45:33Z",
           "kind": "news"
         },
         {
@@ -837,6 +858,8 @@
       ],
       "undervalued": true,
       "thesis": "120% upside to the 7-analyst mean target of S$13.01 (strong buy) and 49% under its 52-week high.",
+      "known_for": "AEM: test equipment for advanced chips, with Intel as its key customer.",
+      "outlook": "Revenue +111% year on year; analysts expect earnings to grow about 176% over the next year; 7 analysts rate it strong buy.",
       "sources": [
         {
           "title": "AEM Holdings (SGX:AWX) Could Be 125% Below Fair Value As Lawsuit Tests Sentiment",
@@ -908,6 +931,8 @@
       ],
       "undervalued": true,
       "thesis": "31% upside to the 26-analyst mean target of US$473.69 (buy).",
+      "known_for": "Largest US health insurer, plus Optum clinics and pharmacy services.",
+      "outlook": "Revenue -0% year on year; analysts expect earnings to grow about 34% over the next year; 26 analysts rate it buy.",
       "sources": [
         {
           "title": "How Raised Profit Guidance Will Impact UnitedHealth Stock",
@@ -980,6 +1005,8 @@
       ],
       "undervalued": true,
       "thesis": "26% upside to the 16-analyst mean target of S$2.54 (strong buy) and paying a 5.4% trailing yield.",
+      "known_for": "Keppel DC REIT: data centres in Asia-Pacific and Europe.",
+      "outlook": "Revenue +15% year on year; analysts expect earnings to fall about 29% over the next year; 16 analysts rate it strong buy.",
       "sources": [
         {
           "title": "3 Data Center REIT Stocks In Focus After Anthropic’s AI Funding Push",
@@ -1051,6 +1078,8 @@
       ],
       "undervalued": true,
       "thesis": "28% upside to the 7-analyst mean target of S$1.05.",
+      "known_for": "Raffles Medical: Singapore clinics, hospital and insurance, expanding in China.",
+      "outlook": "Revenue -7% year on year; analysts expect earnings to fall about 9% over the next year.",
       "sources": [
         {
           "title": "Raffles Medical Group And 2 Top Penny Stock Picks",
@@ -1122,6 +1151,8 @@
       ],
       "undervalued": true,
       "thesis": "25% upside to the 16-analyst mean target of S$5.15 (strong buy) and paying a 4.7% trailing yield.",
+      "known_for": "Singtel, Singapore telco with stakes in Airtel, Optus and Nxera data centres.",
+      "outlook": "Revenue +6% year on year; analysts expect earnings to fall about 8% over the next year; 16 analysts rate it strong buy.",
       "sources": [
         {
           "title": "Sierra doubles valuation to $30B within six months as demand for AI in CX takes off",
@@ -1193,6 +1224,8 @@
       ],
       "undervalued": true,
       "thesis": "28% upside to the 17-analyst mean target of S$11.50 (buy).",
+      "known_for": "ST Engineering: defence, aerospace MRO and smart-city technology.",
+      "outlook": "Revenue +11% year on year; analysts expect earnings to grow about 117% over the next year; 17 analysts rate it buy.",
       "sources": [
         {
           "title": "Singapore Technologies Engineering (SGX:S63) Stock May Be 34% Undervalued On Cash Flow",
@@ -1231,6 +1264,79 @@
       "new_today": false
     },
     {
+      "ticker": "U",
+      "name": "Unity Software Inc.",
+      "market": "US",
+      "exchange": "NYQ",
+      "currency": "USD",
+      "theme": "VR / AR",
+      "sector": "Technology",
+      "industry": "Software - Application",
+      "type": "equity",
+      "next_earnings": "2027-02-10",
+      "avg_volume": 10992330.0,
+      "price": 50.02,
+      "change_1d_pct": -1.0,
+      "target_mean": 62.54,
+      "target_high": 74.0,
+      "target_low": 49.0,
+      "analyst_count": 26,
+      "recommendation": "strong_buy",
+      "upside_pct": 25.0,
+      "book_value": 7.321,
+      "price_to_book": 6.83,
+      "forward_pe": 19.1,
+      "trailing_pe": null,
+      "dividend_yield_pct": null,
+      "market_cap": 22200311808.0,
+      "from_52w_high_pct": -7.8,
+      "note": "Real-time 3D engine behind many XR titles.",
+      "score": 25.0,
+      "signals": [
+        "Upside to target"
+      ],
+      "undervalued": true,
+      "thesis": "25% upside to the 26-analyst mean target of US$62.54 (strong buy).",
+      "known_for": "Unity game engine used to build mobile, console and VR/AR games.",
+      "outlook": "Revenue +32% year on year; expected to return to profit over the next year; 26 analysts rate it strong buy.",
+      "sources": [
+        {
+          "title": "Unity (U) Stock Sees Modest Fair Value Lift After Strong Q3 And Vector Optimism",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/unity-u-stock-sees-modest-060933220.html",
+          "publisher": "Simply Wall St.",
+          "published": "2026-12-06T06:09:33Z",
+          "kind": "news"
+        },
+        {
+          "title": "AppLovin vs. Snap: Which Stock Is a Better Buy for 2027?",
+          "url": "https://www.fool.com/coverage/better-buy/2026/12/04/applovin-vs-snap-which-stock-is-a-better-buy-for-2027/",
+          "publisher": "Motley Fool",
+          "published": "2026-12-04T16:52:41Z",
+          "kind": "news"
+        },
+        {
+          "title": "Rivian and Ford upgraded, Coca-Cola downgraded: Wall Street's top analyst calls",
+          "url": "https://finance.yahoo.com/news/qualcomm-downgraded-rivian-upgraded-wall-133405953.html",
+          "publisher": "The Fly",
+          "published": "2026-12-04T14:34:44Z",
+          "kind": "news"
+        },
+        {
+          "title": "Analyst targets and estimates",
+          "publisher": "Yahoo Finance",
+          "url": "https://finance.yahoo.com/quote/U/analysis/",
+          "kind": "data"
+        },
+        {
+          "title": "SEC filings (10-K, 10-Q, 8-K)",
+          "publisher": "SEC EDGAR",
+          "kind": "filing",
+          "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=U&type=10-&dateb=&owner=include&count=40"
+        }
+      ],
+      "new_today": false
+    },
+    {
       "ticker": "C38U.SI",
       "name": "CapitaLand Integrated Commercial Trust",
       "market": "SG",
@@ -1260,11 +1366,12 @@
       "note": "CICT: largest SG retail and office REIT.",
       "score": 26.2,
       "signals": [
-        "Upside to target",
         "High yield"
       ],
-      "undervalued": true,
-      "thesis": "18% upside to the 16-analyst mean target of S$2.67 (strong buy) and paying a 5.4% trailing yield.",
+      "undervalued": false,
+      "thesis": "Paying a 5.4% trailing yield.",
+      "known_for": "CICT: Singapore's largest REIT, owning malls and offices like Raffles City.",
+      "outlook": "Revenue +8% year on year; analysts expect earnings to fall about 24% over the next year; 16 analysts rate it strong buy.",
       "sources": [
         {
           "title": "CapitaLand Integrated Commercial Trust (SGX:C38U) Stock Could Be 45% Undervalued On Cash Flow",
@@ -1331,11 +1438,11 @@
       "from_52w_high_pct": -8.6,
       "note": "Parkway Life REIT: defensive healthcare leases.",
       "score": 25.3,
-      "signals": [
-        "Upside to target"
-      ],
-      "undervalued": true,
-      "thesis": "19% upside to the 7-analyst mean target of S$4.69 and paying a 4.1% trailing yield.",
+      "signals": [],
+      "undervalued": false,
+      "thesis": "Paying a 4.1% trailing yield.",
+      "known_for": "Parkway Life REIT: Singapore hospitals and Japanese nursing homes on long leases.",
+      "outlook": "Revenue -1% year on year; analysts expect earnings to fall about 26% over the next year.",
       "sources": [
         {
           "title": "Parkway Life REIT (SGX:C2PU) Stock May Be 21% Undervalued Today",
@@ -1367,72 +1474,74 @@
       "new_today": false
     },
     {
-      "ticker": "U",
-      "name": "Unity Software Inc.",
-      "market": "US",
-      "exchange": "NYQ",
-      "currency": "USD",
-      "theme": "VR / AR",
-      "sector": "Technology",
-      "industry": "Software - Application",
-      "type": "equity",
-      "next_earnings": "2027-02-10",
-      "avg_volume": 10992330.0,
-      "price": 50.02,
-      "change_1d_pct": -1.0,
-      "target_mean": 62.54,
-      "target_high": 74.0,
-      "target_low": 49.0,
-      "analyst_count": 26,
-      "recommendation": "strong_buy",
-      "upside_pct": 25.0,
-      "book_value": 7.321,
-      "price_to_book": 6.83,
-      "forward_pe": 18.9,
-      "trailing_pe": null,
-      "dividend_yield_pct": null,
-      "market_cap": 22200311808.0,
-      "from_52w_high_pct": -7.8,
-      "note": "Real-time 3D engine behind many XR titles.",
-      "score": 25.0,
+      "ticker": "ME8U.SI",
+      "name": "Mapletree Industrial Trust",
+      "market": "SG",
+      "exchange": "SES",
+      "currency": "SGD",
+      "theme": "Value REIT",
+      "sector": "Real Estate",
+      "industry": "REIT - Industrial",
+      "type": "reit",
+      "next_earnings": "2027-01-27",
+      "avg_volume": 8861987.0,
+      "price": 1.64,
+      "change_1d_pct": -1.2,
+      "target_mean": 1.867,
+      "target_high": 2.05,
+      "target_low": 1.55,
+      "analyst_count": 15,
+      "recommendation": "none",
+      "upside_pct": 13.8,
+      "book_value": 1.622,
+      "price_to_book": 1.01,
+      "forward_pe": 13.9,
+      "trailing_pe": 0.3,
+      "dividend_yield_pct": 7.41,
+      "market_cap": 4684983808.0,
+      "from_52w_high_pct": -23.0,
+      "note": "Mapletree Industrial: data centres in NA and Japan.",
+      "score": 24.9,
       "signals": [
-        "Upside to target"
+        "High yield"
       ],
-      "undervalued": true,
-      "thesis": "25% upside to the 26-analyst mean target of US$62.54 (strong buy).",
+      "undervalued": false,
+      "thesis": "Paying a 7.4% trailing yield.",
+      "known_for": "Mapletree Industrial: Singapore industrial space plus data centres in North America and Japan.",
+      "outlook": "Revenue -2% year on year; analysts expect earnings to fall about 98% over the next year.",
       "sources": [
         {
-          "title": "Unity (U) Stock Sees Modest Fair Value Lift After Strong Q3 And Vector Optimism",
-          "url": "https://finance.yahoo.com/markets/stocks/articles/unity-u-stock-sees-modest-060933220.html",
+          "title": "Mapletree Industrial Trust (SGX:ME8U) Stock May Be 16% Undervalued On Cash Flow",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/mapletree-industrial-trust-sgx-me8u-201543611.html",
           "publisher": "Simply Wall St.",
-          "published": "2026-12-06T06:09:33Z",
+          "published": "2026-12-02T20:15:43Z",
           "kind": "news"
         },
         {
-          "title": "AppLovin vs. Snap: Which Stock Is a Better Buy for 2027?",
-          "url": "https://www.fool.com/coverage/better-buy/2026/12/04/applovin-vs-snap-which-stock-is-a-better-buy-for-2027/",
-          "publisher": "Motley Fool",
-          "published": "2026-12-04T16:52:41Z",
+          "title": "Mapletree Industrial Trust (SGX:ME8U) Q2 Results Deepen Distribution Squeeze",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/mapletree-industrial-trust-sgx-me8u-191128124.html",
+          "publisher": "Simply Wall St.",
+          "published": "2026-10-28T19:11:28Z",
           "kind": "news"
         },
         {
-          "title": "Rivian and Ford upgraded, Coca-Cola downgraded: Wall Street's top analyst calls",
-          "url": "https://finance.yahoo.com/news/qualcomm-downgraded-rivian-upgraded-wall-133405953.html",
-          "publisher": "The Fly",
-          "published": "2026-12-04T14:34:44Z",
+          "title": "Mapletree Industrial Trust (SGX:ME8U) Stock May Be 10% Undervalued On Cash Flow",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/mapletree-industrial-trust-sgx-me8u-121407505.html",
+          "publisher": "Simply Wall St.",
+          "published": "2026-10-23T12:14:07Z",
           "kind": "news"
         },
         {
           "title": "Analyst targets and estimates",
           "publisher": "Yahoo Finance",
-          "url": "https://finance.yahoo.com/quote/U/analysis/",
+          "url": "https://finance.yahoo.com/quote/ME8U.SI/analysis/",
           "kind": "data"
         },
         {
-          "title": "SEC filings (10-K, 10-Q, 8-K)",
-          "publisher": "SEC EDGAR",
+          "title": "SGX company announcements",
+          "publisher": "SGX",
           "kind": "filing",
-          "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=U&type=10-&dateb=&owner=include&count=40"
+          "url": "https://www.sgx.com/securities/company-announcements"
         }
       ],
       "new_today": false
@@ -1466,11 +1575,11 @@
       "from_52w_high_pct": -15.6,
       "note": "DBS: capital return and dividend growth.",
       "score": 23.0,
-      "signals": [
-        "Upside to target"
-      ],
-      "undervalued": true,
-      "thesis": "17% upside to the 17-analyst mean target of S$78.09 (buy).",
+      "signals": [],
+      "undervalued": false,
+      "thesis": "Fairly valued on consensus: +17% to the mean target of S$78.09; hold on the watchlist.",
+      "known_for": "DBS, Singapore's largest bank and a regional digital-banking leader.",
+      "outlook": "Revenue -2% year on year; analysts expect earnings to grow about 12% over the next year; 17 analysts rate it buy.",
       "sources": [
         {
           "title": "Banks Put Data Center Clients Under the Microscope on AI Chips",
@@ -1538,11 +1647,12 @@
       "note": "Robotic surgery installed-base growth.",
       "score": 20.7,
       "signals": [
-        "Upside to target",
         "Off 52w high"
       ],
-      "undervalued": true,
-      "thesis": "16% upside to the 31-analyst mean target of US$487.72 (buy) and 30% under its 52-week high.",
+      "undervalued": false,
+      "thesis": "30% under its 52-week high.",
+      "known_for": "da Vinci surgical robots, paid mostly through recurring instruments and service.",
+      "outlook": "Revenue +22% year on year; analysts expect earnings to grow about 54% over the next year; 31 analysts rate it buy.",
       "sources": [
         {
           "title": "The Best 3 Healthcare Stocks to Buy for 2027",
@@ -1581,77 +1691,6 @@
       "new_today": false
     },
     {
-      "ticker": "ME8U.SI",
-      "name": "Mapletree Industrial Trust",
-      "market": "SG",
-      "exchange": "SES",
-      "currency": "SGD",
-      "theme": "Value REIT",
-      "sector": "Real Estate",
-      "industry": "REIT - Industrial",
-      "type": "reit",
-      "next_earnings": "2027-01-27",
-      "avg_volume": 8861987.0,
-      "price": 1.64,
-      "change_1d_pct": -1.2,
-      "target_mean": 1.867,
-      "target_high": 2.05,
-      "target_low": 1.55,
-      "analyst_count": 15,
-      "recommendation": "none",
-      "upside_pct": 13.8,
-      "book_value": 1.622,
-      "price_to_book": 1.01,
-      "forward_pe": 13.9,
-      "trailing_pe": 0.3,
-      "dividend_yield_pct": 7.41,
-      "market_cap": 4684983808.0,
-      "from_52w_high_pct": -23.0,
-      "note": "Mapletree Industrial: data centres in NA and Japan.",
-      "score": 24.9,
-      "signals": [
-        "High yield"
-      ],
-      "undervalued": false,
-      "thesis": "Paying a 7.4% trailing yield.",
-      "sources": [
-        {
-          "title": "Mapletree Industrial Trust (SGX:ME8U) Stock May Be 16% Undervalued On Cash Flow",
-          "url": "https://finance.yahoo.com/markets/stocks/articles/mapletree-industrial-trust-sgx-me8u-201543611.html",
-          "publisher": "Simply Wall St.",
-          "published": "2026-12-02T20:15:43Z",
-          "kind": "news"
-        },
-        {
-          "title": "Mapletree Industrial Trust (SGX:ME8U) Q2 Results Deepen Distribution Squeeze",
-          "url": "https://finance.yahoo.com/markets/stocks/articles/mapletree-industrial-trust-sgx-me8u-191128124.html",
-          "publisher": "Simply Wall St.",
-          "published": "2026-10-28T19:11:28Z",
-          "kind": "news"
-        },
-        {
-          "title": "Mapletree Industrial Trust (SGX:ME8U) Stock May Be 10% Undervalued On Cash Flow",
-          "url": "https://finance.yahoo.com/markets/stocks/articles/mapletree-industrial-trust-sgx-me8u-121407505.html",
-          "publisher": "Simply Wall St.",
-          "published": "2026-10-23T12:14:07Z",
-          "kind": "news"
-        },
-        {
-          "title": "Analyst targets and estimates",
-          "publisher": "Yahoo Finance",
-          "url": "https://finance.yahoo.com/quote/ME8U.SI/analysis/",
-          "kind": "data"
-        },
-        {
-          "title": "SGX company announcements",
-          "publisher": "SGX",
-          "kind": "filing",
-          "url": "https://www.sgx.com/securities/company-announcements"
-        }
-      ],
-      "new_today": false
-    },
-    {
       "ticker": "U11.SI",
       "name": "United Overseas Bank Limited",
       "market": "SG",
@@ -1674,7 +1713,7 @@
       "book_value": 29.986,
       "price_to_book": 1.21,
       "forward_pe": 10.4,
-      "trailing_pe": 6.5,
+      "trailing_pe": 6.4,
       "dividend_yield_pct": 4.38,
       "market_cap": 59744485376.0,
       "from_52w_high_pct": -19.6,
@@ -1683,6 +1722,8 @@
       "signals": [],
       "undervalued": false,
       "thesis": "Paying a 4.4% trailing yield.",
+      "known_for": "UOB, Singapore bank with the biggest ASEAN retail franchise.",
+      "outlook": "Revenue +53% year on year; analysts expect earnings to fall about 38% over the next year; 16 analysts rate it hold.",
       "sources": [
         {
           "title": "Crude Oil Settles Lower on Supply View",
@@ -1743,7 +1784,7 @@
       "book_value": 15.614,
       "price_to_book": 1.85,
       "forward_pe": 9.8,
-      "trailing_pe": 41.8,
+      "trailing_pe": 41.2,
       "dividend_yield_pct": 7.59,
       "market_cap": 164497784832.0,
       "from_52w_high_pct": -8.2,
@@ -1754,6 +1795,8 @@
       ],
       "undervalued": false,
       "thesis": "Paying a 7.6% trailing yield.",
+      "known_for": "Global drugmaker: vaccines, oncology and cardiology medicines.",
+      "outlook": "Revenue -0% year on year; analysts expect a sharp earnings recovery next year; 26 analysts rate it buy.",
       "sources": [
         {
           "title": "Warning for Moderna: Trump’s FDA Launches a Review of mRNA Standards as It Prepares a Melanoma Vaccine Filing",
@@ -1823,6 +1866,8 @@
       "signals": [],
       "undervalued": false,
       "thesis": "Fairly valued on consensus: +11% to the mean target of S$30.16; hold on the watchlist.",
+      "known_for": "OCBC, Singapore bank that also owns Great Eastern insurance.",
+      "outlook": "Revenue +1% year on year; analysts expect earnings to grow about 10% over the next year; 17 analysts rate it buy.",
       "sources": [
         {
           "title": "Musk pledges two SpaceX shares for every US child in $18 billion AI charm offensive",
@@ -1882,7 +1927,7 @@
       "upside_pct": 5.9,
       "book_value": 41.528,
       "price_to_book": 1.45,
-      "forward_pe": 38.8,
+      "forward_pe": 38.0,
       "trailing_pe": 41.3,
       "dividend_yield_pct": 5.44,
       "market_cap": 57459150848.0,
@@ -1894,7 +1939,16 @@
       ],
       "undervalued": false,
       "thesis": "Paying a 5.4% trailing yield.",
+      "known_for": "'The Monthly Dividend Company': net-lease REIT owning 15,000+ retail and industrial properties.",
+      "outlook": "Revenue +10% year on year; analysts expect earnings to grow about 9% over the next year; 21 analysts rate it hold.",
       "sources": [
+        {
+          "title": "Learn Why The Bull Case For Realty Income Stock Could Change Following Europe Joint Venture",
+          "url": "https://finance.yahoo.com/real-estate/articles/learn-why-bull-case-realty-150829826.html",
+          "publisher": "Simply Wall St.",
+          "published": "2026-12-06T15:08:29Z",
+          "kind": "news"
+        },
         {
           "title": "I’m 66 and Want to Put $300,000 Into Realty Income for a Monthly Check. My Wife Says 1 Stock Is Too Risky. Who’s Right?",
           "url": "https://247wallst.com/personal-finance/2026/12/06/im-66-and-want-to-put-300000-into-realty-income-for-a-monthly-check-my-wife-says-1-stock-is-too-risky-whos-right/",
@@ -1907,13 +1961,6 @@
           "url": "https://www.fool.com/investing/2026/12/06/realty-income-s-monthly-dividend-check-this-number-before-trusting-the-yield/",
           "publisher": "Motley Fool",
           "published": "2026-12-06T12:50:02Z",
-          "kind": "news"
-        },
-        {
-          "title": "A $400,000 Portfolio in Albertsons Companies, Realty Income and Hormel Pays $22,276 a Year in Dividends. Here’s What Happens if One Cuts",
-          "url": "https://www.tikr.com/blog/a-400000-portfolio-in-albertsons-companies-realty-income-and-hormel-pays-21737-a-year-in-dividends-heres-what-happens-if-one-cuts?ref=yahoofinancedividend&tlnk=yf-261205-5vxmgvgc",
-          "publisher": "TIKR",
-          "published": "2026-12-05T22:50:26Z",
           "kind": "news"
         },
         {
@@ -1963,6 +2010,8 @@
       "signals": [],
       "undervalued": false,
       "thesis": "Fairly valued on consensus: +1% to the mean target of US$32.12; hold on the watchlist.",
+      "known_for": "AI-driven endpoint and cloud security challenger (Singularity platform).",
+      "outlook": "Revenue +22% year on year; expected to return to profit over the next year; 30 analysts rate it buy.",
       "sources": [
         {
           "title": "Here's Why SentinelOne Stock Surged on Friday",
@@ -2032,6 +2081,8 @@
       "signals": [],
       "undervalued": false,
       "thesis": "Fairly valued on consensus: -6% to the mean target of US$251.27; hold on the watchlist.",
+      "known_for": "Falcon platform: cloud-based endpoint, identity and cloud security.",
+      "outlook": "Revenue +28% year on year; analysts expect a sharp earnings recovery next year; 47 analysts rate it buy.",
       "sources": [
         {
           "title": "Don’t Ignore These 2 Numbers if You Own CrowdStrike Stock",
@@ -2101,6 +2152,8 @@
       "signals": [],
       "undervalued": false,
       "thesis": "Fairly valued on consensus: -11% to the mean target of US$416.48; hold on the watchlist.",
+      "known_for": "Largest pure-play cybersecurity vendor: firewalls, SASE and SOC automation.",
+      "outlook": "Revenue +39% year on year; analysts expect a sharp earnings recovery next year; 52 analysts rate it buy.",
       "sources": [
         {
           "title": "What Could The NSA Quantum Warning Mean For Palo Alto Networks (PANW)?",
@@ -2158,8 +2211,8 @@
       "analyst_count": 39,
       "recommendation": "buy",
       "upside_pct": -13.0,
-      "book_value": 17.125,
-      "price_to_book": 17.34,
+      "book_value": 17.02,
+      "price_to_book": 17.45,
       "forward_pe": 52.2,
       "trailing_pe": null,
       "dividend_yield_pct": null,
@@ -2170,14 +2223,9 @@
       "signals": [],
       "undervalued": false,
       "thesis": "Fairly valued on consensus: -13% to the mean target of US$258.44; hold on the watchlist.",
+      "known_for": "Zero-trust cloud security that replaces VPNs and legacy firewalls.",
+      "outlook": "Revenue +20% year on year; expected to return to profit over the next year; 39 analysts rate it buy.",
       "sources": [
-        {
-          "title": "Palo Alto Jumped 14% as Cybersecurity Stocks Rallied. Fundamentals Don’t Fully Justify the Rally.",
-          "url": "https://www.barchart.com/story/news/9157017/palo-alto-jumped-14-as-cybersecurity-stocks-rallied-fundamentals-dont-fully-justify-the-rally",
-          "publisher": "Barchart",
-          "published": "2026-12-05T17:00:02Z",
-          "kind": "news"
-        },
         {
           "title": "CrowdStrike Is Up 11% in a Month While Palo Alto Is Up 34%: Which Is the Better Buy?",
           "url": "https://www.tikr.com/blog/crowdstrike-is-up-11-in-a-month-while-palo-alto-is-up-34-which-is-the-better-buy?ref=yahoofinance&tlnk=yf-261205-6jwm6r64",
@@ -2190,6 +2238,13 @@
           "url": "https://www.tikr.com/blog/baird-just-downgraded-zscaler-with-a-285-target-and-its-not-about-the-business?ref=yahoofinance&tlnk=yf-261205-96hvfrfg",
           "publisher": "TIKR",
           "published": "2026-12-05T11:59:52Z",
+          "kind": "news"
+        },
+        {
+          "title": "Cybersecurity stocks are cashing in on a Y2K-style scramble to fix Washington's quantum problem: Chart of the Day",
+          "url": "https://finance.yahoo.com/markets/article/cybersecurity-stocks-are-cashing-in-on-a-y2k-style-scramble-to-fix-washingtons-quantum-problem-chart-of-the-day-110000188.html",
+          "publisher": "Yahoo Finance",
+          "published": "2026-12-04T11:00:00Z",
           "kind": "news"
         },
         {
@@ -2239,6 +2294,8 @@
       "signals": [],
       "undervalued": false,
       "thesis": "Fairly valued on consensus: -17% to the mean target of US$148.33; hold on the watchlist.",
+      "known_for": "Firewalls built on its own chips, popular with mid-size firms and telcos.",
+      "outlook": "Revenue +20% year on year; analysts expect earnings to grow about 28% over the next year; 37 analysts rate it hold.",
       "sources": [
         {
           "title": "10 High-Flying Stocks That Can’t Risk an Earnings Miss",
@@ -2315,6 +2372,8 @@
       ],
       "undervalued": true,
       "thesis": "56% upside to the 17-analyst mean target of US$12.72 (buy), priced at 0.54x book, a 46% discount to net asset value, paying a 8.7% trailing yield, and 44% under its 52-week high.",
+      "known_for": "Corteva, Inc.",
+      "outlook": "Revenue -6% year on year; analysts expect earnings to fall about 33% over the next year; 17 analysts rate it buy.",
       "sources": [
         {
           "title": "Corteva (CTVA) Looks Cheap After Its Brazil Setback; But Is the Worst Over?",
@@ -2388,6 +2447,8 @@
       ],
       "undervalued": true,
       "thesis": "39% upside to the 18-analyst mean target of US$8.92 (hold), priced at 0.60x book, a 40% discount to net asset value, and 58% under its 52-week high.",
+      "known_for": "Skydance Corporation operates as a media and entertainment company worldwide.",
+      "outlook": "Revenue +5% year on year; expected to return to profit over the next year; 18 analysts rate it hold.",
       "sources": [
         {
           "title": "Warner Bros. Employees Face Sobering Reality in 2027(edit1)",
@@ -2460,6 +2521,8 @@
       ],
       "undervalued": true,
       "thesis": "64% upside to the 10-analyst mean target of US$21.38 (buy) and 62% under its 52-week high.",
+      "known_for": "Hecla Mining Company, together with its subsidiaries, provides precious and base metals in the United States, Canada, Japan, Korea, China, and internationally.",
+      "outlook": "Revenue +25% year on year; analysts expect earnings to grow about 8% over the next year; 10 analysts rate it buy.",
       "sources": [
         {
           "title": "Too Early To Buy Hecla Mining Stock?",
@@ -2532,6 +2595,8 @@
       ],
       "undervalued": true,
       "thesis": "66% upside to the 6-analyst mean target of US$4.14 (buy) and 45% under its 52-week high.",
+      "known_for": "Banco Bradesco S.A., together with its subsidiaries, provides various banking products and services in Brazil and internationally.",
+      "outlook": "Revenue +12% year on year; analysts expect earnings to grow about 10% over the next year; 6 analysts rate it buy.",
       "sources": [
         {
           "title": "5 High-Yield Dividend Stocks With Big Insider Buys Right Now",
@@ -2604,6 +2669,8 @@
       ],
       "undervalued": true,
       "thesis": "79% upside to the 8-analyst mean target of US$6.16 (hold) and 72% under its 52-week high.",
+      "known_for": "Stellantis N.V.",
+      "outlook": "Revenue +1% year on year; expected to return to profit over the next year; 8 analysts rate it hold.",
       "sources": [
         {
           "title": "Ford, General Motors, Stellantis stocks fall for week ending Dec. 4",
@@ -2676,6 +2743,8 @@
       ],
       "undervalued": true,
       "thesis": "76% upside to the 6-analyst mean target of US$1.81 (hold) and 87% under its 52-week high.",
+      "known_for": "Hertz Global Holdings, Inc.",
+      "outlook": "Revenue +6% year on year; 6 analysts rate it hold.",
       "sources": [
         {
           "title": "Hertz (HTZ) Stock Fair Value Falls After Analysts Turn More Cautious",
@@ -2748,6 +2817,8 @@
       ],
       "undervalued": true,
       "thesis": "60% upside to the 7-analyst mean target of US$2.74 and 50% under its 52-week high.",
+      "known_for": "Pacific Biosciences of California, Inc.",
+      "outlook": "Revenue +6% year on year.",
       "sources": [
         {
           "title": "Why Pacific Biosciences Bears Were Right Before The Drop",
@@ -2821,6 +2892,8 @@
       ],
       "undervalued": true,
       "thesis": "36% upside to the 12-analyst mean target of US$6.56 (buy), priced at 0.64x book, a 36% discount to net asset value, and 37% under its 52-week high.",
+      "known_for": "Transocean Ltd., together with its subsidiaries, provides offshore contract drilling services for oil and gas wells in Switzerland and internationally.",
+      "outlook": "Revenue -9% year on year; analysts expect earnings to fall about 35% over the next year; 12 analysts rate it buy.",
       "sources": [
         {
           "title": "IWM Charges 0.19% for Small Caps. BNY Sells a 600-Stock Small-Cap ETF for 0.04%, and It Holds Under $100 Million",
@@ -2895,6 +2968,8 @@
       ],
       "undervalued": true,
       "thesis": "63% upside to the 5-analyst mean target of US$0.68, priced at 0.53x book, a 47% discount to net asset value, paying a 8.6% trailing yield, and 27% under its 52-week high.",
+      "known_for": "Digital Core REIT, a leading pure-play data centre REIT listed in Singapore and sponsored by Digital Realty, announced today it has reached an agreement to sell interests in three North American...",
+      "outlook": "Revenue +9% year on year; analysts expect earnings to grow about 57% over the next year.",
       "sources": [
         {
           "title": "3 Data Center REIT Stocks In Focus After Anthropic’s AI Funding Push",
@@ -2968,6 +3043,8 @@
       ],
       "undervalued": true,
       "thesis": "63% upside to the 10-analyst mean target of S$11.91, priced at 0.52x book, a 48% discount to net asset value, and 36% under its 52-week high.",
+      "known_for": "UOL Group Limited, together with its subsidiaries, operates as a property and hospitality group in Singapore, Australia, the United Kingdom, Malaysia.",
+      "outlook": "Revenue -7% year on year; analysts expect earnings to fall about 4% over the next year.",
       "sources": [
         {
           "title": "UOL Group (SGX:U14) Stock Looks Fully Priced On Current Cash Flow",
@@ -3041,6 +3118,8 @@
       ],
       "undervalued": true,
       "thesis": "64% upside to the 13-analyst mean target of S$10.35 (buy), priced at 0.60x book, a 40% discount to net asset value, paying a 4.9% trailing yield, and 38% under its 52-week high.",
+      "known_for": "City Developments Limited (CDL) is a leading global real estate company with a network spanning 167 locations across 28 countries and regions.",
+      "outlook": "Revenue +61% year on year; analysts expect earnings to fall about 44% over the next year; 13 analysts rate it buy.",
       "sources": [
         {
           "title": "City Developments Shares Slid Even Though Profit Rose",
@@ -3108,19 +3187,20 @@
       "note": "",
       "score": 78.3,
       "signals": [
-        "Upside to target",
         "Below book",
         "High yield",
         "Off 52w high"
       ],
       "undervalued": true,
-      "thesis": "20% upside to the 11-analyst mean target of S$0.77 (hold), priced at 0.47x book, a 53% discount to net asset value, paying a 7.6% trailing yield, and 27% under its 52-week high.",
+      "thesis": "Priced at 0.47x book, a 53% discount to net asset value, paying a 7.6% trailing yield, and 27% under its 52-week high.",
+      "known_for": "CDL Hospitality Trusts is one of Asia's leading hospitality trusts with assets under management of about S3.5 billion dollars as at 30 September 2026.",
+      "outlook": "Revenue +1% year on year; expected to return to profit over the next year; 11 analysts rate it hold.",
       "sources": [
         {
           "title": "CDL Hospitality Trusts (J85.SI) stock price, news, quote and history",
           "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9zd2NoN1BJcnlvSW5WOVl4enNwM3FQVVU3SFBaVFo0TTEzbFA0LUU2RVpfbG5VWkhkaU14YldNSUpuM01UcWR4Qm5DbjFfWVNzOW83Ug?oc=5",
           "publisher": "Yahoo Finance Singapore",
-          "published": "2026-12-03T21:58:17+00:00",
+          "published": "2026-12-04T13:58:22+00:00",
           "kind": "news"
         },
         {
@@ -3131,10 +3211,10 @@
           "kind": "news"
         },
         {
-          "title": "Kwek Eik Sheng and Vincent Yeo receive entitlements to new CDL Hospitality Trusts units",
-          "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxORXF0dnFrSnBPVlVfV2U5YnFPaUtJbXpibWRfcFRDMXRmVU9Ga2dsQ2o0SWVaT2xyRzJEcmE4WjN5ZHdhazA4dkpTRzd4YWIyRl9WUFdMZEhxMWxlemZ5WHppaWYzMHgyYzZuYzRuNE5wRGI3ZVN6a2s2d3htYjc4cGxkOVEyX2NvTUljbmlscGZvclBuU3FKVF9DdWtfc1Ytak1naDlLQWtWMnVMbkR3bVVIVzd5bUY1bXJBZmtJVUl6RlQxbXBkODdzOA?oc=5",
-          "publisher": "联合早报",
-          "published": "2026-11-24T13:43:08+00:00",
+          "title": "Investors cool to CDLHT’s preferential offering, with a subscription rate of under 70%",
+          "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNcHNOU2pmRm9UUUxQaml3SUxTMmw0cjVPcXpkbWQxSGxoTEQ4SlF5TmxZZ0trblVkekVEOVZxX0V6UThlTXlDbS1kN2c1WlZueTFzXzIzcmdhcTN2d3h1WFdnNFFGMzYxdWNLbUV3amxnOU11SHZvUnRfUktxb2ZQVmM4Z2xsM0NKZG03WEdycVBkajZCX1g2WDh1V0JnRFdSR0hnUl9RckNHV2VORUVpQWdaV1o4WFBpVFRJQXdicUdhbV95SEZPTFFiNWNudVZGZmc?oc=5",
+          "publisher": "The Business Times",
+          "published": "2026-12-04T11:11:00+00:00",
           "kind": "news"
         },
         {
@@ -3188,6 +3268,8 @@
       ],
       "undervalued": true,
       "thesis": "64% upside to the 4-analyst mean target of S$0.54, paying a 10.4% trailing yield, and 70% under its 52-week high.",
+      "known_for": "Aztech Global Ltd., together with its subsidiaries, engages in the research, development, design, engineering, manufacture, and sale of IoT devices, data-communication products, LED lighting, and...",
+      "outlook": "Revenue -40% year on year; analysts expect earnings to grow about 4% over the next year.",
       "sources": [
         {
           "title": "Aztech Global (SGX:8AZ) Stock Confronts Q3 Earnings Dividend Strain",
@@ -3260,6 +3342,8 @@
       ],
       "undervalued": true,
       "thesis": "79% upside to the 8-analyst mean target of S$4.99, paying a 4.9% trailing yield, and 47% under its 52-week high.",
+      "known_for": "First Resources Limited, an investment holding company, engages in the palm oil production activities in Singapore, Indonesia, China, Malaysia, and internationally.",
+      "outlook": "Revenue +44% year on year; earnings expected to be roughly flat next year.",
       "sources": [
         {
           "title": "First Resources (SGX:EB5) Stock Appears Reasonably Priced On Its 155% Five Year Run",
@@ -3327,13 +3411,14 @@
       "note": "",
       "score": 71.5,
       "signals": [
-        "Upside to target",
         "Below book",
         "High yield",
         "Off 52w high"
       ],
       "undervalued": true,
-      "thesis": "19% upside to the 5-analyst mean target of S$0.69, priced at 0.56x book, a 44% discount to net asset value, paying a 8.1% trailing yield, and 28% under its 52-week high.",
+      "thesis": "Priced at 0.56x book, a 44% discount to net asset value, paying a 8.1% trailing yield, and 28% under its 52-week high.",
+      "known_for": "CapitaLand China Trust (CLCT) is Singapore's largest China-focused real estate investment trust (REIT).",
+      "outlook": "Revenue -4% year on year; expected to return to profit over the next year.",
       "sources": [
         {
           "title": "Undervalued Small Caps In Global With Insider Action For June 2026",
@@ -3408,6 +3493,8 @@
       ],
       "undervalued": true,
       "thesis": "52% upside to the 15-analyst mean target of S$3.37 (strong buy), priced at 0.88x book, a 12% discount to net asset value, paying a 5.3% trailing yield, and 30% under its 52-week high.",
+      "known_for": "CapitaLand Investment Limited (CLI) is a leading global real asset manager with a strong presence in Asia.",
+      "outlook": "Revenue -2% year on year; analysts expect earnings to grow about 222% over the next year; 15 analysts rate it strong buy.",
       "sources": [
         {
           "title": "CapitaLand Investment (SGX:9CI) Stock Looks Priced At A Premium After 16% Fall",
