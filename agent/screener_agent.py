@@ -24,6 +24,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import re
 import sys
 import time
 import urllib.parse
@@ -188,7 +189,9 @@ def known_for(entry, info):
     text = (info.get("longBusinessSummary") or "").strip()
     if not text:
         return ""
-    first = text.split(". ")[0].rstrip(".") + "."
+    text = re.sub(r",? together with its subsidiaries,?", "", text)
+    # split at the first full stop that isn't part of "Inc.", "Ltd.", "S.A." and similar
+    first = re.split(r"(?<!\bInc)(?<!\bLtd)(?<!\bCo)(?<!\bCorp)(?<!\bS\.A)(?<!\bN\.V)(?<!\bBhd)\.\s", text)[0].rstrip(".") + "."
     return first if len(first) <= 200 else first[:197].rsplit(" ", 1)[0] + "..."
 
 
@@ -201,10 +204,12 @@ def build_outlook(s, info):
     elif eg is not None:
         parts.append(f"earnings {eg * 100:+.0f}% year on year")
     t, f = s["trailing_pe"], s["forward_pe"]
-    if t and f and t > 0 and f > 0:
+    if s["type"] == "reit":
+        pass  # REIT P/E swings with property revaluations, so it says little about the outlook
+    elif t and f and t > 0 and f > 0:
         g = (t / f - 1) * 100
-        if g > 300:
-            parts.append("analysts expect a sharp earnings recovery next year")
+        if g > 100:
+            parts.append("analysts expect earnings to more than double next year")
         elif g >= 3:
             parts.append(f"analysts expect earnings to grow about {g:.0f}% over the next year")
         elif g <= -3:
