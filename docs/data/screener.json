@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T23:54:26+08:00",
+  "generated_at": "2026-12-07T09:00:03+08:00",
   "is_sample": false,
   "source": "Yahoo Finance via yfinance; news from Yahoo Finance and Google News",
   "criteria": {
@@ -9,7 +9,7 @@
     "discover_max_price_sg": 10.0
   },
   "fx": {
-    "USDSGD": 1.2951
+    "USDSGD": 1.2955
   },
   "summary": {
     "count": 32,
@@ -222,10 +222,10 @@
           "kind": "news"
         },
         {
-          "title": "Goldman Sachs sends a strong signal to Nvidia stock investors",
-          "url": "https://www.thestreet.com/investing/stocks/goldman-sachs-sends-a-strong-signal-to-nvidia-stock-investors",
-          "publisher": "TheStreet",
-          "published": "2026-12-06T15:37:00Z",
+          "title": "Dow Jones Futures Fall With Nvidia In Focus. 23-Hour Trading Begins Tonight.",
+          "url": "https://www.investors.com/market-trend/stock-market-today/dow-jones-futures-sp-500-breaks-openai-nvidia-fed-rate-hike-23-hour-trading/?src=A00220&yptr=yahoo",
+          "publisher": "Investor's Business Daily",
+          "published": "2026-12-07T00:54:09Z",
           "kind": "news"
         },
         {
@@ -427,24 +427,24 @@
       "outlook": "Revenue +45% year on year; analysts expect earnings to more than double next year; 49 analysts rate it strong buy.",
       "sources": [
         {
-          "title": "AMD and Nvidia Are 2 of the Leading AI Chip Companies. Here’s the One I’d Invest in Today",
-          "url": "https://www.fool.com/investing/2026/12/05/amd-and-nvidia-are-2-of-the-leading-ai-chip-companies-here-s-the-one-i-d-invest-in-today/",
-          "publisher": "Motley Fool",
-          "published": "2026-12-05T23:15:02Z",
+          "title": "Musk Says Anthropic’s Founders Left OpenAI Because They “Didn’t Trust Sam Altman for Good Reason.” Microsoft Backs OpenAI",
+          "url": "https://www.tikr.com/blog/musk-says-anthropics-founders-left-openai-because-they-didnt-trust-sam-altman-for-good-reason-microsoft-backs-openai?ref=yahoofinance&tlnk=yf-261206-7vgq9qm8",
+          "publisher": "TIKR",
+          "published": "2026-12-06T21:05:18Z",
           "kind": "news"
         },
         {
-          "title": "Intel Is Up 45% in a Year. Doubling Its Server Chip Capacity Is “Still Not Enough.” Time to Buy?",
-          "url": "https://www.tikr.com/blog/intel-is-up-45-in-a-year-doubling-its-server-chip-capacity-is-still-not-enough-time-to-buy?ref=yahoofinance&tlnk=yf-261205-m9fv249f",
+          "title": "Gavin Baker Warns Huawei “May Catch Nvidia” in AI Hardware. That’s a Bigger Threat Than Lost China Sales",
+          "url": "https://www.tikr.com/blog/gavin-baker-warns-huawei-may-catch-nvidia-in-ai-hardware-thats-a-bigger-threat-than-lost-china-sales?ref=yahoofinance&tlnk=yf-261206-mm9rrw56",
           "publisher": "TIKR",
-          "published": "2026-12-05T20:22:04Z",
+          "published": "2026-12-06T16:52:02Z",
           "kind": "news"
         },
         {
-          "title": "Intel Lost 39% in Three Months. Its Data Center Sales Just Grew 78%",
-          "url": "https://www.tikr.com/blog/intel-lost-39-in-three-months-its-data-center-sales-just-grew-78?ref=yahoofinance&tlnk=yf-261205-p538jj4h",
+          "title": "Not Good: TSMC’s C.C. Wei Told Broadcom’s Hock Tan He Has “Other Good Friends.” Broadcom Needs More Wafers",
+          "url": "https://www.tikr.com/blog/not-good-tsmcs-c-c-wei-told-broadcoms-hock-tan-he-has-other-good-friends-broadcom-needs-more-wafers?ref=yahoofinance&tlnk=yf-261206-cjv5vcxp",
           "publisher": "TIKR",
-          "published": "2026-12-05T20:21:35Z",
+          "published": "2026-12-06T14:17:09Z",
           "kind": "news"
         },
         {
@@ -484,8 +484,8 @@
       "upside_pct": 38.2,
       "book_value": 53.646,
       "price_to_book": 5.32,
-      "forward_pe": 18.5,
-      "trailing_pe": 14.8,
+      "forward_pe": 18.7,
+      "trailing_pe": 14.9,
       "dividend_yield_pct": 0.29,
       "market_cap": 3508584841216.0,
       "from_52w_high_pct": -30.2,
@@ -501,24 +501,24 @@
       "outlook": "Revenue +25% year on year; analysts expect earnings to fall about 20% over the next year; 54 analysts rate it strong buy.",
       "sources": [
         {
-          "title": "AWS CEO Sees “50 to 90%” of Workloads on Open-Weights Models. That’s Good News for Amazon and Alphabet",
-          "url": "https://www.tikr.com/blog/aws-ceo-sees-50-to-90-of-workloads-on-open-weights-models-thats-good-news-for-amazon-and-alphabet?ref=yahoofinance&tlnk=yf-261206-rhcxw6h5",
-          "publisher": "TIKR",
-          "published": "2026-12-06T15:21:21Z",
+          "title": "1 Reason Alphabet Could Be the Best Quantum Computing Stock to Buy Before 2027",
+          "url": "https://www.fool.com/investing/2026/12/06/1-reason-alphabet-could-be-the-best-quantum-computing-stock-to-buy-before-2027/",
+          "publisher": "Motley Fool",
+          "published": "2026-12-06T21:50:02Z",
           "kind": "news"
         },
         {
-          "title": "Jim Cramer singles out one stock from Buffett's investing empire",
-          "url": "https://www.thestreet.com/investing/jim-cramer-berkshire-hathaway-stock",
+          "title": "Broadcom's $115B AI promise faces its biggest test yet",
+          "url": "https://www.thestreet.com/investing/stocks/broadcom-115b-ai-promise-faces-biggest-test-yet",
           "publisher": "TheStreet",
-          "published": "2026-12-06T14:03:00Z",
+          "published": "2026-12-06T21:33:00Z",
           "kind": "news"
         },
         {
-          "title": "Jim Chanos Says Uber “Trades at Only 2x Revenues,” About What Waymo Is Worth. That’s a Warning for Tesla",
-          "url": "https://www.tikr.com/blog/jim-chanos-says-uber-trades-at-only-2x-revenues-about-what-waymo-is-worth-thats-a-warning-for-tesla?ref=yahoofinance&tlnk=yf-261206-hc4hc6hv",
-          "publisher": "TIKR",
-          "published": "2026-12-06T13:51:06Z",
+          "title": "What Is Alphabet (GOOGL) Turning Google Search Into By 2027?",
+          "url": "https://finance.yahoo.com/technology/ai/articles/alphabet-googl-turning-google-search-211028314.html",
+          "publisher": "Simply Wall St.",
+          "published": "2026-12-06T21:10:28Z",
           "kind": "news"
         },
         {
@@ -574,24 +574,24 @@
       "outlook": "Revenue +19% year on year; analysts expect earnings to grow about 26% over the next year; 54 analysts rate it strong buy.",
       "sources": [
         {
-          "title": "OpenAI’s CFO Annualized Its Ad Revenue Off “One Day.” That’s a Problem for Microsoft’s Biggest AI Stake",
-          "url": "https://www.tikr.com/blog/openais-cfo-annualized-its-ad-revenue-off-one-day-thats-a-problem-for-microsofts-biggest-ai-stake?ref=yahoofinance&tlnk=yf-261206-h54f5vcx",
+          "title": "Microsoft And 2 Top Undervalued Stocks To Watch",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/microsoft-2-top-undervalued-stocks-231517141.html",
+          "publisher": "Simply Wall St.",
+          "published": "2026-12-06T23:15:17Z",
+          "kind": "news"
+        },
+        {
+          "title": "With Warren Buffett Gone, Berkshire Braces for Activists Who Could Target Its $357 Billion Cash Pile",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/warren-buffett-gone-berkshire-braces-223005154.html",
+          "publisher": "Benzinga",
+          "published": "2026-12-06T22:30:05Z",
+          "kind": "news"
+        },
+        {
+          "title": "Musk Says Anthropic’s Founders Left OpenAI Because They “Didn’t Trust Sam Altman for Good Reason.” Microsoft Backs OpenAI",
+          "url": "https://www.tikr.com/blog/musk-says-anthropics-founders-left-openai-because-they-didnt-trust-sam-altman-for-good-reason-microsoft-backs-openai?ref=yahoofinance&tlnk=yf-261206-7vgq9qm8",
           "publisher": "TIKR",
-          "published": "2026-12-06T08:54:50Z",
-          "kind": "news"
-        },
-        {
-          "title": "Kevin O’Leary Says He ‘Got Slaughtered’ Before He Capped Every Stock at 5%. A 66-Year-Old With $1 Million in an S&P 500 Index Fund Is Over That Line 3 Times",
-          "url": "https://247wallst.com/investing/2026/12/05/kevin-oleary-says-he-got-slaughtered-before-he-capped-every-stock-at-5-a-66-year-old-with-1-million-in-an-sp-500-index-fund-is-over-that-line-3-times/",
-          "publisher": "24/7 Wall St.",
-          "published": "2026-12-06T04:23:00Z",
-          "kind": "news"
-        },
-        {
-          "title": "I Wouldn't Sell Vanguard's Tech ETF Now. Here's What Would Change My Mind.",
-          "url": "https://www.fool.com/investing/2026/12/05/i-wouldn-t-sell-vanguard-s-tech-etf-now-here-s-what-would-change-my-mind/",
-          "publisher": "Motley Fool",
-          "published": "2026-12-06T03:27:02Z",
+          "published": "2026-12-06T21:05:18Z",
           "kind": "news"
         },
         {
@@ -623,9 +623,9 @@
       "avg_volume": 8146.0,
       "price": 2.33,
       "change_1d_pct": -2.1,
-      "target_mean": 3.122,
-      "target_high": 3.345387,
-      "target_low": 2.8418798,
+      "target_mean": 3.123,
+      "target_high": 3.3464699,
+      "target_low": 2.8428,
       "analyst_count": 3,
       "recommendation": "strong_buy",
       "upside_pct": 34.0,
@@ -771,8 +771,8 @@
       "upside_pct": 34.9,
       "book_value": 106.567,
       "price_to_book": 5.87,
-      "forward_pe": 17.5,
-      "trailing_pe": 21.3,
+      "forward_pe": 17.6,
+      "trailing_pe": 20.6,
       "dividend_yield_pct": 0.33,
       "market_cap": 1599440158720.0,
       "from_52w_high_pct": -19.8,
@@ -784,27 +784,27 @@
       "undervalued": true,
       "thesis": "35% upside to the 58-analyst mean target of US$844.26 (strong buy).",
       "known_for": "Facebook, Instagram and WhatsApp; Quest VR headsets and Ray-Ban smart glasses.",
-      "outlook": "Revenue +26% year on year; analysts expect earnings to grow about 22% over the next year; 58 analysts rate it strong buy.",
+      "outlook": "Revenue +26% year on year; analysts expect earnings to grow about 17% over the next year; 58 analysts rate it strong buy.",
       "sources": [
         {
-          "title": "AWS CEO Sees “50 to 90%” of Workloads on Open-Weights Models. That’s Good News for Amazon and Alphabet",
-          "url": "https://www.tikr.com/blog/aws-ceo-sees-50-to-90-of-workloads-on-open-weights-models-thats-good-news-for-amazon-and-alphabet?ref=yahoofinance&tlnk=yf-261206-rhcxw6h5",
+          "title": "Meta (META) Charged By EU Over Digital Services Act Scam Ads",
+          "url": "https://finance.yahoo.com/technology/ai/articles/meta-meta-charged-eu-over-200604787.html",
+          "publisher": "Simply Wall St.",
+          "published": "2026-12-06T20:06:04Z",
+          "kind": "news"
+        },
+        {
+          "title": "Billionaire Louis Bacon’s Moore Capital Opened a $206 Million Meta Stake and Raised Its Microsoft Shares 710.9%",
+          "url": "https://247wallst.com/investing/2026/12/06/billionaire-louis-bacons-moore-capital-opened-a-206-million-meta-stake-and-raised-its-microsoft-shares-710-9/",
+          "publisher": "24/7 Wall St.",
+          "published": "2026-12-06T17:33:59Z",
+          "kind": "news"
+        },
+        {
+          "title": "Applied Digital Is “Existentially Tied” to CoreWeave, Warns Ed Zitron. It Needs $10 Billion for the Meta Build",
+          "url": "https://www.tikr.com/blog/applied-digital-is-existentially-tied-to-coreweave-warns-ed-zitron-it-needs-10-billion-for-the-meta-build?ref=yahoofinance&tlnk=yf-261206-3c9ghxqq",
           "publisher": "TIKR",
-          "published": "2026-12-06T15:21:21Z",
-          "kind": "news"
-        },
-        {
-          "title": "Follow the Smart Money: Billionaire Investor George Soros Was Recently Buying These 4 AI Stocks",
-          "url": "https://www.fool.com/investing/2026/12/06/follow-the-smart-money-billionaire-investor-george-soros-was-recently-buying-these-4-ai-stocks/",
-          "publisher": "Motley Fool",
-          "published": "2026-12-06T12:40:02Z",
-          "kind": "news"
-        },
-        {
-          "title": "Anthropic Is Now Worth More Than Meta Platforms. Here's the Better Buy for 2027.",
-          "url": "https://www.fool.com/investing/2026/12/06/anthropic-is-now-worth-more-than-meta-platforms-here-s-the-better-buy-for-2027/",
-          "publisher": "Motley Fool",
-          "published": "2026-12-06T11:50:02Z",
+          "published": "2026-12-06T17:20:46Z",
           "kind": "news"
         },
         {
@@ -935,6 +935,13 @@
       "outlook": "Revenue -0% year on year; analysts expect earnings to grow about 34% over the next year; 26 analysts rate it buy.",
       "sources": [
         {
+          "title": "4 Healthcare Dividend Stocks for the Week Ahead",
+          "url": "https://247wallst.com/investing/2026/12/06/4-healthcare-dividend-stocks-for-the-week-ahead/",
+          "publisher": "24/7 Wall St.",
+          "published": "2026-12-06T17:00:50Z",
+          "kind": "news"
+        },
+        {
           "title": "How Raised Profit Guidance Will Impact UnitedHealth Stock",
           "url": "https://finance.yahoo.com/healthcare/articles/raised-profit-guidance-impact-unitedhealth-231208287.html",
           "publisher": "Simply Wall St.",
@@ -946,13 +953,6 @@
           "url": "https://www.tikr.com/blog/how-many-shares-of-unitedhealth-or-cigna-pay-1000-a-month-in-dividends?ref=yahoofinancedividend&tlnk=yf-261205-hjm8m8h6",
           "publisher": "TIKR",
           "published": "2026-12-05T21:35:30Z",
-          "kind": "news"
-        },
-        {
-          "title": "Abbott Laboratories vs. UnitedHealth: Which Healthcare Stock Is a Better Buy for 2027?",
-          "url": "https://www.fool.com/coverage/better-buy/2026/12/04/abbott-laboratories-vs-unitedhealth-which-healthcare-stock-is-a-better-buy-for-2027/",
-          "publisher": "Motley Fool",
-          "published": "2026-12-04T21:10:02Z",
           "kind": "news"
         },
         {
@@ -1285,7 +1285,7 @@
       "upside_pct": 25.0,
       "book_value": 7.321,
       "price_to_book": 6.83,
-      "forward_pe": 19.1,
+      "forward_pe": 18.9,
       "trailing_pe": null,
       "dividend_yield_pct": null,
       "market_cap": 22200311808.0,
@@ -1713,7 +1713,7 @@
       "book_value": 29.986,
       "price_to_book": 1.21,
       "forward_pe": 10.4,
-      "trailing_pe": 6.4,
+      "trailing_pe": 6.5,
       "dividend_yield_pct": 4.38,
       "market_cap": 59744485376.0,
       "from_52w_high_pct": -19.6,
@@ -1784,7 +1784,7 @@
       "book_value": 15.614,
       "price_to_book": 1.85,
       "forward_pe": 9.8,
-      "trailing_pe": 41.2,
+      "trailing_pe": 41.8,
       "dividend_yield_pct": 7.59,
       "market_cap": 164497784832.0,
       "from_52w_high_pct": -8.2,
@@ -1799,6 +1799,13 @@
       "outlook": "Revenue -0% year on year; analysts expect earnings to more than double next year; 26 analysts rate it buy.",
       "sources": [
         {
+          "title": "2 Healthcare Stocks That Keep Raising Guidance — and Why Many Investors Keep Ignoring Them",
+          "url": "https://www.fool.com/investing/2026/12/06/2-healthcare-stocks-that-keep-raising-guidance-and-why-many-investors-keep-ignoring-them/",
+          "publisher": "Motley Fool",
+          "published": "2026-12-06T19:35:02Z",
+          "kind": "news"
+        },
+        {
           "title": "Warning for Moderna: Trump’s FDA Launches a Review of mRNA Standards as It Prepares a Melanoma Vaccine Filing",
           "url": "https://www.tikr.com/blog/warning-for-moderna-trumps-fda-launches-a-review-of-mrna-standards-as-it-prepares-a-melanoma-vaccine-filing?ref=yahoofinance&tlnk=yf-261206-qwfcxx7p",
           "publisher": "TIKR",
@@ -1810,13 +1817,6 @@
           "url": "https://www.tikr.com/blog/a-600000-portfolio-in-pfizer-enterprise-products-and-verizon-pays-36283-a-year-in-dividends-heres-what-happens-if-one-cuts?ref=yahoofinancedividend&tlnk=yf-261205-w7hv8rp9",
           "publisher": "TIKR",
           "published": "2026-12-05T22:05:31Z",
-          "kind": "news"
-        },
-        {
-          "title": "Everyone Is Watching Eli Lilly’s Weight-Loss Drugs. Few Are Watching Its Dividend",
-          "url": "https://247wallst.com/investing/2026/12/05/everyone-is-watching-eli-lillys-weight-loss-drugs-few-are-watching-its-dividend/",
-          "publisher": "24/7 Wall St.",
-          "published": "2026-12-05T15:17:50Z",
           "kind": "news"
         },
         {
@@ -1927,7 +1927,7 @@
       "upside_pct": 5.9,
       "book_value": 41.528,
       "price_to_book": 1.45,
-      "forward_pe": 38.0,
+      "forward_pe": 38.8,
       "trailing_pe": 41.3,
       "dividend_yield_pct": 5.44,
       "market_cap": 57459150848.0,
@@ -1943,6 +1943,13 @@
       "outlook": "Revenue +10% year on year; 21 analysts rate it hold.",
       "sources": [
         {
+          "title": "How Retirees Can Turn $250,000 Into Passive Income With These 4 Dividend Stocks",
+          "url": "https://247wallst.com/investing/2026/12/06/how-retirees-can-turn-250000-into-passive-income-with-these-4-dividend-stocks/",
+          "publisher": "24/7 Wall St.",
+          "published": "2026-12-06T17:00:52Z",
+          "kind": "news"
+        },
+        {
           "title": "$5,000 a Month in Dividends: What It Takes if You Start at 40, at 50, or at 60",
           "url": "https://247wallst.com/personal-finance/2026/12/06/5000-a-month-in-dividends-what-it-takes-if-you-start-at-40-at-50-or-at-60/",
           "publisher": "24/7 Wall St.",
@@ -1954,13 +1961,6 @@
           "url": "https://finance.yahoo.com/real-estate/articles/learn-why-bull-case-realty-150829826.html",
           "publisher": "Simply Wall St.",
           "published": "2026-12-06T15:08:29Z",
-          "kind": "news"
-        },
-        {
-          "title": "I’m 66 and Want to Put $300,000 Into Realty Income for a Monthly Check. My Wife Says 1 Stock Is Too Risky. Who’s Right?",
-          "url": "https://247wallst.com/personal-finance/2026/12/06/im-66-and-want-to-put-300000-into-realty-income-for-a-monthly-check-my-wife-says-1-stock-is-too-risky-whos-right/",
-          "publisher": "24/7 Wall St.",
-          "published": "2026-12-06T14:03:31Z",
           "kind": "news"
         },
         {
@@ -2085,24 +2085,24 @@
       "outlook": "Revenue +28% year on year; analysts expect earnings to more than double next year; 47 analysts rate it buy.",
       "sources": [
         {
+          "title": "CRWD Stock Alert: The Cybersecurity Rally Isn’t Over. It’s Just Getting Started.",
+          "url": "https://www.barchart.com/story/news/9162352/crwd-stock-alert-the-cybersecurity-rally-isnt-over-its-just-getting-started",
+          "publisher": "Barchart",
+          "published": "2026-12-06T18:30:03Z",
+          "kind": "news"
+        },
+        {
+          "title": "Wedbush Just Added CrowdStrike to Its Best Ideas List. What This Means for CRWD Stock.",
+          "url": "https://www.barchart.com/story/news/9162233/wedbush-just-added-crowdstrike-to-its-best-ideas-list-what-this-means-for-crwd-stock",
+          "publisher": "Barchart",
+          "published": "2026-12-06T17:55:19Z",
+          "kind": "news"
+        },
+        {
           "title": "This Cybersecurity Stock Just Topped Wall Street's Expectations, and It's Still Much Cheaper Than CrowdStrike and Palo Alto Networks",
           "url": "https://www.fool.com/investing/2026/12/06/this-cybersecurity-stock-topped-wall-street-s-expectations-cheaper-crowdstrike-palo-alto-networks/",
           "publisher": "Motley Fool",
           "published": "2026-12-06T15:40:02Z",
-          "kind": "news"
-        },
-        {
-          "title": "Don’t Ignore These 2 Numbers if You Own CrowdStrike Stock",
-          "url": "https://www.fool.com/investing/2026/12/06/don-t-ignore-these-2-numbers-if-you-own-crowdstrike-stock/",
-          "publisher": "Motley Fool",
-          "published": "2026-12-06T12:19:02Z",
-          "kind": "news"
-        },
-        {
-          "title": "CrowdStrike (CRWD) Lands Federal AI Security Role After Endpoint Leader Recognition",
-          "url": "https://finance.yahoo.com/technology/ai/articles/crowdstrike-crwd-lands-federal-ai-190849835.html",
-          "publisher": "Simply Wall St.",
-          "published": "2026-12-05T19:08:49Z",
           "kind": "news"
         },
         {
@@ -2211,8 +2211,8 @@
       "analyst_count": 39,
       "recommendation": "buy",
       "upside_pct": -13.0,
-      "book_value": 17.02,
-      "price_to_book": 17.45,
+      "book_value": 17.125,
+      "price_to_book": 17.34,
       "forward_pe": 52.2,
       "trailing_pe": null,
       "dividend_yield_pct": null,
@@ -2227,24 +2227,24 @@
       "outlook": "Revenue +20% year on year; expected to return to profit over the next year; 39 analysts rate it buy.",
       "sources": [
         {
+          "title": "Zscaler (ZS) Unveils AI Guard To Inspect Live Audio Threats In Enterprise AI",
+          "url": "https://finance.yahoo.com/technology/ai/articles/zscaler-zs-unveils-ai-guard-001138553.html",
+          "publisher": "Simply Wall St.",
+          "published": "2026-12-07T00:11:38Z",
+          "kind": "news"
+        },
+        {
+          "title": "Wedbush Just Added CrowdStrike to Its Best Ideas List. What This Means for CRWD Stock.",
+          "url": "https://www.barchart.com/story/news/9162233/wedbush-just-added-crowdstrike-to-its-best-ideas-list-what-this-means-for-crwd-stock",
+          "publisher": "Barchart",
+          "published": "2026-12-06T17:55:19Z",
+          "kind": "news"
+        },
+        {
           "title": "Palo Alto Jumped 14% as Cybersecurity Stocks Rallied. Fundamentals Don’t Fully Justify the Rally.",
           "url": "https://www.barchart.com/story/news/9157017/palo-alto-jumped-14-as-cybersecurity-stocks-rallied-fundamentals-dont-fully-justify-the-rally",
           "publisher": "Barchart",
           "published": "2026-12-05T17:00:02Z",
-          "kind": "news"
-        },
-        {
-          "title": "CrowdStrike Is Up 11% in a Month While Palo Alto Is Up 34%: Which Is the Better Buy?",
-          "url": "https://www.tikr.com/blog/crowdstrike-is-up-11-in-a-month-while-palo-alto-is-up-34-which-is-the-better-buy?ref=yahoofinance&tlnk=yf-261205-6jwm6r64",
-          "publisher": "TIKR",
-          "published": "2026-12-05T16:20:38Z",
-          "kind": "news"
-        },
-        {
-          "title": "Baird Just Downgraded Zscaler With a $285 Target, and It’s Not About the Business",
-          "url": "https://www.tikr.com/blog/baird-just-downgraded-zscaler-with-a-285-target-and-its-not-about-the-business?ref=yahoofinance&tlnk=yf-261205-96hvfrfg",
-          "publisher": "TIKR",
-          "published": "2026-12-05T11:59:52Z",
           "kind": "news"
         },
         {
@@ -3211,10 +3211,10 @@
           "kind": "news"
         },
         {
-          "title": "Investors cool to CDLHT’s preferential offering, with a subscription rate of under 70%",
-          "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNcHNOU2pmRm9UUUxQaml3SUxTMmw0cjVPcXpkbWQxSGxoTEQ4SlF5TmxZZ0trblVkekVEOVZxX0V6UThlTXlDbS1kN2c1WlZueTFzXzIzcmdhcTN2d3h1WFdnNFFGMzYxdWNLbUV3amxnOU11SHZvUnRfUktxb2ZQVmM4Z2xsM0NKZG03WEdycVBkajZCX1g2WDh1V0JnRFdSR0hnUl9RckNHV2VORUVpQWdaV1o4WFBpVFRJQXdicUdhbV95SEZPTFFiNWNudVZGZmc?oc=5",
-          "publisher": "The Business Times",
-          "published": "2026-12-04T11:11:00+00:00",
+          "title": "Kwek Eik Sheng and Vincent Yeo receive entitlements to new CDL Hospitality Trusts units",
+          "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxORXF0dnFrSnBPVlVfV2U5YnFPaUtJbXpibWRfcFRDMXRmVU9Ga2dsQ2o0SWVaT2xyRzJEcmE4WjN5ZHdhazA4dkpTRzd4YWIyRl9WUFdMZEhxMWxlemZ5WHppaWYzMHgyYzZuYzRuNE5wRGI3ZVN6a2s2d3htYjc4cGxkOVEyX2NvTUljbmlscGZvclBuU3FKVF9DdWtfc1Ytak1naDlLQWtWMnVMbkR3bVVIVzd5bUY1bXJBZmtJVUl6RlQxbXBkODdzOA?oc=5",
+          "publisher": "联合早报",
+          "published": "2026-11-24T13:43:08+00:00",
           "kind": "news"
         },
         {
@@ -3321,9 +3321,9 @@
       "avg_volume": 2907399.0,
       "price": 2.79,
       "change_1d_pct": -3.5,
-      "target_mean": 4.991,
-      "target_high": 6.334334,
-      "target_low": 3.6172142,
+      "target_mean": 4.992,
+      "target_high": 6.3362412,
+      "target_low": 3.6183035,
       "analyst_count": 8,
       "recommendation": "none",
       "upside_pct": 78.9,
