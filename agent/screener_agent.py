@@ -24,6 +24,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import os
 import re
 import sys
 import time
@@ -405,6 +406,22 @@ def discover(market, max_price, min_mcap, min_vol, exclude, limit=40):
     return out
 
 
+def holding_tickers():
+    """Tickers from the private HOLDINGS_JSON secret, so everything you own is screened daily.
+
+    Only the ticker symbols are used here. Quantities and costs never go into the public output
+    or the logs; the Telegram step and your own browser use them privately.
+    """
+    raw = os.environ.get("HOLDINGS_JSON", "").strip()
+    if not raw:
+        return []
+    try:
+        return [h["ticker"].strip().upper() for h in json.loads(raw).get("stocks", []) if h.get("ticker")]
+    except Exception:  # noqa: BLE001
+        print("HOLDINGS_JSON is not valid JSON; ignoring it.", file=sys.stderr)
+        return []
+
+
 def previous(path):
     try:
         return json.loads(path.read_text())
@@ -434,13 +451,24 @@ def main():
         wanted = {t.upper() for t in a.tickers}
         watch = [w for w in watch if w["ticker"].upper() in wanted]
 
+    if not a.tickers:
+        have = {w["ticker"].upper() for w in watch}
+        extra = [t for t in holding_tickers() if t not in have]
+        watch += [{"ticker": t, "market": "SG" if t.endswith(".SI") else "US", "theme": "", "type": "equity", "note": ""}
+                  for t in extra]
+        if extra:
+            print(f"Also screening {len(extra)} extra tracked tickers")
+
     started = datetime.now(SGT)
     print(f"Screener run {started:%Y-%m-%d %H:%M} SGT, {len(watch)} tickers")
     rows, errors = [], []
     for i, w in enumerate(watch, 1):
         print(f"  [{i}/{len(watch)}] {w['ticker']}")
         try:
-            rows.append(analyse(w, a.min_upside, a.max_pb))
+            r = analyse(w, a.min_upside, a.max_pb)
+            if not r["theme"]:
+                r["theme"] = r["sector"] or ("ETF" if "ETF" in r["name"].upper() or r["exchange"] == "PCX" else "Other")
+            rows.append(r)
         except Exception as e:  # noqa: BLE001  keep going; one bad ticker shouldn't kill the run
             errors.append({"ticker": w["ticker"], "error": str(e)[:200]})
             print(f"    FAILED: {e}", file=sys.stderr)

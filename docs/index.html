@@ -50,6 +50,9 @@ th.num,.num .muted{font-family:"Red Hat Text",system-ui,sans-serif}
 .sw{display:inline-block;width:22px;height:10px;border-radius:2px}
 .sig{display:inline-block;font-size:12.5px;padding:2px 7px;border-radius:999px;border:1px solid var(--rule);color:var(--mute);margin:2px 4px 0 0;white-space:nowrap}
 .sig.warn{border-color:var(--gold,#a16207);color:light-dark(#8a5a00,#facc15)}
+.own{font:700 11px/1 "Red Hat Text",sans-serif;background:#f5c542;color:#1a1400;border-radius:999px;padding:4px 7px;white-space:nowrap}
+.mine{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:14px 16px;margin-top:12px;display:flex;flex-wrap:wrap;gap:8px 28px}
+.mine b{display:block;font:700 22px "Red Hat Display",sans-serif;white-space:nowrap}
 .newb{font:700 11px/1 "Red Hat Text",sans-serif;background:var(--up);color:var(--bg);border-radius:999px;padding:4px 7px;white-space:nowrap}
 .sig.hot{border-color:var(--mag);color:var(--mag)}
 .sample{background:light-dark(#fff3c4,#3a3110);color:var(--ink);border:1px solid light-dark(#d9b84a,#7a6420);font-weight:600;border-radius:4px;padding:10px 14px}
@@ -136,7 +139,7 @@ textarea.ctl{padding:10px 12px;width:100%;min-height:140px;font:14px "Red Hat Mo
   <div class="wrap">
     <div class="flex flex-wrap items-center gap-3">
       <div class="seg" role="group" aria-label="Market">
-        <button id="mAll" aria-pressed="true" data-m="ALL">All</button><button id="mUS" aria-pressed="false" data-m="US">US</button><button id="mSG" aria-pressed="false" data-m="SG">SGX</button>
+        <button id="mAll" aria-pressed="true" data-m="ALL">All</button><button id="mUS" aria-pressed="false" data-m="US">US</button><button id="mSG" aria-pressed="false" data-m="SG">SGX</button><button id="mMine" aria-pressed="false" data-m="MINE">My Portfolio</button>
       </div>
       <select id="fTheme" class="ctl" aria-label="Theme"></select>
       <select id="fSort" class="ctl" aria-label="Sort by">
@@ -145,6 +148,7 @@ textarea.ctl{padding:10px 12px;width:100%;min-height:140px;font:14px "Red Hat Mo
       <label class="flex items-center gap-2 min-h-[44px] font-semibold"><input id="fUV" type="checkbox" class="w-5 h-5 accent-[#0b7a43]"> Undervalued only</label>
       <input id="fQ" class="ctl flex-1 min-w-[10rem]" type="search" placeholder="Search ticker, name or thesis" aria-label="Search">
     </div>
+    <div id="mine" class="mine" hidden></div>
     <p id="count" class="muted mt-3 text-[15px]"></p>
     <div class="scroll mt-2">
       <table class="stack">
@@ -164,6 +168,12 @@ textarea.ctl{padding:10px 12px;width:100%;min-height:140px;font:14px "Red Hat Mo
       <p id="how" class="muted"></p>
       <p class="muted mt-3">Upside is the gap between today's price and the mean analyst target. Targets are consensus opinions that move, and thin coverage (under three analysts) is discounted in the score. This is a personal research tool, not financial advice.</p>
     </div>
+    <details id="hold">
+      <summary class="cursor-pointer font-bold text-xl min-h-[44px]">My holdings (private to this browser)</summary>
+      <p class="muted mt-2">Paste the same holdings JSON you saved as the HOLDINGS_JSON secret. It is stored only in this browser on this device and never uploaded, so the public page shows nobody else what you own.</p>
+      <textarea id="hpaste" class="ctl mt-3" placeholder='{"stocks":[{"ticker":"NVDA","qty":23,"cost":154.53}]}'></textarea>
+      <div class="flex flex-wrap items-center gap-3 mt-2"><button id="hsave" class="ctl font-semibold" style="background:var(--oxford);color:var(--onox)">Save holdings</button><button id="hclear" class="ctl">Remove from this browser</button><span id="hmsg" class="muted"></span></div>
+    </details>
     <details>
       <summary class="cursor-pointer font-bold text-xl min-h-[44px]">Load a different screener.json</summary>
       <p class="muted mt-2">Choose the file the agent wrote, or paste its contents.</p>
@@ -185,6 +195,10 @@ const cur=c=>c==='SGD'?'S$':c==='USD'?'US$':(c?c+' ':'');
 const fmt=(v,d=2)=>v==null?'–':Number(v).toLocaleString('en-SG',{minimumFractionDigits:d,maximumFractionDigits:d});
 const pd=p=>{const n=Number(p);return n>=100?2:n>=10?2:3};
 const TC={'Cybersecurity':'#2563eb','AI Infrastructure':'#0891b2','Enterprise AI':'#4f46e5','VR / AR':'#db2777','Healthcare':'#dc2626','Yield Anchor':'#ca8a04','Value REIT':'#ea580c','Tech / Defence':'#64748b'};
+let H={};
+const loadH=()=>{H={};try{const j=JSON.parse(localStorage.getItem('screener-holdings')||'null');for(const p of (j?.stocks||[]))if(p&&p.ticker)H[String(p.ticker).toUpperCase()]={qty:+p.qty||0,cost:+p.cost||0}}catch(e){}};
+loadH();
+function ownLine(s){const p=H[s.ticker.toUpperCase()];if(!p||s.price==null)return '';const c=cur(s.currency),pl=(s.price-p.cost)*p.qty,r=p.cost?(s.price/p.cost-1)*100:0;return `<div class="text-[13.5px] mt-1"><span class="mono">${esc(fmt(p.qty,p.qty%1?2:0))}</span> shares, avg ${esc(c)}${esc(fmt(p.cost,pd(p.cost)))} · <span class="mono ${pl>=0?'up':'down'}">${pl>=0?'+':'−'}${esc(c)}${esc(fmt(Math.abs(pl),0))} (${r>=0?'+':''}${r.toFixed(1)}%)</span></div>`}
 const st={data:null,m:'ALL',theme:'',sort:'score',uv:false,q:''};
 try{const s=JSON.parse(localStorage.getItem('screener-filters')||'{}');Object.assign(st,{m:s.m||'ALL',theme:s.theme||'',sort:s.sort||'score',uv:!!s.uv})}catch(e){}
 const save=()=>{try{localStorage.setItem('screener-filters',JSON.stringify({m:st.m,theme:st.theme,sort:st.sort,uv:st.uv}))}catch(e){}};
@@ -236,7 +250,7 @@ function row(s,thr){
   const sig=(s.signals||[]).map(g=>`<span class="sig ${g==='Upside to target'||g==='Below book'?'hot':(g==='Check target'||g==='High debt'||g==='Elevated debt')?'warn':''}">${esc(g)}</span>`).join('');
   const src=(s.sources||[]).map(x=>`<li><a href="${esc(safeUrl(x.url))}" target="_blank" rel="noopener noreferrer">${esc(x.title)}</a> <span class="muted text-[13px]">${esc(x.publisher||'')}</span></li>`).join('');
   return `<tr class="${s.undervalued?'uv':''}">
-  <td><div class="flex items-center gap-2"><span class="chip ${s.market==='SG'?'sg':'us'}">${s.market==='SG'?'SG':'US'}</span><span class="mono font-semibold">${esc(s.ticker)}</span>${s.new_today?'<span class="newb">New today</span>':''}</div><div class="text-[14px] mt-1 max-w-[16rem] font-semibold">${esc(s.name)}</div>${s.known_for?`<div class="muted text-[13.5px] mt-1 max-w-[16rem]">${esc(s.known_for)}</div>`:''}</td>
+  <td><div class="flex items-center gap-2"><span class="chip ${s.market==='SG'?'sg':'us'}">${s.market==='SG'?'SG':'US'}</span><span class="mono font-semibold">${esc(s.ticker)}</span>${s.new_today?'<span class="newb">New today</span>':''}${H[s.ticker.toUpperCase()]?'<span class="own">👑 OWNED</span>':''}</div>${ownLine(s)}<div class="text-[14px] mt-1 max-w-[16rem] font-semibold">${esc(s.name)}</div>${s.known_for?`<div class="muted text-[13.5px] mt-1 max-w-[16rem]">${esc(s.known_for)}</div>`:''}</td>
   <td><div class="font-semibold text-[15px] whitespace-nowrap"><span class="dot" style="background:${TC[s.theme]||'var(--bar)'}"></span>${esc(s.theme)}</div><div class="muted text-[13px]">${esc(s.sector)}</div></td>
   <td class="num"><div class="mono">${esc(c)}${esc(fmt(s.price,pd(s.price)))}</div>${ch}</td>
   <td class="num">${s.target_mean!=null?`<div class="mono">${esc(c)}${esc(fmt(s.target_mean,pd(s.target_mean)))}</div><div class="mono font-semibold text-lg ${up>=thr?'hotx':up<0?'down':''}">${up>0?'+':''}${up.toFixed(1)}%</div>${range}<div class="muted text-[13px]">${s.analyst_count?esc(s.analyst_count)+' analysts':''}${s.recommendation&&s.recommendation!=='none'?', '+esc(s.recommendation.replace('_',' ')):''}</div>`:'<span class="muted">No target</span>'}</td>
@@ -253,10 +267,24 @@ function renderFinds(d){
   $('frows').innerHTML=F.map(s=>row(s,thr)).join('');
   $('fempty').classList.toggle('hidden',F.length>0);
 }
+function mineSummary(d){
+  const box=$('mine');
+  if(st.m!=='MINE'){box.hidden=true;return}
+  box.hidden=false;
+  const keys=Object.keys(H);
+  if(!keys.length){box.innerHTML='<span>No holdings saved in this browser yet. Open <b style="display:inline;font:inherit">My holdings</b> at the bottom of the page and paste your holdings JSON.</span>';return}
+  const fx=d.fx?.USDSGD||1, by={};for(const s of [...d.stocks,...(d.discoveries||[])])by[s.ticker.toUpperCase()]=s;
+  let v=0,c=0,t=0,n=0;
+  for(const k of keys){const s=by[k],p=H[k];if(!s||s.price==null)continue;const f=s.currency==='USD'?fx:1,val=s.price*p.qty*f;v+=val;c+=p.cost*p.qty*f;if(s.change_1d_pct!=null)t+=val-val/(1+s.change_1d_pct/100);n++}
+  const pl=v-c,sg=x=>(x<0?'−':'+')+'S$'+fmt(Math.abs(x),0);
+  box.innerHTML=`<div><b>S$${esc(fmt(v,0))}</b><span class="muted text-[14px]">${n} of ${keys.length} stocks priced today</span></div><div><b class="${t>=0?'up':'down'}">${sg(t)}</b><span class="muted text-[14px]">Today</span></div><div><b class="${pl>=0?'up':'down'}">${sg(pl)}</b><span class="muted text-[14px]">Total P/L (${c?(pl/c*100).toFixed(1):0}%)</span></div><div><b>${keys.filter(k=>by[k]?.undervalued).length}</b><span class="muted text-[14px]">Screen undervalued</span></div>`;
+}
 function render(){
   const d=st.data; if(!d)return;
   const thr=d.criteria?.min_upside_pct??15, q=st.q.trim().toLowerCase();
-  let L=d.stocks.filter(s=>(st.m==='ALL'||s.market===st.m)&&(!st.theme||s.theme===st.theme)&&(!st.uv||s.undervalued)&&(!q||[s.ticker,s.name,s.thesis,s.theme,s.note].join(' ').toLowerCase().includes(q)));
+  const all=st.m==='MINE'?[...d.stocks,...(d.discoveries||[])].filter(s=>H[s.ticker.toUpperCase()]):d.stocks;
+  mineSummary(d);
+  let L=all.filter(s=>(st.m==='ALL'||st.m==='MINE'||s.market===st.m)&&(!st.theme||s.theme===st.theme)&&(!st.uv||s.undervalued)&&(!q||[s.ticker,s.name,s.thesis,s.theme,s.note].join(' ').toLowerCase().includes(q)));
   const k={score:s=>-(s.score??-1),upside:s=>-(s.upside_pct??-999),yield:s=>-(s.dividend_yield_pct??-1),pb:s=>s.price_to_book??999,ticker:s=>s.ticker};
   const f=k[st.sort]||k.score;
   L.sort((a,b)=>{const x=f(a),y=f(b);return typeof x==='string'?x.localeCompare(y):x-y});
@@ -274,6 +302,8 @@ $('fTheme').addEventListener('change',e=>{st.theme=e.target.value;save();render(
 $('fSort').addEventListener('change',e=>{st.sort=e.target.value;save();render()});
 $('fUV').addEventListener('change',e=>{st.uv=e.target.checked;save();render()});
 $('fQ').addEventListener('input',e=>{st.q=e.target.value;render()});
+$('hsave').addEventListener('click',()=>{try{const j=JSON.parse($('hpaste').value);if(!Array.isArray(j.stocks))throw new Error('needs a "stocks" list');localStorage.setItem('screener-holdings',JSON.stringify(j));loadH();$('hpaste').value='';$('hmsg').textContent=`Saved ${Object.keys(H).length} holdings in this browser.`;render()}catch(e){$('hmsg').textContent='Could not save: '+e.message}});
+$('hclear').addEventListener('click',()=>{try{localStorage.removeItem('screener-holdings')}catch(e){}loadH();$('hmsg').textContent='Removed.';render()});
 $('loadPaste').addEventListener('click',()=>{try{load(JSON.parse($('paste').value));$('loadMsg').textContent='Loaded.'}catch(e){$('loadMsg').textContent='Could not read that: '+e.message}});
 $('file').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{load(JSON.parse(await f.text()));$('loadMsg').textContent='Loaded '+f.name}catch(err){$('loadMsg').textContent='Could not read that file: '+err.message}});
 

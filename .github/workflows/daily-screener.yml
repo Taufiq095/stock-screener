@@ -50,6 +50,8 @@ jobs:
 
       - name: Run screener agent
         if: steps.guard.outputs.skip != 'true'
+        env:
+          HOLDINGS_JSON: ${{ secrets.HOLDINGS_JSON }}   # private; only tickers are used here
         run: python agent/screener_agent.py
 
       - name: Commit today's data (keeps a history and keeps the schedule alive)
@@ -69,6 +71,7 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          HOLDINGS_JSON: ${{ secrets.HOLDINGS_JSON }}
           DASHBOARD_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
         run: python agent/notify_telegram.py
 

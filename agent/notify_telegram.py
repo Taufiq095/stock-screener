@@ -32,10 +32,10 @@ def money(cur, v):
     return f"{sym}{v:,.3f}" if v < 1 else f"{sym}{v:,.2f}"
 
 
-def line(r):
+def line(r, owned=()):
     up = f"{r['upside_pct']:+.0f}%" if r.get("upside_pct") is not None else "n/a"
     flag = "🇺🇸" if r["market"] == "US" else "🇸🇬"
-    new = " 🆕" if r.get("new_today") else ""
+    new = (" 🆕" if r.get("new_today") else "") + (" 👑" if r["ticker"].upper() in owned else "")
     e = html.escape
     out = (f"{flag} <b>{e(r['ticker'])}</b> {e(r['name'][:40])}{new}\n"
            f"   {money(r.get('currency'), r.get('price'))} → target {money(r.get('currency'), r.get('target_mean'))} "
@@ -44,6 +44,61 @@ def line(r):
         out += f"   <i>{e(r['known_for'][:140])}</i>\n"
     out += f"   {e(r['thesis'][:220])}\n"
     return out
+
+
+def holdings():
+    raw = os.environ.get("HOLDINGS_JSON", "").strip()
+    if not raw:
+        return None
+    try:
+        return json.loads(raw)
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def portfolio(d, h):
+    """Private portfolio block: totals in S$, today's and total P/L, movers and screen flags."""
+    fx = (d.get("fx") or {}).get("USDSGD") or 1.0
+    rows = {r["ticker"].upper(): r for r in d.get("stocks", []) + d.get("discoveries", [])}
+    sgd = lambda v, cur: v * fx if cur == "USD" else v  # noqa: E731
+    val = cost = today = 0.0
+    lines, moves, flags, missing = [], [], [], []
+    for p in h.get("stocks", []):
+        r = rows.get(p["ticker"].upper())
+        if not r or r.get("price") is None:
+            missing.append(p["ticker"])
+            continue
+        cur, q, px = r.get("currency") or "USD", float(p["qty"]), r["price"]
+        v, c = sgd(px * q, cur), sgd(float(p["cost"]) * q, cur)
+        chg = r.get("change_1d_pct")
+        t = v - v / (1 + chg / 100) if chg is not None else 0.0
+        val, cost, today = val + v, cost + c, today + t
+        if chg is not None:
+            moves.append((chg, r["ticker"]))
+        f = [g for g in r.get("signals", []) if g in ("High debt", "Elevated debt", "Check target")]
+        if r.get("undervalued"):
+            f.insert(0, "screens undervalued")
+        if f:
+            flags.append(f"{r['ticker']}: {', '.join(f)}")
+    fval = sum(sgd(float(f["value"]), f.get("currency", "SGD")) for f in h.get("funds", []))
+    fpl = sum(sgd(float(f.get("pl", 0)), f.get("currency", "SGD")) for f in h.get("funds", []))
+    pl = val - cost
+    e = html.escape
+    lines.append(f"<b>💼 Your portfolio: S${val + fval:,.0f}</b>")
+    lines.append(f"   Stocks S${val:,.0f} · funds S${fval:,.0f} (as of {e(h.get('as_of', '?'))})")
+    pct = lambda a, b: f"{a / b * 100:+.1f}%" if b else ""  # noqa: E731
+    lines.append(f"   Today (stocks): {'+' if today >= 0 else '−'}S${abs(today):,.0f} ({pct(today, val - today)})")
+    lines.append(f"   Stocks P/L: {'+' if pl >= 0 else '−'}S${abs(pl):,.0f} ({pct(pl, cost)}) · funds P/L +S${fpl:,.0f}")
+    if moves:
+        moves.sort()
+        dn = ", ".join(f"{e(t)} {c:+.1f}%" for c, t in moves[:3])
+        up = ", ".join(f"{e(t)} {c:+.1f}%" for c, t in reversed(moves[-3:]))
+        lines.append(f"   Biggest moves: ▲ {up} | ▼ {dn}")
+    if flags:
+        lines.append("   👑 Screen flags on what you own: " + e("; ".join(flags[:8])))
+    if missing:
+        lines.append("   No price today for: " + e(", ".join(missing)))
+    return "\n".join(lines) + "\n"
 
 
 def build(d, url):
@@ -60,23 +115,37 @@ def build(d, url):
     elif len(failed) >= 5 and len(failed) >= 0.3 * (len(failed) + len(S)):
         msg.append(f"🚨 <b>Data problem:</b> {len(failed)} of {len(failed) + len(S)} watchlist stocks failed to load "
                    "(Yahoo may be blocking the run). Today's screen is incomplete.\n")
+    h = holdings()
+    owned = {p["ticker"].upper() for p in (h or {}).get("stocks", [])}
+    pmsg = portfolio(d, h) if h else None
     msg += [f"<b>📊 Morning screen, {g:%a %d %b}</b>",
-           f"{len(uv)} of {len(S)} watchlist stocks pass (≥{c.get('min_upside_pct', 25):.0f}% upside or ≤{c.get('max_price_to_book', 0.95)}x book)."]
+           f"{len(uv)} of {len(S)} screened stocks pass (≥{c.get('min_upside_pct', 25):.0f}% upside or ≤{c.get('max_price_to_book', 0.95)}x book)."]
     new = [r["ticker"] for r in uv if r.get("new_today")]
     if new:
         msg.append("New today: " + ", ".join(html.escape(t) for t in new))
     msg.append("\n<b>Top 5 on your watchlist</b>")
-    msg += [line(r) for r in sorted(uv, key=lambda r: -(r.get("score") or 0))[:5]]
+    msg += [line(r, owned) for r in sorted(uv, key=lambda r: -(r.get("score") or 0))[:5]]
     if F:
         msg.append(f"<b>New finds under US${c.get('discover_max_price_us', 20):.0f} / S${c.get('discover_max_price_sg', 10):.0f}</b>")
-        msg += [line(r) for r in sorted(F, key=lambda r: -(r.get("score") or 0))[:5]]
+        msg += [line(r, owned) for r in sorted(F, key=lambda r: -(r.get("score") or 0))[:5]]
     if d.get("errors"):
         msg.append(f"⚠️ Could not fetch: {html.escape(', '.join(e['ticker'] for e in d['errors']))}")
     if url:
         msg.append(f'<a href="{html.escape(url)}">Open the full dashboard</a>')
     msg.append("<i>Research ideas, not financial advice.</i>")
-    text = "\n".join(msg)
-    return text if len(text) <= 4000 else text[:3990] + "…"
+    return [m for m in (pmsg, fit("\n".join(msg))) if m]
+
+
+def fit(text, limit=4000):
+    """Telegram caps messages at 4096 chars; trim whole lines so HTML tags stay balanced."""
+    if len(text) <= limit:
+        return text
+    out = []
+    for ln in text.split("\n"):
+        if sum(len(x) + 1 for x in out) + len(ln) > limit - 40:
+            break
+        out.append(ln)
+    return "\n".join(out) + "\n…(more on the dashboard)"
 
 
 def main():
@@ -86,13 +155,13 @@ def main():
         return 0
     path = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "docs" / "data" / "screener.json"
     d = json.loads(path.read_text())
-    text = build(d, os.environ.get("DASHBOARD_URL", ""))
-    r = requests.post(f"https://api.telegram.org/bot{token}/sendMessage",
-                      json={"chat_id": chat, "text": text, "parse_mode": "HTML", "disable_web_page_preview": True},
-                      timeout=20)
-    if not r.ok:
-        print(f"Telegram error {r.status_code}: {r.text[:300]}", file=sys.stderr)
-        return 1
+    for text in build(d, os.environ.get("DASHBOARD_URL", "")):
+        r = requests.post(f"https://api.telegram.org/bot{token}/sendMessage",
+                          json={"chat_id": chat, "text": text, "parse_mode": "HTML", "disable_web_page_preview": True},
+                          timeout=20)
+        if not r.ok:  # never echo the message itself: it can contain your private portfolio figures
+            print(f"Telegram error {r.status_code}", file=sys.stderr)
+            return 1
     print("Sent Telegram summary.")
     return 0
 
