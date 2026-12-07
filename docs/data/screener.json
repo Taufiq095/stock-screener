@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T19:33:04+08:00",
+  "generated_at": "2026-12-07T19:43:27+08:00",
   "is_sample": false,
   "source": "Yahoo Finance via yfinance; news from Yahoo Finance and Google News",
   "criteria": {
@@ -32,7 +32,7 @@
       "next_earnings": "2027-01-28",
       "gearing_pct": 37.5,
       "gearing_as_of": "2026-09-30",
-      "avg_volume": 14163399.0,
+      "avg_volume": 14145306.0,
       "price": 1.1,
       "change_1d_pct": 0.0,
       "target_mean": 1.386,
@@ -262,7 +262,7 @@
       "next_earnings": "2027-01-25",
       "gearing_pct": 37.6,
       "gearing_as_of": "2026-09-30",
-      "avg_volume": 14893676.0,
+      "avg_volume": 14856347.0,
       "price": 1.01,
       "change_1d_pct": 0.0,
       "target_mean": 1.279,
@@ -340,7 +340,7 @@
       "next_earnings": "2027-02-02",
       "gearing_pct": 40.0,
       "gearing_as_of": "2026-06-30",
-      "avg_volume": 45140901.0,
+      "avg_volume": 45540899.0,
       "price": 2.08,
       "change_1d_pct": -0.5,
       "target_mean": 2.896,
@@ -598,17 +598,17 @@
           "kind": "news"
         },
         {
+          "title": "AI Chip Stocks Just Had a Brutal November -- Jefferies Says the Worst May Be Over",
+          "url": "https://finance.yahoo.com/technology/ai/articles/ai-chip-stocks-just-had-114009408.html",
+          "publisher": "GuruFocus.com",
+          "published": "2026-12-07T11:40:09Z",
+          "kind": "news"
+        },
+        {
           "title": "Stock Futures Mixed As Investors Brace For Fed Decision — MSFT, NVDA, ORCL, SOFI In Focus",
           "url": "https://stocktwits.com/news-articles/markets/equity/stock-futures-mixed-as-investors-brace-for-fed-decision-msft-nvda-orcl-sofi-in-focus/cN5WWWKR9MP",
           "publisher": "Stocktwits",
           "published": "2026-12-07T10:51:17Z",
-          "kind": "news"
-        },
-        {
-          "title": "Cybersecurity Stocks Have Their Own Vulnerabilities",
-          "url": "https://www.wsj.com/finance/stocks/cybersecurity-stocks-have-their-own-vulnerabilities-e6e64ab8?siteid=yhoof2&yptr=yahoo",
-          "publisher": "The Wall Street Journal",
-          "published": "2026-12-07T10:30:00Z",
           "kind": "news"
         },
         {
@@ -639,7 +639,7 @@
       "next_earnings": "2027-02-25",
       "gearing_pct": null,
       "gearing_as_of": null,
-      "avg_volume": 8146.0,
+      "avg_volume": 8167.0,
       "price": 2.33,
       "change_1d_pct": 0.0,
       "target_mean": 3.134,
@@ -714,7 +714,7 @@
       "next_earnings": null,
       "gearing_pct": 33.2,
       "gearing_as_of": "2026-09-30",
-      "avg_volume": 8245282.0,
+      "avg_volume": 8234387.0,
       "price": 2.07,
       "change_1d_pct": 0.0,
       "target_mean": 2.473,
@@ -858,7 +858,7 @@
       "next_earnings": null,
       "gearing_pct": null,
       "gearing_as_of": null,
-      "avg_volume": 5599078.0,
+      "avg_volume": 5633878.0,
       "price": 5.78,
       "change_1d_pct": -2.2,
       "target_mean": 13.014,
@@ -1086,7 +1086,7 @@
       "next_earnings": "2027-02-22",
       "gearing_pct": null,
       "gearing_as_of": null,
-      "avg_volume": 2688042.0,
+      "avg_volume": 2693377.0,
       "price": 0.825,
       "change_1d_pct": 0.6,
       "target_mean": 1.05,
@@ -1161,7 +1161,7 @@
       "next_earnings": "2027-05-19",
       "gearing_pct": null,
       "gearing_as_of": null,
-      "avg_volume": 26622043.0,
+      "avg_volume": 26818024.0,
       "price": 4.1,
       "change_1d_pct": -0.2,
       "target_mean": 5.149,
@@ -1236,7 +1236,7 @@
       "next_earnings": "2027-02-26",
       "gearing_pct": null,
       "gearing_as_of": null,
-      "avg_volume": 5327184.0,
+      "avg_volume": 5355472.0,
       "price": 8.92,
       "change_1d_pct": -1.0,
       "target_mean": 11.499,
@@ -1386,7 +1386,7 @@
       "next_earnings": "2027-02-04",
       "gearing_pct": 35.3,
       "gearing_as_of": "2026-06-30",
-      "avg_volume": 35439177.0,
+      "avg_volume": 35577822.0,
       "price": 2.22,
       "change_1d_pct": -1.8,
       "target_mean": 2.672,
@@ -1536,7 +1536,7 @@
       "next_earnings": "2027-02-15",
       "gearing_pct": null,
       "gearing_as_of": null,
-      "avg_volume": 5322483.0,
+      "avg_volume": 5368171.0,
       "price": 65.8,
       "change_1d_pct": -1.3,
       "target_mean": 78.095,
@@ -1609,7 +1609,7 @@
       "next_earnings": "2027-02-02",
       "gearing_pct": 33.7,
       "gearing_as_of": "2026-06-30",
-      "avg_volume": 802479.0,
+      "avg_volume": 807317.0,
       "price": 3.97,
       "change_1d_pct": 0.8,
       "target_mean": 4.691,
@@ -1675,7 +1675,7 @@
       "next_earnings": "2027-02-24",
       "gearing_pct": null,
       "gearing_as_of": null,
-      "avg_volume": 3728333.0,
+      "avg_volume": 3759970.0,
       "price": 35.65,
       "change_1d_pct": -1.8,
       "target_mean": 40.775,
@@ -1823,7 +1823,7 @@
       "next_earnings": "2027-02-26",
       "gearing_pct": null,
       "gearing_as_of": null,
-      "avg_volume": 7283404.0,
+      "avg_volume": 7322348.0,
       "price": 26.37,
       "change_1d_pct": -2.9,
       "target_mean": 30.161,
@@ -2521,6 +2521,13 @@
       "outlook": "Revenue +5% year on year; expected to return to profit over the next year; 18 analysts rate it hold.",
       "sources": [
         {
+          "title": "Skydance Signs Five-Year Television Content Agreement With France’s Mediawan to Expand International Streaming Offering",
+          "url": "https://investorshub.advfn.com/market-news/article/41307/skydance-signs-five-year-television-content-agreement-with-frances-mediawan-to-expand-international-streaming-offering",
+          "publisher": "InvestorsHub",
+          "published": "2026-12-07T11:25:28Z",
+          "kind": "news"
+        },
+        {
           "title": "Warner Bros. Employees Face Sobering Reality in 2027(edit1)",
           "url": "https://finance.yahoo.com/media-advertising/articles/warner-bros-employees-face-sobering-201625672.html",
           "publisher": "GuruFocus.com",
@@ -2532,13 +2539,6 @@
           "url": "https://www.barchart.com/story/news/9146614/skydance-layoffs-alert-how-to-play-skyd-stock-amid-reports-of-8-000-skydance-job-cuts",
           "publisher": "Barchart",
           "published": "2026-12-04T20:11:11Z",
-          "kind": "news"
-        },
-        {
-          "title": "Skydance Could Cut Up to 8,000 Jobs After Its $111 Billion Warner Bros. Deal. Where Is the Ax Falling?",
-          "url": "https://www.entrepreneur.com/business-news/skydance-could-cut-up-to-8000-jobs-after-its-111-billion-warner-bros-deal",
-          "publisher": "Entrepreneur",
-          "published": "2026-12-04T14:45:00Z",
           "kind": "news"
         },
         {
@@ -3026,7 +3026,7 @@
       "next_earnings": null,
       "gearing_pct": 35.2,
       "gearing_as_of": "2025-12-31",
-      "avg_volume": 2541318.0,
+      "avg_volume": 2565932.0,
       "price": 0.415,
       "change_1d_pct": -1.2,
       "target_mean": 0.684,
@@ -3104,7 +3104,7 @@
       "next_earnings": "2027-02-25",
       "gearing_pct": null,
       "gearing_as_of": null,
-      "avg_volume": 1697242.0,
+      "avg_volume": 1695729.0,
       "price": 7.19,
       "change_1d_pct": -1.8,
       "target_mean": 11.911,
@@ -3181,7 +3181,7 @@
       "next_earnings": "2027-02-26",
       "gearing_pct": null,
       "gearing_as_of": null,
-      "avg_volume": 2264214.0,
+      "avg_volume": 2256451.0,
       "price": 6.29,
       "change_1d_pct": -0.3,
       "target_mean": 10.353,
@@ -3258,7 +3258,7 @@
       "next_earnings": null,
       "gearing_pct": 39.9,
       "gearing_as_of": "2025-12-31",
-      "avg_volume": 1686039.0,
+      "avg_volume": 1700897.0,
       "price": 0.635,
       "change_1d_pct": -1.6,
       "target_mean": 0.77,
@@ -3287,17 +3287,17 @@
       "outlook": "Revenue +1% year on year; gearing about 40% of assets (MAS limit 50%); 11 analysts rate it hold.",
       "sources": [
         {
-          "title": "Investors cool to CDLHT’s preferential offering, with a subscription rate of under 70%",
-          "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNcHNOU2pmRm9UUUxQaml3SUxTMmw0cjVPcXpkbWQxSGxoTEQ4SlF5TmxZZ0trblVkekVEOVZxX0V6UThlTXlDbS1kN2c1WlZueTFzXzIzcmdhcTN2d3h1WFdnNFFGMzYxdWNLbUV3amxnOU11SHZvUnRfUktxb2ZQVmM4Z2xsM0NKZG03WEdycVBkajZCX1g2WDh1V0JnRFdSR0hnUl9RckNHV2VORUVpQWdaV1o4WFBpVFRJQXdicUdhbV95SEZPTFFiNWNudVZGZmc?oc=5",
-          "publisher": "The Business Times",
-          "published": "2026-12-04T11:11:00+00:00",
-          "kind": "news"
-        },
-        {
           "title": "Kwek Eik Sheng and Vincent Yeo receive entitlements to new CDL Hospitality Trusts units",
           "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxORXF0dnFrSnBPVlVfV2U5YnFPaUtJbXpibWRfcFRDMXRmVU9Ga2dsQ2o0SWVaT2xyRzJEcmE4WjN5ZHdhazA4dkpTRzd4YWIyRl9WUFdMZEhxMWxlemZ5WHppaWYzMHgyYzZuYzRuNE5wRGI3ZVN6a2s2d3htYjc4cGxkOVEyX2NvTUljbmlscGZvclBuU3FKVF9DdWtfc1Ytak1naDlLQWtWMnVMbkR3bVVIVzd5bUY1bXJBZmtJVUl6RlQxbXBkODdzOA?oc=5",
           "publisher": "联合早报",
           "published": "2026-11-24T13:43:08+00:00",
+          "kind": "news"
+        },
+        {
+          "title": "Investors cool to CDLHT’s preferential offering, with a subscription rate of under 70%",
+          "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNcHNOU2pmRm9UUUxQaml3SUxTMmw0cjVPcXpkbWQxSGxoTEQ4SlF5TmxZZ0trblVkekVEOVZxX0V6UThlTXlDbS1kN2c1WlZueTFzXzIzcmdhcTN2d3h1WFdnNFFGMzYxdWNLbUV3amxnOU11SHZvUnRfUktxb2ZQVmM4Z2xsM0NKZG03WEdycVBkajZCX1g2WDh1V0JnRFdSR0hnUl9RckNHV2VORUVpQWdaV1o4WFBpVFRJQXdicUdhbV95SEZPTFFiNWNudVZGZmc?oc=5",
+          "publisher": "The Business Times",
+          "published": "2026-12-04T11:11:00+00:00",
           "kind": "news"
         },
         {
@@ -3412,7 +3412,7 @@
       "next_earnings": null,
       "gearing_pct": 35.7,
       "gearing_as_of": "2026-06-30",
-      "avg_volume": 2338081.0,
+      "avg_volume": 2364885.0,
       "price": 0.46,
       "change_1d_pct": -2.1,
       "target_mean": 0.618,
@@ -3465,6 +3465,83 @@
           "title": "Analyst targets and estimates",
           "publisher": "Yahoo Finance",
           "url": "https://finance.yahoo.com/quote/P40U.SI/analysis/",
+          "kind": "data"
+        },
+        {
+          "title": "SGX company announcements",
+          "publisher": "SGX",
+          "kind": "filing",
+          "url": "https://www.sgx.com/securities/company-announcements"
+        }
+      ],
+      "new_today": false
+    },
+    {
+      "ticker": "TS0U.SI",
+      "name": "OUE Real Estate Investment Trust",
+      "market": "SG",
+      "exchange": "SES",
+      "currency": "SGD",
+      "theme": "Real Estate",
+      "sector": "Real Estate",
+      "industry": "REIT - Office",
+      "type": "reit",
+      "next_earnings": null,
+      "gearing_pct": 33.5,
+      "gearing_as_of": "2025-12-31",
+      "avg_volume": 1571269.0,
+      "price": 0.335,
+      "change_1d_pct": -1.5,
+      "target_mean": 0.43,
+      "target_high": 0.45,
+      "target_low": 0.4,
+      "analyst_count": 4,
+      "recommendation": "none",
+      "upside_pct": 28.4,
+      "book_value": 0.557,
+      "price_to_book": 0.6,
+      "forward_pe": 15.0,
+      "trailing_pe": 33.5,
+      "dividend_yield_pct": 7.35,
+      "market_cap": 1858760064.0,
+      "from_52w_high_pct": -14.1,
+      "note": "",
+      "score": 71.4,
+      "signals": [
+        "Upside to target",
+        "Below book",
+        "High yield"
+      ],
+      "undervalued": true,
+      "thesis": "28% upside to the 4-analyst mean target of S$0.43, priced at 0.60x book, a 40% discount to net asset value, and paying a 7.3% trailing yield.",
+      "known_for": "OUE Real Estate Investment Trust (OUE REIT), formerly known as OUE Commercial Real Estate Investment Trust, is one of the largest diversified Singapore REITs (S-REITs) with total assets under...",
+      "outlook": "Revenue +7% year on year; gearing about 34% of assets (MAS limit 50%).",
+      "sources": [
+        {
+          "title": "OUE Real Estate Investment Trust (SGX:TS0U) Stock Looks Pricey For Its Earnings",
+          "url": "https://finance.yahoo.com/real-estate/articles/oue-real-estate-investment-trust-121223261.html",
+          "publisher": "Simply Wall St.",
+          "published": "2026-11-28T12:12:23Z",
+          "kind": "news"
+        },
+        {
+          "title": "Is OUE Real Estate Investment Trust (SGX:TS0U) Reasonably Priced Or Stretched?",
+          "url": "https://finance.yahoo.com/real-estate/articles/oue-real-estate-investment-trust-042350328.html",
+          "publisher": "Simply Wall St.",
+          "published": "2026-10-17T04:23:50Z",
+          "kind": "news"
+        },
+        {
+          "title": "OUE and Tokyo Century form JV to acquire Crowne Plaza Changi Airport hotel",
+          "url": "https://www.hotelmanagement-network.com/news/oue-tokyo-century-buy-crowne-plaza-changi-airport/",
+          "publisher": "Hotel Management Network",
+          "published": "2026-06-25T10:10:00Z",
+          "kind": "news"
+        },
+        {
+          "title": "Analyst targets and estimates",
+          "publisher": "Yahoo Finance",
+          "url": "https://finance.yahoo.com/quote/TS0U.SI/analysis/",
           "kind": "data"
         },
         {
@@ -3552,77 +3629,6 @@
         }
       ],
       "new_today": false
-    },
-    {
-      "ticker": "CY6U.SI",
-      "name": "CapitaLand India Trust",
-      "market": "SG",
-      "exchange": "SES",
-      "currency": "SGD",
-      "theme": "Real Estate",
-      "sector": "Real Estate",
-      "industry": "Real Estate Services",
-      "type": "equity",
-      "next_earnings": "2027-02-01",
-      "gearing_pct": null,
-      "gearing_as_of": null,
-      "avg_volume": 3529403.0,
-      "price": 0.895,
-      "change_1d_pct": 0.6,
-      "target_mean": 1.246,
-      "target_high": 1.35,
-      "target_low": 1.15,
-      "analyst_count": 5,
-      "recommendation": "none",
-      "upside_pct": 39.2,
-      "book_value": 1.233,
-      "price_to_book": 0.73,
-      "forward_pe": 10.4,
-      "trailing_pe": 4.3,
-      "dividend_yield_pct": 8.88,
-      "market_cap": 1334660608.0,
-      "from_52w_high_pct": -32.2,
-      "note": "",
-      "score": 69.7,
-      "signals": [
-        "Upside to target",
-        "Below book",
-        "High yield",
-        "Off 52w high"
-      ],
-      "undervalued": true,
-      "thesis": "39% upside to the 5-analyst mean target of S$1.25, priced at 0.73x book, a 27% discount to net asset value, paying a 8.9% trailing yield, and 32% under its 52-week high.",
-      "known_for": "CapitaLand India Trust (CLINT) was listed on the Singapore Exchange Securities Trading Limited (SGX-ST) in August 2007 as the first Indian property trust in Asia.",
-      "outlook": "Revenue -8% year on year; analysts expect earnings to fall about 59% over the next year.",
-      "sources": [
-        {
-          "title": "CapitaLand India Trust (SGX:CY6U) Stock Could Be Undervalued On Property Cash Flow",
-          "url": "https://finance.yahoo.com/real-estate/articles/capitaland-india-trust-sgx-cy6u-141548261.html",
-          "publisher": "Simply Wall St.",
-          "published": "2026-11-13T14:15:48Z",
-          "kind": "news"
-        },
-        {
-          "title": "Learn Why The Bull Case For CapitaLand India Trust Stock Could Change Following Chennai Data Centre Launch",
-          "url": "https://finance.yahoo.com/markets/stocks/articles/learn-why-bull-case-capitaland-091647965.html",
-          "publisher": "Simply Wall St.",
-          "published": "2026-10-22T09:16:47Z",
-          "kind": "news"
-        },
-        {
-          "title": "Analyst targets and estimates",
-          "publisher": "Yahoo Finance",
-          "url": "https://finance.yahoo.com/quote/CY6U.SI/analysis/",
-          "kind": "data"
-        },
-        {
-          "title": "SGX company announcements",
-          "publisher": "SGX",
-          "kind": "filing",
-          "url": "https://www.sgx.com/securities/company-announcements"
-        }
-      ],
-      "new_today": true
     }
   ],
   "errors": [],
