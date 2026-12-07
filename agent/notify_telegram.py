@@ -51,7 +51,16 @@ def build(d, url):
     S, F = d.get("stocks", []), d.get("discoveries", [])
     uv = [r for r in S if r.get("undervalued")]
     c = d.get("criteria", {})
-    msg = [f"<b>📊 Morning screen, {g:%a %d %b}</b>",
+    msg = []
+    today = datetime.now(g.tzinfo).date()
+    failed = [e for e in d.get("errors", []) if not e["ticker"].startswith("discover")]
+    if g.date() != today:
+        msg.append(f"🚨 <b>No fresh data today.</b> The latest screen is from {g:%a %d %b %H:%M}. "
+                   "Check the Actions tab on GitHub; the run may have failed.\n")
+    elif len(failed) >= 5 and len(failed) >= 0.3 * (len(failed) + len(S)):
+        msg.append(f"🚨 <b>Data problem:</b> {len(failed)} of {len(failed) + len(S)} watchlist stocks failed to load "
+                   "(Yahoo may be blocking the run). Today's screen is incomplete.\n")
+    msg += [f"<b>📊 Morning screen, {g:%a %d %b}</b>",
            f"{len(uv)} of {len(S)} watchlist stocks pass (≥{c.get('min_upside_pct', 25):.0f}% upside or ≤{c.get('max_price_to_book', 0.95)}x book)."]
     new = [r["ticker"] for r in uv if r.get("new_today")]
     if new:

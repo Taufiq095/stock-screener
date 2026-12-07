@@ -182,6 +182,26 @@ def build_thesis(s, min_upside, max_pb):
     return sentence[0].upper() + sentence[1:] + "."
 
 
+def gearing(tk):
+    """Approximate REIT gearing: total debt / total assets from Yahoo's latest balance sheet (%).
+
+    Close to the MAS aggregate leverage measure (regulatory limit 50%), though Yahoo's total debt
+    includes lease liabilities, so treat it as approximate.
+    """
+    for get in (lambda: tk.quarterly_balance_sheet, lambda: tk.balance_sheet):
+        try:
+            bs = get()
+        except Exception:  # noqa: BLE001
+            continue
+        if bs is None or bs.empty or "Total Debt" not in bs.index or "Total Assets" not in bs.index:
+            continue
+        for col in bs.columns:  # newest first; skip columns with gaps
+            debt, assets = num(bs.loc["Total Debt", col]), num(bs.loc["Total Assets", col])
+            if debt is not None and assets:
+                return round(debt / assets * 100, 1), str(getattr(col, "date", lambda: col)())
+    return None, None
+
+
 def known_for(entry, info):
     """Short 'what is this company' line: your own text first, else Yahoo's description."""
     if entry.get("known_for"):
@@ -218,6 +238,8 @@ def build_outlook(s, info):
             parts.append("earnings expected to be roughly flat next year")
     elif f and f > 0 and (num(info.get("trailingEps")) or 0) < 0:
         parts.append("expected to return to profit over the next year")
+    if s.get("gearing_pct") is not None:
+        parts.append(f"gearing about {s['gearing_pct']:.0f}% of assets (MAS limit 50%)")
     rec, n = (s["recommendation"] or "").replace("_", " "), s["analyst_count"]
     if rec and rec != "none" and n:
         parts.append(f"{n} analysts rate it {rec}")
@@ -249,6 +271,13 @@ def score(s, min_upside, max_pb):
     if s["from_52w_high_pct"] is not None and s["from_52w_high_pct"] <= -25:
         pts += 5
         signals.append("Off 52w high")
+    gr = s.get("gearing_pct")
+    if gr is not None and gr > 45:
+        pts *= 0.5
+        signals.append("High debt")
+    elif gr is not None and gr >= 40:
+        pts *= 0.8
+        signals.append("Elevated debt")
     if up is not None and n < 3:
         pts *= 0.7
         signals.append("Thin coverage")
@@ -294,6 +323,7 @@ def analyse(entry, min_upside, max_pb):
         d = datetime.fromtimestamp(ets, SGT).date()
         if d >= datetime.now(SGT).date():
             next_earn = d.isoformat()
+    gear, gear_date = gearing(tk) if etype == "reit" else (None, None)
     s = {
         "ticker": t,
         "name": info.get("longName") or info.get("shortName") or t,
@@ -305,6 +335,8 @@ def analyse(entry, min_upside, max_pb):
         "industry": industry,
         "type": etype,
         "next_earnings": next_earn,
+        "gearing_pct": gear,
+        "gearing_as_of": gear_date,
         "avg_volume": num(info.get("averageVolume")),
         "price": round(price, 3) if price else None,
         "change_1d_pct": pct(price, prev),
@@ -324,7 +356,8 @@ def analyse(entry, min_upside, max_pb):
         "note": entry.get("note", ""),
     }
     s["score"], s["signals"] = score(s, min_upside, max_pb)
-    s["undervalued"] = ("Upside to target" in s["signals"]) or ("Below book" in s["signals"])
+    s["undervalued"] = (("Upside to target" in s["signals"]) or ("Below book" in s["signals"])) \
+        and "High debt" not in s["signals"]
     s["thesis"] = build_thesis(s, min_upside, max_pb)
     s["known_for"] = known_for(entry, info)
     s["outlook"] = build_outlook(s, info)

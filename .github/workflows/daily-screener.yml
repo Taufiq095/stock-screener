@@ -63,8 +63,8 @@ jobs:
             git push
           fi
 
-      - name: Send Telegram summary
-        if: steps.guard.outputs.skip != 'true'
+      - name: Send Telegram summary (also runs after a failure, to alert you)
+        if: ${{ !cancelled() && steps.guard.outputs.skip != 'true' }}
         continue-on-error: true
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
