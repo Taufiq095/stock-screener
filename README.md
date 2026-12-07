@@ -82,6 +82,10 @@ GitHub's cron is in **UTC**. Singapore is UTC+8 with no daylight saving, so 23:3
 
 **Timing caveat:** GitHub starts scheduled jobs on a best-effort basis, usually within 5 to 15 minutes, occasionally later at busy times (the top of the hour is busiest, which is why this uses :30). The run itself takes about 2 minutes. If you want to be certain it's ready by 8:00, either move the cron earlier (`"0 23 * * 0-4"` = 7:00 SGT) or use the exact-time trigger below.
 
+### Backup runs
+
+GitHub sometimes skips scheduled runs entirely (it did on the first morning). The workflow therefore also schedules backups at 07:50 and 08:20 SGT. A backup checks whether today's screen already exists and exits in seconds if so, so you never get duplicate Telegram messages.
+
 ### Exact-time trigger (optional, free): cron-job.org
 
 1. On GitHub: **Settings (your profile) → Developer settings → Fine-grained personal access tokens → Generate**. Repository access: only `stock-screener`. Permissions: **Actions: Read and write**. Copy the token.

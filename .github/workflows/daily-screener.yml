@@ -4,7 +4,11 @@ on:
   schedule:
     # GitHub cron runs in UTC. 23:30 UTC = 07:30 SGT the next morning.
     # Sun-Thu in UTC = Mon-Fri mornings in Singapore.
-    - cron: "30 23 * * 0-4"
+    # GitHub sometimes drops or delays scheduled runs, so there are two backups.
+    # A backup run skips itself if today's screen already ran (see the guard step).
+    - cron: "30 23 * * 0-4"   # 07:30 SGT
+    - cron: "50 23 * * 0-4"   # 07:50 SGT backup
+    - cron: "20 0 * * 1-5"    # 08:20 SGT last resort
   workflow_dispatch: {}   # "Run workflow" button; also lets cron-job.org or Make.com trigger it on time
 
 permissions:
@@ -20,20 +24,36 @@ jobs:
   screen:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    outputs:
+      skip: ${{ steps.guard.outputs.skip }}
     steps:
       - uses: actions/checkout@v4
 
+      - name: Skip if today's screen already ran (scheduled backups only)
+        id: guard
+        run: |
+          skip=false
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            skip=$(python3 -c "import json,datetime as d; j=json.load(open('docs/data/screener.json')); g=d.datetime.fromisoformat(j['generated_at']); n=d.datetime.now(d.timezone(d.timedelta(hours=8))); print('true' if (not j.get('is_sample') and g.date()==n.date() and g.hour>=6) else 'false')")
+          fi
+          echo "skip=$skip" >> "$GITHUB_OUTPUT"
+          echo "skip=$skip"
+
       - uses: actions/setup-python@v5
+        if: steps.guard.outputs.skip != 'true'
         with:
           python-version: "3.12"
           cache: pip
 
       - run: pip install -r requirements.txt
+        if: steps.guard.outputs.skip != 'true'
 
       - name: Run screener agent
+        if: steps.guard.outputs.skip != 'true'
         run: python agent/screener_agent.py
 
       - name: Commit today's data (keeps a history and keeps the schedule alive)
+        if: steps.guard.outputs.skip != 'true'
         run: |
           git config user.name  "screener-bot"
           git config user.email "screener-bot@users.noreply.github.com"
@@ -44,6 +64,7 @@ jobs:
           fi
 
       - name: Send Telegram summary
+        if: steps.guard.outputs.skip != 'true'
         continue-on-error: true
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -52,11 +73,13 @@ jobs:
         run: python agent/notify_telegram.py
 
       - uses: actions/upload-pages-artifact@v3
+        if: steps.guard.outputs.skip != 'true'
         with:
           path: docs
 
   deploy:
     needs: screen
+    if: needs.screen.outputs.skip != 'true'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
