@@ -8,12 +8,14 @@ A small personal "financial agent" that runs every weekday at 7:30 AM Singapore 
 
 ```
 agent/screener_agent.py      the daily data-gathering agent (Python)
+agent/health_check.py        the monthly portfolio health check + AI review (Telegram only)
 agent/watchlist.json         your tickers, themes and catalyst notes; edit freely
 docs/index.html              the dashboard (Tailwind, one file)
 docs/data/screener.json      today's output (starts as SAMPLE data until the first real run)
 docs/data/screener.js        same data, so index.html also works when opened from disk
 docs/data/history/           one dated JSON per run
 .github/workflows/daily-screener.yml   the 7:30 AM SGT schedule
+.github/workflows/monthly-health-check.yml   10 AM SGT on the 1st of each month
 requirements.txt
 ```
 
@@ -137,6 +139,39 @@ After each run the workflow sends you the top 5 watchlist picks and top 5 new fi
 5. **Actions → Daily stock screener → Run workflow** to get a test message.
 
 Secrets are encrypted and never visible in the public repo or the logs. Without them the step is skipped.
+
+## Monthly portfolio health check (Telegram, private)
+
+On the 1st of every month at about 10 AM SGT, a second workflow checks what you own and sends a report to Telegram.
+It uses the same `HOLDINGS_JSON` secret as the daily run. Nothing goes on the public dashboard or into the Actions log.
+
+**What it checks**
+
+* **Weights**: each stock's share of your whole portfolio (stocks + funds), the split by sector and by US / SG / funds.
+  A stock above 10% is "large", above 15% "too big"; a sector above 30% is flagged (diversified funds/ETFs don't count).
+* **Winners and losers** by profit or loss since you bought.
+* **🔎 Review this**: holdings whose story may be weakening, with the reason:
+  analysts' average target cut 10%+ in a month, repeated target cuts or downgrades in 90 days, a "sell" consensus,
+  profit forecasts cut 10%+ in 90 days, earnings down 20%+ or revenue down 10%+ year on year,
+  dividends paid down 20%+ on the year before, REIT gearing at 40%+ or up 3+ points in a month,
+  or down 30%+ over a year and still under its 200-day average.
+* **Other notes**: small positions (under 1%) that are down more than 40%, and prices already well above analysts' targets.
+
+A flag is a prompt to look, not a sell signal. All thresholds are plain numbers at the top of `agent/health_check.py`.
+
+**AI review (optional)**: with an `ANTHROPIC_API_KEY` secret, Claude (Opus 5.5) reads the findings and suggests, for each
+stock, **Hold / Add / Trim / Review / Consider selling** with a one-line reason and what to watch next month, plus the top
+1-3 things to do. It is told to default to Hold and to suggest a trade only when the data gives a clear reason.
+Each run costs about US$0.30-0.60 (the message shows the actual cost). The findings are sent to Anthropic's API for this.
+
+To turn the AI review on:
+1. Create an API key at [platform.claude.com](https://platform.claude.com/) (Settings → API keys) and add some credit.
+   Setting a low monthly spend limit there (e.g. US$5) is a good safety net.
+2. In the repo: **Settings → Secrets and variables → Actions → New repository secret**, name `ANTHROPIC_API_KEY`, paste the key.
+3. **Actions → Monthly portfolio health check → Run workflow** to get one now.
+
+Without the key you still get the full health check, just without the AI part.
+General guidance, not personal financial advice.
 
 ## Customising
 
