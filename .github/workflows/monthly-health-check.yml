@@ -1,0 +1,39 @@
+name: Monthly portfolio health check
+
+on:
+  schedule:
+    # 02:00 UTC on the 1st = 10:00 SGT on the 1st of every month.
+    # GitHub can start scheduled runs a few hours late; for a monthly report that's fine.
+    - cron: "0 2 1 * *"
+  workflow_dispatch: {}   # "Run workflow" button: run it any time you like
+
+permissions:
+  contents: read   # reads the saved daily screens; writes nothing back
+
+concurrency:
+  group: health-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      # Everything private (holdings, totals, the AI's suggestions) goes to Telegram only.
+      # The script prints only counts and the AI token cost to this log.
+      - name: Run the health check and send it to Telegram
+        env:
+          HOLDINGS_JSON: ${{ secrets.HOLDINGS_JSON }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}   # optional: without it, no AI review
+        run: python agent/health_check.py
