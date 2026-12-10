@@ -656,7 +656,13 @@ def main():
     if not h or not h.get("stocks"):
         print("HOLDINGS_JSON secret is missing or empty; nothing to check.")
         return 0
+    import contextlib
+    import io
+    import logging
+
     import yfinance as yf
+    # yfinance prints ticker names on errors; this repo's Actions log is public, so keep it quiet
+    logging.getLogger("yfinance").setLevel(logging.CRITICAL)
 
     now_rows, fx_saved = latest_screen()
     old_rows, _ = month_ago_snapshot()
@@ -669,7 +675,8 @@ def main():
     for p in h["stocks"]:
         t = p["ticker"].strip().upper()
         try:
-            metrics[t] = fetch(t, yf)
+            with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+                metrics[t] = fetch(t, yf)
         except Exception:  # noqa: BLE001
             metrics[t] = {}
         time.sleep(0.5)
