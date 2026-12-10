@@ -38,7 +38,7 @@ After the watchlist, the agent uses Yahoo's free equity screener to search **eve
 * market value at least US$300M / S$150M and average volume at least 500k / 200k shares a day, so you can actually trade them and they aren't shell companies
 * either a P/E between 0 and 15 or a price below book value
 
-The 40 most-traded matches per market are then run through the same checks as your watchlist. Up to 8 per market that pass the undervalued rules (and don't have a suspicious 80%+ target) appear in the **New finds** section of the dashboard, tagged "New today" the first time they show up. Turn it off with `--no-discover`.
+The 40 most-traded matches per market are then run through the same checks as your watchlist. Up to 8 per market that pass the undervalued rules (and don't have a suspicious 80%+ target) appear in the **New finds** tab of the dashboard, tagged "New today" the first time they show up. Turn it off with `--no-discover`.
 
 Low-priced stocks are not cheaper in value terms by default; they are usually smaller, more volatile and followed by fewer analysts. Treat new finds as research leads.
 
@@ -161,7 +161,7 @@ A flag is a prompt to look, not a sell signal. All thresholds are plain numbers 
 
 **Ask Claude for advice, free**: the report ends with a `portfolio-check-YYYY-MM.txt` file on Telegram. It holds ready-made
 instructions plus all the numbers. Open it, copy everything and paste it into a Claude chat (or share the file to the Claude app),
-and Claude suggests Hold / Add / Trim / Review / Consider selling for each stock. The dashboard's **My portfolio** section has a
+and Claude suggests Hold / Add / Trim / Review / Consider selling for each stock. The dashboard's **Portfolio** tab has a
 **Copy for Claude** button that builds a lighter version from today's data any day.
 
 **Automatic AI review via the API (optional, paid)**: with an `ANTHROPIC_API_KEY` secret, Claude (Opus 5.5) reads the findings and suggests, for each
