@@ -358,6 +358,46 @@ function divbars(rows){
   const m=Math.max(1,...rows.map(r=>Math.abs(r.v)));
   return `<div class="dv">${rows.map(r=>{const w=(Math.abs(r.v)/m*100).toFixed(1);return `<div class="row" title="${esc(r.tip)}"><span class="mono text-[14px] truncate">${esc(r.label)}</span><span class="neg">${r.v<0?`<i style="width:${w}%"></i>`:''}</span><span class="pos">${r.v>=0?`<i style="width:${w}%"></i>`:''}</span><span class="num mono text-[14px] ${r.v>=0?'up':'down'}">${r.v>0?'+':''}${r.v.toFixed(0)}%</span></div>`}).join('')}</div>`;
 }
+
+/* ---------- copy-and-paste pack for a Claude chat (built in this browser only) ---------- */
+const PACK_ASK=`Please review my portfolio. I'm a Singapore-based retail investor and not an expert. I mostly buy and hold for the long term and sell only when I need money. Below is a snapshot from my daily screener dashboard (Yahoo Finance data, {date}).
+
+Act as a calm, practical portfolio coach and give me:
+1. An overall rating (Healthy / Needs some attention / Needs action) and 3-4 plain sentences on how it looks.
+2. The 1-3 most useful things to do this month, most important first.
+3. For EVERY stock below, one action: Hold, Add, Trim, Review, or Consider selling, with a one-line reason and one thing to watch next month. Group them by action, Hold last.
+4. One sentence on the funds' role.
+
+Ground rules:
+- Default to Hold. Buy-and-hold works; only suggest a trade when the data gives a clear reason.
+- A price drop alone is not a reason to sell. Weakening business data is (falling earnings or profit forecasts, dividend cuts, rising debt, repeated analyst target cuts).
+- One stock above about 10-15% of everything, or one sector above about 30%, deserves a Trim or a note to send new money elsewhere.
+- Small positions that are deep in loss with a weak outlook: say whether the money would work better elsewhere.
+- Singapore has no capital gains tax. Use plain words a beginner understands, and use "consider" rather than commands.
+- Use only this data and well-known facts about what each company does. If something needs checking in the latest news or results, say so instead of guessing. This is general guidance, not personal financial advice.`;
+function buildPack(d,P,tot,sv,sc,fv,fpl,secR,parts){
+  const by={};for(const s of [...d.stocks,...(d.discoveries||[])])by[s.ticker.toUpperCase()]=s;
+  const n=(v,dp=0,sg=false)=>v==null||isNaN(v)?'-':(sg&&v>0?'+':'')+Number(v).toFixed(dp);
+  const S=x=>(x<0?'-':'+')+'S$'+fmt(Math.abs(x),0);
+  const date=(d.generated_at||'').slice(0,10);
+  const L=[PACK_ASK.replace('{date}',date),'',`=== PORTFOLIO (all values in S$; USD/SGD ${d.fx?.USDSGD??'?'}) ===`,
+    `Total S$${fmt(tot,0)} | Stocks S$${fmt(sv,0)} (P/L ${S(sv-sc)}, ${n(sc?(sv/sc-1)*100:null,1,true)}%) | Funds S$${fmt(fv,0)} (P/L ${S(fpl)})`,
+    'Split: '+parts.map(([k,v])=>`${k} ${(v/tot*100).toFixed(0)}%`).join(' | '),
+    'Sectors (% of everything): '+secR.map(r=>`${r.label} ${r.v.toFixed(0)}%`).join(' | '),'',
+    '=== STOCKS (largest first) ===',
+    'Ticker | Name | Sector | Weight % | P/L % | Price | Avg cost | Analyst target (upside %, no. of analysts, rating) | From 52w high % | Outlook | Div yield % | Fwd P/E | Screen signals'];
+  for(const p of [...P].sort((a,b)=>b.val-a.val)){const s=by[p.t]||{},h=H[p.t];
+    L.push([p.t,(s.name||'').slice(0,32),p.etf?'ETF/fund':p.sector,n(p.val/tot*100,1),n(p.plp,0,true),n(s.price,2),n(h.cost,2),
+      s.target_mean!=null?`${n(s.target_mean,2)} (${n(s.upside_pct,0,true)}%, ${s.analyst_count||'?'}, ${(s.recommendation||'-').replace('_',' ')})`:'-',
+      n(s.from_52w_high_pct,0,true),(s.outlook||'-').replace(/\|/g,'/'),s.dividend_yield_pct>=0.05?n(s.dividend_yield_pct,1):'-',n(s.forward_pe,0),
+      [...(s.signals||[]),s.gearing_pct!=null?`gearing ${n(s.gearing_pct,0)}%`:null].filter(Boolean).join(', ')||'-'].join(' | '))}
+  if(HF.length){L.push('','=== FUNDS ===','Name | Weight % | P/L S$');for(const f of HF){const fx=f.currency==='USD'?(d.fx?.USDSGD||1):1;L.push(`${f.name} | ${n(f.value*fx/tot*100,1)} | ${S(f.pl*fx)}`)}}
+  return L.join('\n')+'\n';
+}
+async function copyText(t,btn){
+  const done=()=>{const o=btn.textContent;btn.textContent='Copied ✓';setTimeout(()=>btn.textContent=o,2200)};
+  try{await navigator.clipboard.writeText(t);done()}catch(e){const ta=$('packText');ta.closest('details').open=true;ta.select();try{document.execCommand('copy');done()}catch(_){btn.textContent='Select the text below and copy it'}}
+}
 let plAll=false;
 function portfolio(d){
   const box=$('pbody'),own=Object.keys(H);
@@ -397,8 +437,13 @@ function portfolio(d){
   <div class="card mt-5"><h3>Profit or loss on each stock</h3><p class="muted text-[14px] mb-3">Since you bought it, in %. ${winners} of ${P.length} are in profit. ${srt.length>12?(plAll?'Showing all.':'Best six and worst six.'):''}</p>${divbars(rowsPL)}
     ${srt.length>12?`<button id="plToggle" class="ctl mt-3">${plAll?'Show best and worst only':`Show all ${srt.length}`}</button>`:''}
     <div class="leg mt-3"><span><i class="sw" style="background:var(--up)"></i>Profit</span><span><i class="sw" style="background:var(--down)"></i>Loss</span><span>Hover a bar for the S$ amount. <a href="#all" class="underline" onclick="document.getElementById('mMine').click()">See every holding in the table</a></span></div></div>
+  <div class="card mt-5"><h3>📋 Ask Claude for advice</h3><p class="muted text-[14px] mb-3 max-w-[75ch]">Copies a ready-made message with instructions and all your numbers above. Paste it into your Claude chat and it will suggest Hold, Add, Trim, Review or Consider selling for each stock, with reasons. Nothing is sent anywhere until you paste it yourself.</p>
+    <div class="flex flex-wrap gap-3"><button id="packCopy" class="ctl font-semibold" style="background:var(--oxford);color:var(--onox)">Copy for Claude</button><a id="packDl" class="ctl inline-flex items-center font-semibold" download="portfolio-check.txt">Download as .txt</a><a class="ctl inline-flex items-center" href="https://claude.ai/new" target="_blank" rel="noopener noreferrer">Open Claude ↗</a></div>
+    <details class="mt-3"><summary class="cursor-pointer muted text-[14px] min-h-[44px] flex items-center">Preview the message</summary><textarea id="packText" class="ctl" readonly style="min-height:260px"></textarea></details>
+    <p class="muted text-[13px] mt-2">Tip: on the 1st of each month the Telegram health check also sends a fuller version (with analyst target cuts, profit forecast changes and dividend trends) as a .txt file.</p></div>
   ${miss.length?`<p class="muted text-[14px] mt-3">No price today for ${esc(miss.join(', '))}, so they are left out.</p>`:''}`;
   const tg=$('plToggle');if(tg)tg.onclick=()=>{plAll=!plAll;portfolio(d)};
+  const pack=buildPack(d,P,tot,sv,sc,fv,fpl,secR,parts);$('packText').value=pack;$('packCopy').onclick=e=>copyText(pack,e.currentTarget);const dl=$('packDl');if(dl._u)URL.revokeObjectURL(dl._u);dl._u=URL.createObjectURL(new Blob([pack],{type:'text/plain'}));dl.href=dl._u;dl.download=`portfolio-check-${(d.generated_at||'').slice(0,10)}.txt`;
 }
 function render(){
   const d=st.data; if(!d)return;

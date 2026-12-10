@@ -159,7 +159,12 @@ It uses the same `HOLDINGS_JSON` secret as the daily run. Nothing goes on the pu
 
 A flag is a prompt to look, not a sell signal. All thresholds are plain numbers at the top of `agent/health_check.py`.
 
-**AI review (optional)**: with an `ANTHROPIC_API_KEY` secret, Claude (Opus 5.5) reads the findings and suggests, for each
+**Ask Claude for advice, free**: the report ends with a `portfolio-check-YYYY-MM.txt` file on Telegram. It holds ready-made
+instructions plus all the numbers. Open it, copy everything and paste it into a Claude chat (or share the file to the Claude app),
+and Claude suggests Hold / Add / Trim / Review / Consider selling for each stock. The dashboard's **My portfolio** section has a
+**Copy for Claude** button that builds a lighter version from today's data any day.
+
+**Automatic AI review via the API (optional, paid)**: with an `ANTHROPIC_API_KEY` secret, Claude (Opus 5.5) reads the findings and suggests, for each
 stock, **Hold / Add / Trim / Review / Consider selling** with a one-line reason and what to watch next month, plus the top
 1-3 things to do. It is told to default to Hold and to suggest a trade only when the data gives a clear reason.
 Each run costs about US$0.30-0.60 (the message shows the actual cost). The findings are sent to Anthropic's API for this.
