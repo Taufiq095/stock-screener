@@ -9,9 +9,11 @@ What it does, once a month:
      earnings and revenue growth, dividends paid, REIT gearing and the price trend.
   3. Works out weights by stock, sector and market, your biggest winners and losers, and flags
      anything too concentrated, small and deep in loss, or whose story looks weaker.
-  4. If ANTHROPIC_API_KEY is set, asks Claude to read those findings and suggest, in plain words,
+  4. Builds a copy-and-paste pack (instructions + all the numbers) and sends it as a .txt file, so you can
+     paste it into a Claude chat and ask for advice there, at no extra cost.
+  5. Optional: if ANTHROPIC_API_KEY is set, also asks Claude to read those findings and suggest, in plain words,
      what to do with each holding (Hold / Add / Trim / Review / Consider selling) and why.
-  5. Sends everything to your Telegram. Nothing is written to the public site or the Actions log.
+  6. Sends everything to your Telegram. Nothing is written to the public site or the Actions log.
 
 Environment (GitHub repository secrets):
   HOLDINGS_JSON                         required
@@ -468,6 +470,66 @@ def ai_review(r):
     return out, None
 
 
+
+# ---------------------------------------------------------------- copy-and-paste pack for a Claude chat
+
+PACK_ASK = """Please review my portfolio. I'm a Singapore-based retail investor and not an expert. I mostly buy and hold
+for the long term and sell only when I need money. Below is my monthly health check (Yahoo Finance data, {date}).
+
+Act as a calm, practical portfolio coach and give me:
+1. An overall rating (Healthy / Needs some attention / Needs action) and 3-4 plain sentences on how it looks.
+2. The 1-3 most useful things to do this month, most important first.
+3. For EVERY stock below, one action: Hold, Add, Trim, Review, or Consider selling, with a one-line reason
+   and one thing to watch next month. Group them by action, Hold last.
+4. One sentence on the funds' role.
+
+Ground rules:
+- Default to Hold. Buy-and-hold works; only suggest a trade when the data gives a clear reason.
+- A price drop alone is not a reason to sell. Weakening business data is (falling earnings or profit forecasts,
+  dividend cuts, rising debt, repeated analyst target cuts).
+- One stock above about 10-15% of everything, or one sector above about 30%, deserves a Trim or a note to
+  send new money elsewhere.
+- Small positions that are deep in loss with a weak outlook: say whether the money would work better elsewhere.
+- Singapore has no capital gains tax. Use plain words a beginner understands, and use "consider" rather than commands.
+- Use only this data and well-known facts about what each company does. If something needs checking in the latest
+  news or results, say so instead of guessing. This is general guidance, not personal financial advice."""
+
+
+def prompt_pack(r):
+    """Plain-text pack: the ask, then the findings in compact rows. Paste it into a Claude chat."""
+    f1 = lambda v, d=0, sign=False: "-" if v is None else (f"{v:+.{d}f}" if sign else f"{v:.{d}f}")  # noqa: E731
+    L = [PACK_ASK.format(date=r["as_of"]), "",
+         f"=== PORTFOLIO (all values in S$; USD/SGD {r['usdsgd']}) ===",
+         f"Total S${r['total_sgd']:,.0f} | Stocks S${r['stocks_sgd']:,.0f} (P/L {money(r['stocks_pl_sgd'])}, "
+         f"{f1(r['stocks_pl_pct'], 1, True)}%) | Funds S${r['funds_sgd']:,.0f} (P/L {money(r['funds_pl_sgd'])})",
+         "Split: " + " | ".join(f"{k} {v:.0f}%" for k, v in r["markets"].items()),
+         "Sectors (% of everything): " + " | ".join(f"{k} {w:.0f}%" for k, w in r["sectors"]),
+         f"Checker flags: stock >{STOCK_WATCH:.0f}% = large, >{STOCK_HIGH:.0f}% = too big; sector >{SECTOR_HIGH:.0f}% flagged; "
+         f"<{ZOMBIE_WEIGHT:.0f}% and down >{abs(ZOMBIE_LOSS):.0f}% = small and deep in loss.", "",
+         "=== STOCKS (largest first) ===",
+         "Ticker | Name | Sector | Weight % | P/L % | Price | Avg cost | Analyst target (upside %, no. of analysts, rating) | "
+         "12m price % | Revenue YoY % | Earnings YoY % | Profit forecast change 90d % | Fwd P/E | Warnings"]
+    for p in r["positions"]:
+        m = p["metrics"]
+        est = m.get("eps_estimate_change_90d_pct") or {}
+        est_s = ", ".join(f"{'this yr' if k == '0y' else 'next yr'} {v:+.0f}" for k, v in est.items()) or "-"
+        tgt = "-"
+        if p["target_mean"]:
+            tgt = f"{p['target_mean']:.2f} ({f1(p['upside_pct'], 0, True)}%, {m.get('analyst_count') or '?'}, {(m.get('recommendation') or '-').replace('_', ' ')})"
+        warn = "; ".join(p["review"] + p["notes"]) or "-"
+        L.append(" | ".join(str(x) for x in [
+            p["ticker"], (p["name"] or "")[:32], "ETF/fund" if p["is_fund"] else p["sector"], f1(p["weight_pct"], 1),
+            f1(p["pl_pct"], 0, True), f"{p['price']:.2f}", f"{p['avg_cost']:.2f}", tgt, f1(m.get("change_12m_pct"), 0, True),
+            f1(m.get("revenue_growth_pct"), 0, True), f1(m.get("earnings_growth_pct"), 0, True), est_s,
+            f1(m.get("forward_pe"), 0), warn]))
+    if r["funds"]:
+        L += ["", "=== FUNDS ===", "Name | Weight % | P/L S$"]
+        L += [f"{f['name']} | {f['weight_pct']:.1f} | {money(f['pl_sgd'])}" for f in r["funds"]]
+    if r["missing"]:
+        L += ["", "No price found for: " + ", ".join(r["missing"])]
+    return "\n".join(L) + "\n"
+
+
 # ---------------------------------------------------------------- Telegram
 
 
@@ -563,6 +625,24 @@ def send(texts):
     return 0
 
 
+def send_pack(pack, month):
+    """Send the copy-and-paste pack as a .txt file (one tap to open, select all, copy)."""
+    token, chat = os.environ.get("TELEGRAM_BOT_TOKEN"), os.environ.get("TELEGRAM_CHAT_ID")
+    if not token or not chat:
+        return 0
+    cap = ("📋 <b>Ask Claude for advice</b>: open this file, copy everything, and paste it into your Claude chat "
+           "(or share the file to the Claude app). It holds the instructions and all the numbers above.")
+    r = requests.post(f"https://api.telegram.org/bot{token}/sendDocument",
+                      data={"chat_id": chat, "caption": cap, "parse_mode": "HTML"},
+                      files={"document": (f"portfolio-check-{month}.txt", pack.encode("utf-8"), "text/plain")},
+                      timeout=30)
+    if not r.ok:
+        print(f"Telegram error {r.status_code} sending the pack", file=sys.stderr)
+        return 1
+    print("Sent the copy-and-paste pack.")
+    return 0
+
+
 # ---------------------------------------------------------------- main
 
 
@@ -576,7 +656,13 @@ def main():
     if not h or not h.get("stocks"):
         print("HOLDINGS_JSON secret is missing or empty; nothing to check.")
         return 0
+    import contextlib
+    import io
+    import logging
+
     import yfinance as yf
+    # yfinance prints ticker names on errors; this repo's Actions log is public, so keep it quiet
+    logging.getLogger("yfinance").setLevel(logging.CRITICAL)
 
     now_rows, fx_saved = latest_screen()
     old_rows, _ = month_ago_snapshot()
@@ -589,7 +675,8 @@ def main():
     for p in h["stocks"]:
         t = p["ticker"].strip().upper()
         try:
-            metrics[t] = fetch(t, yf)
+            with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+                metrics[t] = fetch(t, yf)
         except Exception:  # noqa: BLE001
             metrics[t] = {}
         time.sleep(0.5)
@@ -603,9 +690,11 @@ def main():
     if at:
         texts.append(at)
     texts[-1] += footer
+    pack = prompt_pack(r)
     if a.save:
         Path(a.save).write_text(json.dumps({"report": r, "ai": ai, "ai_error": err}, indent=1, default=str))
-    return send(texts)
+        Path(a.save).with_suffix(".txt").write_text(pack)
+    return send(texts) or send_pack(pack, datetime.now(SGT).strftime("%Y-%m"))
 
 
 if __name__ == "__main__":
