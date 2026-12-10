@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(gh api -X POST repos/taufiq095/stock-screener/actions/workflows/daily-screener.yml/dispatches -f ref=main)"
+    ]
+  }
+}
