@@ -482,6 +482,13 @@ Act as a calm, practical portfolio coach and give me:
 3. For EVERY stock below, one action: Hold, Add, Trim, Review, or Consider selling, with a one-line reason
    and one thing to watch next month. Group them by action, Hold last.
 4. One sentence on the funds' role.
+5. For any Add, Trim or Consider selling, a rough amount (S$ or number of shares) and where that money could go instead.
+
+At the very end, add this block exactly (one line per stock, plain text) so my dashboard can track your advice over time:
+REVIEW SUMMARY
+Rating: <your rating>
+<TICKER>: <Hold / Add / Trim / Review / Consider selling>
+END
 
 Ground rules:
 - Default to Hold. Buy-and-hold works; only suggest a trade when the data gives a clear reason.

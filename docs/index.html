@@ -50,6 +50,9 @@ th.num,.num .muted{font-family:"Red Hat Text",system-ui,sans-serif}
 .sw{display:inline-block;width:22px;height:10px;border-radius:2px}
 .sig{display:inline-block;font-size:12.5px;padding:2px 7px;border-radius:999px;border:1px solid var(--rule);color:var(--mute);margin:2px 4px 0 0;white-space:nowrap}
 .sig.warn{border-color:var(--gold,#a16207);color:light-dark(#8a5a00,#facc15)}
+.act{display:inline-block;font:600 12.5px/1 "Red Hat Text",sans-serif;padding:4px 8px;border-radius:999px;border:1px solid var(--rule);white-space:nowrap}
+.act.a-sell{background:var(--down);color:#fff;border-color:transparent}.act.a-trim,.act.a-review{background:#fff3cd;color:#5c4400;border-color:#e0c36a}.act.a-add{background:var(--up);color:#fff;border-color:transparent}.act.a-hold{color:var(--mute)}
+.rvt td,.rvt th{padding:6px 8px;border-bottom:1px solid var(--rule);text-align:left}.rvt .chg{box-shadow:inset 0 0 0 2px var(--ink);border-radius:999px}
 .own{font:700 11px/1 "Red Hat Text",sans-serif;background:#f5c542;color:#1a1400;border-radius:999px;padding:4px 7px;white-space:nowrap}
 .mine[hidden]{display:none}
 .mine{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:14px 16px;margin-top:12px;display:flex;flex-wrap:wrap;gap:8px 28px}
@@ -154,6 +157,12 @@ textarea.ctl{padding:10px 12px;width:100%;min-height:140px;font:14px "Red Hat Mo
     <h2 id="ph" class="text-[clamp(24px,3vw,32px)] font-extrabold">My portfolio</h2>
     <p class="muted mt-1 max-w-[75ch]">Worked out in this browser from the holdings you saved here and today's prices. Nothing about your holdings is uploaded or shown to anyone else.</p>
     <div id="pbody" class="mt-5"></div>
+    <div class="card mt-5" id="rvcard"><h3>🧠 AI review journal</h3>
+      <p class="muted text-[14px] mb-3 max-w-[75ch]">After you ask Claude, paste its whole reply here and press Save. Each review is kept with the date and time, so you can see how the advice on each stock changes over time. Saved in this browser only and never uploaded.</p>
+      <textarea id="rvpaste" class="ctl" placeholder="Paste Claude's reply here"></textarea>
+      <div class="flex flex-wrap items-center gap-3 mt-2"><button id="rvsave" class="ctl font-semibold" style="background:var(--oxford);color:var(--onox)">Save review</button><button id="rvexp" class="ctl">Export (to move to another device)</button><label class="ctl inline-flex items-center cursor-pointer">Import<input id="rvimp" type="file" accept=".json,application/json" hidden></label><span id="rvmsg" class="muted" role="status"></span></div>
+      <div id="rvbody" class="mt-4"></div>
+    </div>
     <div class="card mt-5"><details id="hold">
       <summary class="cursor-pointer font-bold text-xl min-h-[44px]">My holdings (private to this browser)</summary>
       <p class="muted mt-2">Paste the same holdings JSON you saved as the HOLDINGS_JSON secret. It is stored only in this browser on this device and never uploaded, so the public page shows nobody else what you own.</p>
@@ -273,7 +282,7 @@ const TC={'Cybersecurity':'#2563eb','AI Infrastructure':'#0891b2','Enterprise AI
 let H={},HF=[];
 const loadH=()=>{H={};HF=[];try{const j=JSON.parse(localStorage.getItem('screener-holdings')||'null');for(const p of (j?.stocks||[]))if(p&&p.ticker)H[String(p.ticker).toUpperCase()]={qty:+p.qty||0,cost:+p.cost||0};for(const f of (j?.funds||[]))if(f&&f.name)HF.push({name:String(f.name),value:+f.value||0,pl:+f.pl||0,currency:f.currency||'SGD'})}catch(e){}};
 loadH();
-function ownLine(s){const p=H[s.ticker.toUpperCase()];if(!p||s.price==null)return '';const c=cur(s.currency),pl=(s.price-p.cost)*p.qty,r=p.cost?(s.price/p.cost-1)*100:0;return `<div class="text-[13.5px] mt-1"><span class="mono">${esc(fmt(p.qty,p.qty%1?2:0))}</span> shares, avg ${esc(c)}${esc(fmt(p.cost,pd(p.cost)))} · <span class="mono ${pl>=0?'up':'down'}">${pl>=0?'+':'−'}${esc(c)}${esc(fmt(Math.abs(pl),0))} (${r>=0?'+':''}${r.toFixed(1)}%)</span></div>`}
+function ownLine(s){const p=H[s.ticker.toUpperCase()];if(!p||s.price==null)return '';const c=cur(s.currency),pl=(s.price-p.cost)*p.qty,r=p.cost?(s.price/p.cost-1)*100:0;return `<div class="text-[13.5px] mt-1"><span class="mono">${esc(fmt(p.qty,p.qty%1?2:0))}</span> shares, avg ${esc(c)}${esc(fmt(p.cost,pd(p.cost)))} · <span class="mono ${pl>=0?'up':'down'}">${pl>=0?'+':'−'}${esc(c)}${esc(fmt(Math.abs(pl),0))} (${r>=0?'+':''}${r.toFixed(1)}%)</span>${(()=>{const a=typeof latestAct==='function'&&latestAct(s.ticker.toUpperCase());return a?` · AI ${esc(rvDay(a[1]))}: ${actChip(a[0])}`:''})()}</div>`}
 const st={data:null,m:'ALL',theme:'',sort:'score',uv:false,q:''};
 try{const s=JSON.parse(localStorage.getItem('screener-filters')||'{}');Object.assign(st,{m:s.m||'ALL',theme:s.theme||'',sort:s.sort||'score',uv:!!s.uv})}catch(e){}
 const save=()=>{try{localStorage.setItem('screener-filters',JSON.stringify({m:st.m,theme:st.theme,sort:st.sort,uv:st.uv}))}catch(e){}};
@@ -392,6 +401,54 @@ function divbars(rows){
   return `<div class="dv">${rows.map(r=>{const w=(Math.abs(r.v)/m*100).toFixed(1);return `<div class="row" title="${esc(r.tip)}"><span class="mono text-[14px] truncate">${esc(r.label)}</span><span class="neg">${r.v<0?`<i style="width:${w}%"></i>`:''}</span><span class="pos">${r.v>=0?`<i style="width:${w}%"></i>`:''}</span><span class="num mono text-[14px] ${r.v>=0?'up':'down'}">${r.v>0?'+':''}${r.v.toFixed(0)}%</span></div>`}).join('')}</div>`;
 }
 
+
+/* ---------- AI review journal (this browser only) ---------- */
+const ACTS=['Consider selling','Trim','Review','Add','Hold'],ACLS={'Consider selling':'a-sell','Trim':'a-trim','Review':'a-review','Add':'a-add','Hold':'a-hold'};
+let R=[];
+const loadR=()=>{try{R=JSON.parse(localStorage.getItem('screener-reviews')||'[]');if(!Array.isArray(R))R=[]}catch(e){R=[]}};
+const saveR=()=>{try{localStorage.setItem('screener-reviews',JSON.stringify(R));return true}catch(e){return false}};
+const actChip=a=>`<span class="act ${ACLS[a]||''}">${esc(a)}</span>`;
+function normAct(a){a=String(a||'').toLowerCase();if(/sell/.test(a))return 'Consider selling';if(/trim|reduce/.test(a))return 'Trim';if(/review|check/.test(a))return 'Review';if(/\badd|\bbuy/.test(a))return 'Add';if(/hold|keep/.test(a))return 'Hold';return null}
+function parseReview(txt){
+  const out={rating:null,actions:{}},tick=/^[A-Z][A-Z0-9]{0,5}(\.SI)?$/;
+  const known=new Set([...Object.keys(H),...((st.data?.stocks)||[]).map(s=>s.ticker.toUpperCase())]);
+  const ok=t=>tick.test(t)&&(!known.size||known.has(t));
+  const blk=txt.match(/REVIEW SUMMARY([\s\S]*?)(\n\s*`*\s*END\b|$)/i);
+  if(blk)for(const raw of blk[1].split('\n')){const l=raw.replace(/[*`_]/g,'').trim(),k=l.match(/^([^:]+):\s*(.+)$/);if(!k)continue;
+    if(/^rating$/i.test(k[1].trim())){out.rating=k[2].trim();continue}
+    const a=normAct(k[2]);if(a)for(const t of k[1].split(/[,\/]/).map(x=>x.trim().toUpperCase()))if(ok(t))out.actions[t]=a}
+  if(!Object.keys(out.actions).length){let cur=null;   // fallback: "Hold" headings followed by "- **NVDA**" bullets
+    for(const raw of txt.split('\n')){const l=raw.trim();if(!l)continue;
+      const bullet=/^([-•*]\s|\d+[.)]\s)/.test(l),plain=l.replace(/[*#_]/g,'').trim();
+      if(!bullet&&l.length<90){const h=plain.match(/^(Consider selling|Trim|Review|Add|Hold)\b/i);if(h){cur=normAct(h[1]);continue}if(/^(\*\*|#)/.test(l)){cur=null;continue}}
+      if(!cur||!bullet)continue;
+      const b=l.match(/^[-•*]\s*\*\*([^*]+)\*\*/)||l.match(/^[-•*]\s*([A-Z][A-Z0-9.]*(?:\s*,\s*[A-Z][A-Z0-9.]*)*)(?=[\s:(—–-])/);
+      if(b)for(const t of b[1].split(/,|\/|\band\b/).map(x=>x.replace(/\(.*$/,'').trim().toUpperCase()))if(ok(t))out.actions[t]=cur}}
+  if(!out.rating){const r=txt.match(/Healthy|Needs some attention|Needs action/i);if(r)out.rating=r[0][0].toUpperCase()+r[0].slice(1).toLowerCase()}
+  return out}
+const rvWhen=iso=>new Date(iso).toLocaleString('en-SG',{timeZone:'Asia/Singapore',day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit'});
+const rvDay=iso=>new Date(iso).toLocaleDateString('en-SG',{timeZone:'Asia/Singapore',day:'numeric',month:'short'});
+const latestAct=t=>{for(let i=R.length-1;i>=0;i--){const a=R[i].actions?.[t];if(a)return [a,R[i].at]}return null};
+function renderReviews(){
+  const box=$('rvbody');if(!box)return;
+  if(!R.length){box.innerHTML='<p class="muted">No reviews saved yet. Use <b>Copy for Claude</b> above, paste Claude\'s reply here, and it will start your history.</p>';return}
+  const last=R[R.length-1],cols=R.slice(-6).reverse();
+  const cnt=r=>ACTS.map(a=>[a,Object.values(r.actions||{}).filter(x=>x===a).length]).filter(x=>x[1]);
+  const ts=[...new Set(cols.flatMap(r=>Object.keys(r.actions||{})))].sort((a,b)=>{const x=ACTS.indexOf(last.actions?.[a]||'Hold'),y=ACTS.indexOf(last.actions?.[b]||'Hold');return x-y||a.localeCompare(b)});
+  const ch=(t,i)=>{const r=cols[i],p=R[R.length-1-i-1];return p&&p.actions?.[t]&&r.actions?.[t]&&p.actions[t]!==r.actions[t]};
+  box.innerHTML=`
+  <div class="flex flex-wrap items-baseline gap-3"><b class="text-lg">Latest: ${esc(last.rating||'No rating found')}</b><span class="muted">${esc(rvWhen(last.at))} · ${R.length} review${R.length>1?'s':''} saved</span></div>
+  <div class="flex flex-wrap gap-2 mt-2">${cnt(last).map(([a,n])=>`${actChip(a)}<span class="mono" style="margin-right:8px">×${n}</span>`).join('')}</div>
+  ${ts.length?`<h3 style="margin-top:22px">How the advice changed</h3><p class="muted text-[14px] mb-2">Newest first. A ringed label means the advice changed since the review before.</p>
+  <div style="overflow-x:auto"><table class="rvt"><thead><tr><th>Stock</th>${cols.map(r=>`<th class="muted text-[13px]">${esc(rvDay(r.at))}<br>${esc((r.rating||'').replace('Needs some attention','Some attention'))}</th>`).join('')}</tr></thead>
+  <tbody>${ts.map(t=>`<tr><td class="mono">${esc(t)}</td>${cols.map((r,i)=>`<td>${r.actions?.[t]?`<span class="act ${ACLS[r.actions[t]]} ${ch(t,i)?'chg':''}">${esc(r.actions[t])}</span>`:'<span class="muted">–</span>'}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:'<p class="muted mt-3">No per-stock actions were found in the latest review. Ask Claude to end with the REVIEW SUMMARY block (the Copy for Claude message already asks for it).</p>'}
+  <h3 style="margin-top:22px">All reviews</h3>
+  ${[...R].reverse().map((r,j)=>`<details class="mt-2"><summary class="cursor-pointer min-h-[44px] flex items-center gap-3"><b>${esc(rvWhen(r.at))}</b><span>${esc(r.rating||'')}</span><span class="muted">${Object.keys(r.actions||{}).length} stocks</span></summary>
+    <div style="white-space:pre-wrap;max-height:480px;overflow:auto;border:1px solid var(--rule);border-radius:8px;padding:12px" class="text-[14px]">${esc(r.text)}</div>
+    <button class="ctl mt-2" data-rvdel="${R.length-1-j}">Delete this review</button></details>`).join('')}`;
+  box.querySelectorAll('[data-rvdel]').forEach(b=>b.onclick=()=>{R.splice(+b.dataset.rvdel,1);saveR();renderReviews();render()});
+}
+loadR();
 /* ---------- copy-and-paste pack for a Claude chat (built in this browser only) ---------- */
 const PACK_ASK=`Please review my portfolio. I'm a Singapore-based retail investor and not an expert. I mostly buy and hold for the long term and sell only when I need money. Below is a snapshot from my daily screener dashboard (Yahoo Finance data, {date}).
 
@@ -400,6 +457,13 @@ Act as a calm, practical portfolio coach and give me:
 2. The 1-3 most useful things to do this month, most important first.
 3. For EVERY stock below, one action: Hold, Add, Trim, Review, or Consider selling, with a one-line reason and one thing to watch next month. Group them by action, Hold last.
 4. One sentence on the funds' role.
+5. For any Add, Trim or Consider selling, a rough amount (S$ or number of shares) and where that money could go instead.
+
+At the very end, add this block exactly (one line per stock, plain text) so my dashboard can track your advice over time:
+REVIEW SUMMARY
+Rating: <your rating>
+<TICKER>: <Hold / Add / Trim / Review / Consider selling>
+END
 
 Ground rules:
 - Default to Hold. Buy-and-hold works; only suggest a trade when the data gives a clear reason.
@@ -502,6 +566,15 @@ $('fSort').addEventListener('change',e=>{st.sort=e.target.value;save();render()}
 $('fUV').addEventListener('change',e=>{st.uv=e.target.checked;save();render()});
 $('fQ').addEventListener('input',e=>{st.q=e.target.value;render()});
 $('hsave').addEventListener('click',()=>{try{const j=JSON.parse($('hpaste').value);if(!Array.isArray(j.stocks))throw new Error('needs a "stocks" list');localStorage.setItem('screener-holdings',JSON.stringify(j));loadH();$('hpaste').value='';$('hmsg').textContent=`Saved ${Object.keys(H).length} holdings in this browser.`;render()}catch(e){$('hmsg').textContent='Could not save: '+e.message}});
+$('rvsave').addEventListener('click',()=>{const t=$('rvpaste').value.trim();if(t.length<40){$('rvmsg').textContent='Paste Claude\'s full reply first.';return}
+  const p=parseReview(t);R.push({at:new Date().toISOString(),rating:p.rating,actions:p.actions,text:t});R.sort((a,b)=>a.at<b.at?-1:1);
+  if(!saveR()){R.pop();$('rvmsg').textContent='Could not save (browser storage full or blocked).';return}
+  $('rvpaste').value='';const n=Object.keys(p.actions).length;$('rvmsg').textContent=`Saved. Found ${p.rating?`"${p.rating}" and `:''}advice for ${n} stock${n===1?'':'s'}.`;renderReviews();render()});
+$('rvexp').addEventListener('click',()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({kind:'screener-reviews',reviews:R},null,1)],{type:'application/json'}));a.download=`ai-reviews-${new Date().toISOString().slice(0,10)}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)});
+$('rvimp').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const j=JSON.parse(await f.text()),list=Array.isArray(j)?j:j.reviews;if(!Array.isArray(list))throw new Error('not a reviews file');
+  const have=new Set(R.map(r=>r.at));let n=0;for(const r of list)if(r&&r.at&&r.text&&!have.has(r.at)){R.push({at:r.at,rating:r.rating||null,actions:r.actions||{},text:String(r.text)});n++}
+  R.sort((a,b)=>a.at<b.at?-1:1);saveR();$('rvmsg').textContent=`Imported ${n} review${n===1?'':'s'}.`;renderReviews();render()}catch(err){$('rvmsg').textContent='Could not import: '+err.message}e.target.value=''});
+renderReviews();
 $('hclear').addEventListener('click',()=>{try{localStorage.removeItem('screener-holdings')}catch(e){}loadH();$('hmsg').textContent='Removed.';render()});
 $('loadPaste').addEventListener('click',()=>{try{load(JSON.parse($('paste').value));$('loadMsg').textContent='Loaded.'}catch(e){$('loadMsg').textContent='Could not read that: '+e.message}});
 $('file').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{load(JSON.parse(await f.text()));$('loadMsg').textContent='Loaded '+f.name}catch(err){$('loadMsg').textContent='Could not read that file: '+err.message}});
