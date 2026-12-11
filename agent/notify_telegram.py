@@ -118,7 +118,8 @@ def build(d, url):
     h = holdings()
     owned = {p["ticker"].upper() for p in (h or {}).get("stocks", [])}
     pmsg = portfolio(d, h) if h else None
-    msg += [f"<b>📊 Morning screen, {g:%a %d %b}</b>",
+    link = f'🔗 <a href="{html.escape(url)}">Open the dashboard</a>' if url else ""
+    msg += [f"<b>📊 Morning screen, {g:%a %d %b}</b>"] + ([link] if link else []) + [
            f"{len(uv)} of {len(S)} screened stocks pass (≥{c.get('min_upside_pct', 25):.0f}% upside or ≤{c.get('max_price_to_book', 0.95)}x book)."]
     new = [r["ticker"] for r in uv if r.get("new_today")]
     if new:
@@ -130,22 +131,21 @@ def build(d, url):
         msg += [line(r, owned) for r in sorted(F, key=lambda r: -(r.get("score") or 0))[:5]]
     if d.get("errors"):
         msg.append(f"⚠️ Could not fetch: {html.escape(', '.join(e['ticker'] for e in d['errors']))}")
-    if url:
-        msg.append(f'<a href="{html.escape(url)}">Open the full dashboard</a>')
-    msg.append("<i>Research ideas, not financial advice.</i>")
-    return [m for m in (pmsg, fit("\n".join(msg))) if m]
+    footer = ([link] if link else []) + ["<i>Research ideas, not financial advice.</i>"]
+    return [m for m in (pmsg, fit("\n".join(msg), "\n".join(footer))) if m]
 
 
-def fit(text, limit=4000):
-    """Telegram caps messages at 4096 chars; trim whole lines so HTML tags stay balanced."""
-    if len(text) <= limit:
-        return text
+def fit(text, footer="", limit=4000):
+    """Telegram caps messages at 4096 chars; trim whole lines so HTML tags stay balanced.
+    The footer (dashboard link + disclaimer) is always kept."""
+    if len(text) + len(footer) + 1 <= limit:
+        return text + "\n" + footer if footer else text
     out = []
     for ln in text.split("\n"):
-        if sum(len(x) + 1 for x in out) + len(ln) > limit - 40:
+        if sum(len(x) + 1 for x in out) + len(ln) > limit - 40 - len(footer):
             break
         out.append(ln)
-    return "\n".join(out) + "\n…(more on the dashboard)"
+    return "\n".join(out) + "\n…(more on the dashboard)" + ("\n" + footer if footer else "")
 
 
 def main():
@@ -155,7 +155,7 @@ def main():
         return 0
     path = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "docs" / "data" / "screener.json"
     d = json.loads(path.read_text())
-    for text in build(d, os.environ.get("DASHBOARD_URL", "")):
+    for text in build(d, os.environ.get("DASHBOARD_URL") or "https://taufiq095.github.io/stock-screener/"):
         r = requests.post(f"https://api.telegram.org/bot{token}/sendMessage",
                           json={"chat_id": chat, "text": text, "parse_mode": "HTML", "disable_web_page_preview": True},
                           timeout=20)
