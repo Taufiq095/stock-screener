@@ -310,9 +310,14 @@ def analyse(entry, min_upside, max_pb):
         pb = None
 
     # trailingAnnualDividendYield is a fraction; dividendYield is already a percent in yfinance >= 0.2.54
+    mismatch = bool(fin_cur and px_cur and fin_cur != px_cur)
     y = num(info.get("trailingAnnualDividendYield"))
-    y = y * 100 if y is not None else num(info.get("dividendYield"))
-    if y is not None and (y > 25 or (fin_cur and px_cur and fin_cur != px_cur and y > 12)):
+    y = y * 100 if y is not None else None
+    if mismatch or y is None:
+        # ADRs (e.g. TSM): the trailing yield mixes home-currency dividends with the USD price,
+        # so use Yahoo's own dividendYield, which is already a percent.
+        y = num(info.get("dividendYield"))
+    if y is not None and (y > 25 or (mismatch and y > 12)):
         y = None  # implausible: usually a currency mix-up or a one-off special dividend
 
     tgt = num(info.get("targetMeanPrice"))
